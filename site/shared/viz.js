@@ -2,7 +2,7 @@
    bars with targets, stacked columns, rank matrix, nested log bars, calendar stripes and the ledger strip.
    Colour follows the entity everywhere, so a chain keeps its hue from chart to chart. */
 (function () {
-  const { fmt, whenDrawable, theme, tooltipBase, baseOption, axisText, gradient, rgba, textWidth } = LCC;
+  const { fmt, whenDrawable, theme, tooltipBase, trackTip, baseOption, axisText, gradient, rgba, textWidth } = LCC;
   const HUE = {
     ethereum: '#4f7fe8', eth: '#4f7fe8', solana: '#8a70e0', sol: '#8a70e0', near: '#00b37a', tron: '#e5604f',
     zec: '#e0a02a', btc: '#0f9a8a', avalanche: '#d97f2e', sui: '#e27fa8', aptos: '#3f9a5a', ton: '#7f8c9a', other: '#8b918f', hidden: '#8b918f',
@@ -12,17 +12,30 @@
   const hueOf = (k) => HUE[k] || HUE.other;
   const wash = (hue, pct) => `color-mix(in srgb, ${hue} ${pct}%, var(--surface))`;
 
+  /* Lowest edge of the sticky header (and horizontal mobile rail when present), so tooltips stay clear of chrome */
+  const stickyBottom = () => {
+    let b = 8;
+    const hd = document.querySelector('.head');
+    if (hd) b = Math.max(b, hd.getBoundingClientRect().bottom + 8);
+    const rl = document.querySelector('.rail');
+    if (rl && getComputedStyle(rl).position === 'sticky' && rl.getBoundingClientRect().width > innerWidth * 0.7) {
+      b = Math.max(b, rl.getBoundingClientRect().bottom + 8);
+    }
+    return b;
+  };
+
   /* One floating tooltip for the HTML forms */
   const tipEl = document.createElement('div');
   tipEl.className = 'vz-tip'; tipEl.hidden = true;
   const showTip = (ev, html) => {
     if (!tipEl.isConnected) document.body.append(tipEl);
     tipEl.innerHTML = html; tipEl.hidden = false;
-    const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+    const w = tipEl.offsetWidth, h = tipEl.offsetHeight, topMin = stickyBottom();
     tipEl.style.left = Math.min(innerWidth - w - 8, Math.max(8, ev.clientX + 14)) + 'px';
-    tipEl.style.top = Math.min(innerHeight - h - 8, Math.max(8, ev.clientY + 14)) + 'px';
+    tipEl.style.top = Math.min(innerHeight - h - 8, Math.max(topMin, ev.clientY + 14)) + 'px';
   };
   const hideTip = () => { tipEl.hidden = true; };
+  addEventListener('scroll', hideTip, { passive: true });
 
   const responsive = (el, draw) => {
     let last = 0;
@@ -37,14 +50,15 @@
      a form uses it to place labels from where its marks really landed. */
   function echart(el, height, build, after) {
     const box = document.createElement('div');
+    box.className = 'vz-ec';
     box.style.cssText = `width:100%;height:${typeof height === 'function' ? height() : height}px`;
     el.append(box);
-    let ec = null;
+    let ec = null, untrack = null;
     const then = () => { if (ec && after) after(ec, theme(el)); };
-    const cancel = whenDrawable(el, () => { ec = echarts.init(box, null, { renderer: 'canvas' }); ec.setOption(build(theme(el))); then(); });
+    const cancel = whenDrawable(el, () => { ec = echarts.init(box, null, { renderer: 'canvas' }); untrack = trackTip(box, ec); ec.setOption(build(theme(el))); then(); });
     const ro = new ResizeObserver(() => { if (ec) { ec.resize(); then(); } });
     ro.observe(box);
-    return { update() { if (ec) { ec.setOption(build(theme(el)), true); then(); } }, destroy() { cancel(); ro.disconnect(); if (ec) ec.dispose(); el.innerHTML = ''; } };
+    return { update() { if (ec) { ec.setOption(build(theme(el)), true); then(); } }, destroy() { cancel(); ro.disconnect(); if (untrack) untrack(); if (ec) ec.dispose(); el.innerHTML = ''; } };
   }
 
   /* Anything too small to draw well moves to one quiet box, so a treemap never has slivers.
@@ -567,9 +581,9 @@
     const s = SOURCES[el.dataset.src]; if (!s) return;
     if (!srcTip.isConnected) document.body.append(srcTip);
     srcTip.innerHTML = `<b>${s.name}</b><span>${s.what}</span>`; srcTip.hidden = false;
-    const r = el.getBoundingClientRect(), w = srcTip.offsetWidth, h = srcTip.offsetHeight;
+    const r = el.getBoundingClientRect(), w = srcTip.offsetWidth, h = srcTip.offsetHeight, topMin = stickyBottom();
     srcTip.style.left = Math.min(innerWidth - w - 8, Math.max(8, r.left + r.width / 2 - w / 2)) + 'px';
-    srcTip.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px';
+    srcTip.style.top = (r.top - h - 8 > topMin ? r.top - h - 8 : r.bottom + 8) + 'px';
   };
   const srcOf = (t) => (t.closest ? t.closest('.src') : null);
   document.addEventListener('pointerover', (e) => { const el = srcOf(e.target); if (el) showSrc(el); });
@@ -596,6 +610,20 @@
     };
   }
 
+  /* Category date axis: pick a stride that keeps enough air between date labels at the chart's width */
+  const dateStep = (el, n, minStep = 5) => {
+    const plotW = Math.max(120, (el.clientWidth || 640) - 64);
+    return Math.max(minStep, Math.ceil((70 * n) / plotW));
+  };
+  const dateAxisLabel = (t, n, step, fmtDate) => ({
+    ...axisText(t),
+    interval: (i) => (n - 1 - i) % step === 0,
+    formatter: (v) => fmtDate(new Date(v + 'T00:00:00Z')),
+    hideOverlap: true,
+    alignMinLabel: 'left',
+    alignMaxLabel: 'right',
+  });
+
   /* Every trading day's flow floats where the last one ended, so the bars themselves build the running total */
   function flowWaterfall(el, { height = 350, phoneHeight = 300 } = {}) {
     const { flows, cum } = etfFacts();
@@ -604,7 +632,9 @@
     key.innerHTML = `<span class="lcc-key"><i style="background:${ETF_HUE}"></i>Inflow</span><span class="lcc-key"><i style="background:${rgba(ETF_HUE, 0.3)};box-shadow:inset 0 0 0 1px ${ETF_HUE}"></i>Inflow, estimated</span><span class="lcc-key"><i style="background:${ETF_OUT}"></i>Outflow</span><span class="lcc-key"><i style="background:transparent;border-radius:50%;box-shadow:inset 0 0 0 2px var(--chart-strong)"></i>SoSoValue's running total</span>`;
     el.append(key);
     const dayFmt = d3.utcFormat('%-d %b');
+    let step = 0;
     const handle = echart(el, () => (el.clientWidth < 620 ? phoneHeight : height), (t) => {
+      step = dateStep(el, flows.length);
       const tick = cum * 0.005;
       const pick = (test, v) => flows.map((r) => (test(r) ? v(r) : null));
       const est = (r) => r.basis === 'chain_settlement';
@@ -622,7 +652,7 @@
             return `<div class="lcc-tip-head">${fmt.date(r.d)}</div><div class="lcc-tip-row"><span>Net flow</span><b>${sign}${fmt.usd(Math.abs(r.flow))}</b></div><div class="lcc-tip-row"><span>Running total</span><b>${fmt.usd(r.cum)}</b></div>${r.rep != null ? `<div class="lcc-tip-row"><span>SoSoValue's total</span><b>${fmt.usd(r.rep)}</b></div>` : ''}<div class="lcc-tip-row"><span>${BASIS[r.basis] || r.basis}</span></div>`;
           },
         },
-        xAxis: { type: 'category', data: flows.map((r) => r.d), axisLine: { lineStyle: { color: t.grid } }, axisTick: { show: false }, axisLabel: { ...axisText(t), interval: (i) => (flows.length - 1 - i) % 5 === 0, formatter: (v) => dayFmt(new Date(v + 'T00:00:00Z')) } },
+        xAxis: { type: 'category', data: flows.map((r) => r.d), axisLine: { lineStyle: { color: t.grid } }, axisTick: { show: false }, axisLabel: dateAxisLabel(t, flows.length, step, dayFmt) },
         yAxis: { type: 'value', splitNumber: 4, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: t.grid } }, axisLabel: { ...axisText(t), formatter: (v) => fmt.usd(v, 0) } },
         series: [
           { type: 'bar', name: 'base', stack: 'w', silent: true, data: base, barCategoryGap: '20%', itemStyle: { color: 'transparent' }, emphasis: { disabled: true }, tooltip: { show: false } },
@@ -637,6 +667,9 @@
           },
         ],
       };
+    }, (ec, t) => {
+      const next = dateStep(el, flows.length);
+      if (next !== step) { step = next; ec.setOption({ xAxis: { axisLabel: dateAxisLabel(t, flows.length, step, dayFmt) } }); }
     });
     return handle;
   }
@@ -648,18 +681,26 @@
     key.innerHTML = `<span class="lcc-key"><i style="background:${pos}"></i>${posLabel}</span><span class="lcc-key"><i style="background:${neg}"></i>${negLabel}</span>`;
     el.append(key);
     const dayFmt = d3.utcFormat('%-d %b');
-    return echart(el, height, (t) => ({
-      ...baseOption(t),
-      grid: { left: 4, right: 16, top: 8, bottom: 2, containLabel: true },
-      tooltip: { ...tooltipBase(t), trigger: 'axis', axisPointer: { type: 'shadow', shadowStyle: { color: rgba(t.strong, 0.06) } }, formatter: (ps) => `<div class="lcc-tip-head">${fmt.date(ps[0].axisValue)}</div><div class="lcc-tip-row"><span>${tipLabel}</span><b>${fmtTip(ps[0].value)}</b></div>` },
-      xAxis: { type: 'category', position: 'bottom', data: rows.map((r) => r.d), axisLine: { onZero: false, lineStyle: { color: t.grid } }, axisTick: { show: false }, axisLabel: { ...axisText(t), interval: (i) => (rows.length - 1 - i) % Math.max(5, Math.ceil(rows.length / 6)) === 0, formatter: (v) => dayFmt(new Date(v + 'T00:00:00Z')) } },
-      yAxis: { type: 'value', min: edge ? -edge : undefined, max: edge || undefined, interval, splitNumber: 4, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: t.grid } }, axisLabel: { ...axisText(t), formatter: fmtAxis } },
-      series: [{
-        type: 'bar', barCategoryGap: '26%', emphasis: { disabled: true },
-        data: rows.map((r) => ({ value: r.v, itemStyle: { color: r.v >= 0 ? pos : neg, borderRadius: r.v >= 0 ? [3, 3, 0, 0] : [0, 0, 3, 3] } })),
-        markLine: { silent: true, symbol: 'none', animation: false, label: { show: false }, lineStyle: { color: t.mark, type: 'solid', width: 1 }, data: [{ yAxis: 0 }] },
-      }],
-    }));
+    const minStep = Math.max(5, Math.ceil(rows.length / 6));
+    let step = 0;
+    return echart(el, height, (t) => {
+      step = dateStep(el, rows.length, minStep);
+      return {
+        ...baseOption(t),
+        grid: { left: 4, right: 16, top: 8, bottom: 2, containLabel: true },
+        tooltip: { ...tooltipBase(t), trigger: 'axis', axisPointer: { type: 'shadow', shadowStyle: { color: rgba(t.strong, 0.06) } }, formatter: (ps) => `<div class="lcc-tip-head">${fmt.date(ps[0].axisValue)}</div><div class="lcc-tip-row"><span>${tipLabel}</span><b>${fmtTip(ps[0].value)}</b></div>` },
+        xAxis: { type: 'category', position: 'bottom', data: rows.map((r) => r.d), axisLine: { onZero: false, lineStyle: { color: t.grid } }, axisTick: { show: false }, axisLabel: dateAxisLabel(t, rows.length, step, dayFmt) },
+        yAxis: { type: 'value', min: edge ? -edge : undefined, max: edge || undefined, interval, splitNumber: 4, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: t.grid } }, axisLabel: { ...axisText(t), formatter: fmtAxis } },
+        series: [{
+          type: 'bar', barCategoryGap: '26%', emphasis: { disabled: true },
+          data: rows.map((r) => ({ value: r.v, itemStyle: { color: r.v >= 0 ? pos : neg, borderRadius: r.v >= 0 ? [3, 3, 0, 0] : [0, 0, 3, 3] } })),
+          markLine: { silent: true, symbol: 'none', animation: false, label: { show: false }, lineStyle: { color: t.mark, type: 'solid', width: 1 }, data: [{ yAxis: 0 }] },
+        }],
+      };
+    }, (ec, t) => {
+      const next = dateStep(el, rows.length, minStep);
+      if (next !== step) { step = next; ec.setOption({ xAxis: { axisLabel: dateAxisLabel(t, rows.length, step, dayFmt) } }); }
+    });
   }
   function premiumBars(el, { height = 270 } = {}) {
     const D = LC.etf.daily;
@@ -875,7 +916,7 @@
     return { update: handle.update, destroy() { ro.disconnect(); handle.destroy(); } };
   }
 
-  window.VZ = { waterfall, HUE, nameOf, sourceInfo, hueOf, wash, showTip, hideTip, responsive, echart, treemap, sankey, bump, bubbles, stackColumns, rankMatrix, nestedBars, diagonalScatter, targetBars, calendar, ledgerStrip, tableTwin, chainTree, peerRanks, peerBump, compare, channelName, sources, stripeRamp, ETF_HUE, etfFacts, flowWaterfall, divergingBars, premiumBars, miniWaterfall, tablesIn, lineageOf, sectionSources, builtFrom, sourceMap, sourceDirectory, sourceCount, sourceGroups: SOURCE_GROUPS };
+  window.VZ = { waterfall, HUE, nameOf, sourceInfo, hueOf, wash, showTip, hideTip, stickyBottom, responsive, echart, treemap, sankey, bump, bubbles, stackColumns, rankMatrix, nestedBars, diagonalScatter, targetBars, calendar, ledgerStrip, tableTwin, chainTree, peerRanks, peerBump, compare, channelName, sources, stripeRamp, ETF_HUE, etfFacts, flowWaterfall, divergingBars, premiumBars, miniWaterfall, tablesIn, lineageOf, sectionSources, builtFrom, sourceMap, sourceDirectory, sourceCount, sourceGroups: SOURCE_GROUPS };
 
   const style = document.createElement('style');
   style.textContent = `
@@ -883,9 +924,9 @@
   .src{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px rgba(12,16,15,.1),0 1px 2px rgba(12,16,15,.06);transition:transform .15s,box-shadow .15s;flex:none}
   .src img{display:block;width:18px;height:18px;border-radius:4px;object-fit:contain}
   .src:hover,.src:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(12,16,15,.16),0 6px 14px rgba(12,16,15,.16)}
-  .src-tip{position:fixed;z-index:90;pointer-events:none;max-width:260px;padding:8px 11px;border-radius:10px;background:var(--tip-bg);color:var(--tip-ink);font-size:12.5px;line-height:1.35;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+  .src-tip{position:fixed;z-index:19;pointer-events:none;max-width:260px;padding:8px 11px;border-radius:10px;background:var(--tip-bg);color:var(--tip-ink);font-size:12.5px;line-height:1.35;box-shadow:0 12px 34px rgba(0,0,0,.28)}
   .src-tip b{display:block;font-weight:600}.src-tip span{opacity:.72}
-  .vz-tip{position:fixed;z-index:80;pointer-events:none;max-width:280px;padding:8px 11px;border-radius:10px;background:var(--tip-bg);color:var(--tip-ink);font-size:12.5px;line-height:1.4;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+  .vz-tip{position:fixed;z-index:18;pointer-events:none;max-width:280px;padding:8px 11px;border-radius:10px;background:var(--tip-bg);color:var(--tip-ink);font-size:12.5px;line-height:1.4;box-shadow:0 12px 34px rgba(0,0,0,.28)}
   .vz-tree{position:relative;width:100%}
   .vz-glabel{position:absolute;display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden}
   .vz-glabel span{display:inline-flex;align-items:center;gap:6px;font-weight:600;min-width:0}.vz-glabel u{text-decoration:none;overflow:hidden;text-overflow:ellipsis}.vz-glabel i{width:8px;height:8px;border-radius:50%;flex:none}.vz-glabel b{font-weight:500;color:var(--mute)}
