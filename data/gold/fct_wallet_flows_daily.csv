@@ -3304,3 +3304,6 @@ date_day,account_id,asset_id,direction,is_between_revenue_wallets,transfers,coun
 2026-11-27,buybacks.multisignature.near,native:near,in,false,23,1,10255.760060363196,31429.842711669127
 2026-11-27,fefundsadmin.sputnik-dao.near,native:near,in,false,7,1,2993.577549982528,9193.368975482606
 2026-11-27,treasury.near,native:near,in,false,4,0,10347.324121753138,31687.69992218689
+2026-11-28,buybacks.multisignature.near,native:near,in,false,16,1,8436.99542012927,25076.104674497572
+2026-11-28,fefundsadmin.sputnik-dao.near,native:near,in,false,5,1,2232.808676514857,6594.51991530154
+2026-11-28,treasury.near,native:near,in,false,3,0,7646.356705295372,22863.74034888758

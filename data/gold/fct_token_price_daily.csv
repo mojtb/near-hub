@@ -4684,3 +4684,11 @@ date_day,symbol,price_usd,price_source,source_asset_id,price_kind
 2026-11-27,WBTC,59947.44273899974,defillama,coingecko:wrapped-bitcoin,aggregator_price
 2026-11-27,XLM,0.126488040128904,coinmetrics,xlm,reference_rate
 2026-11-27,ZEC,730.70143788184,coinmetrics,zec,reference_rate
+2026-11-28,BTC,59332.5983634833,coinmetrics,btc,reference_rate
+2026-11-28,ETH,1646.07764195792,coinmetrics,eth,reference_rate
+2026-11-28,QTC,28.0808063675074,defillama,coingecko:quantus,aggregator_price
+2026-11-28,SOL,70.5343421254979,coinmetrics,sol,reference_rate
+2026-11-28,TLO,1.0314203870813259,defillama,ethereum:0x0f38f1ce62776d4a0038bc6cac66877a5687383b,aggregator_price
+2026-11-28,WBTC,59390.04486198019,defillama,coingecko:wrapped-bitcoin,aggregator_price
+2026-11-28,XLM,0.1234396698633,coinmetrics,xlm,reference_rate
+2026-11-28,ZEC,718.060421649085,coinmetrics,zec,reference_rate

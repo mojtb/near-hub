@@ -827,3 +827,33 @@ snapshot_date,measure,protocol_name,protocol_slug,category,total_24h_usd,total_7
 2026-11-28,revenue,Rhea Lend,rhea-lend,Lending,930.0,8279.0,61888.0,608519.15,1442870.15
 2026-11-28,revenue,THORSwap,thorswap,DEX Aggregator,0.0,0.0,57.81,3455.390000000001,3723.890000000001
 2026-11-28,revenue,Veax CLMM,veax-clmm,Dexs,0.0,0.06,0.6200000000000001,14.779999999999982,15.479999999999974
+2026-11-29,fees,Allbridge Classic,allbridge-classic,Bridge,,,,50.88000000000001,1669.8799999999997
+2026-11-29,fees,GAIB,gaib,RWA,,,,,103899.0
+2026-11-29,fees,KAIO,kaio,RWA,17.0,119.0,459.0,2312.0,2312.0
+2026-11-29,fees,Lunar Finance Aggregator,lunar-finance-aggregator,DEX Aggregator,0.0,0.0,0.0,0.0,0.0
+2026-11-29,fees,Lunar Finance Bridge Aggregator,lunar-finance-bridge-aggregator,Bridge Aggregators,0.0,0.0,0.0,0.0,0.0
+2026-11-29,fees,Meme Cooking,meme-cooking,Launchpad,,0.19,2.17,401.1599999999999,16556.160000000003
+2026-11-29,fees,NEAR Intents,near-intents,Bridge,10227.0,1613205.0,7901487.0,53973437.0,65484758.980000004
+2026-11-29,fees,Near,near,Chain,1972.0,17475.0,89360.0,1088466.0,18440364.97
+2026-11-29,fees,Pyth Core,pyth-core,Oracle,0.0,0.0,0.0,168783.27999999997,366759.27999999997
+2026-11-29,fees,RHEA Cross Chain,rhea-cross-chain,Cross Chain Bridge,4.32,25.44,822.8500000000003,7701.800000000003,7701.800000000003
+2026-11-29,fees,RHEA LST,rhea-lst,Liquid Staking,7765.0,45863.0,90419.0,135154.9,135154.9
+2026-11-29,fees,Rhea Dex,rhea-dex,Dexs,2839.0,50985.0,287174.0,2728813.0,5862383.0
+2026-11-29,fees,Rhea Lend,rhea-lend,Lending,3766.0,32450.0,224330.0,2382825.0,5730029.0
+2026-11-29,fees,THORSwap,thorswap,DEX Aggregator,0.0,0.0,6.81,3455.390000000001,3723.890000000001
+2026-11-29,fees,Veax CLMM,veax-clmm,Dexs,0.0,0.14,2.7700000000000005,73.84999999999994,4107.450000000018
+2026-11-29,revenue,Allbridge Classic,allbridge-classic,Bridge,,,,5.99,5.99
+2026-11-29,revenue,GAIB,gaib,RWA,,,,,103899.0
+2026-11-29,revenue,KAIO,kaio,RWA,17.0,119.0,459.0,2312.0,2312.0
+2026-11-29,revenue,Lunar Finance Aggregator,lunar-finance-aggregator,DEX Aggregator,0.0,0.0,0.0,0.0,0.0
+2026-11-29,revenue,Lunar Finance Bridge Aggregator,lunar-finance-bridge-aggregator,Bridge Aggregators,0.0,0.0,0.0,0.0,0.0
+2026-11-29,revenue,Meme Cooking,meme-cooking,Launchpad,,0.02,0.6500000000000001,309.8599999999997,11601.860000000006
+2026-11-29,revenue,NEAR Intents,near-intents,Bridge,31497.0,340165.0,1576756.0,9972094.05,10740177.05
+2026-11-29,revenue,Near,near,Chain,1972.0,17475.0,74650.0,774619.0,12920957.09
+2026-11-29,revenue,Pyth Core,pyth-core,Oracle,0.0,0.0,0.0,168783.27999999997,366759.27999999997
+2026-11-29,revenue,RHEA Cross Chain,rhea-cross-chain,Cross Chain Bridge,4.32,25.44,822.9000000000002,7701.850000000003,7701.850000000003
+2026-11-29,revenue,RHEA LST,rhea-lst,Liquid Staking,388.0,2293.0,12096.0,56930.9,56930.9
+2026-11-29,revenue,Rhea Dex,rhea-dex,Dexs,568.0,10196.0,57435.0,545760.0,1172470.0
+2026-11-29,revenue,Rhea Lend,rhea-lend,Lending,995.0,8090.0,60362.0,607051.15,1443862.15
+2026-11-29,revenue,THORSwap,thorswap,DEX Aggregator,0.0,0.0,6.81,3455.390000000001,3723.890000000001
+2026-11-29,revenue,Veax CLMM,veax-clmm,Dexs,0.0,0.03,0.55,14.769999999999982,15.479999999999974

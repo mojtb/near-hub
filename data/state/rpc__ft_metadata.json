@@ -4223,6 +4223,10 @@
    "decimals": 18,
    "symbol": "BRAINCELL"
   },
+  "brainy.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "BRAINY"
+  },
   "bran.token0.near": {
    "decimals": 18,
    "symbol": "BRAN"
@@ -8547,6 +8551,14 @@
   "fltc-af549c.launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "FLTC"
+  },
+  "flu-2.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "FLU"
+  },
+  "flu.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "FLU"
   },
   "flu.v2-launchpad.justhoot.near": {
    "decimals": 18,
@@ -15399,6 +15411,14 @@
    "decimals": 24,
    "symbol": "MUGI"
   },
+  "muhra-t1.near": {
+   "decimals": 18,
+   "symbol": "MUHRA"
+  },
+  "musd-t1.near": {
+   "decimals": 6,
+   "symbol": "MUSD"
+  },
   "muse.nearlytrade.near": {
    "decimals": 18,
    "symbol": "MUSE"
@@ -15564,6 +15584,10 @@
    "symbol": "NAI"
   },
   "nai.tkn.near": {
+   "decimals": 18,
+   "symbol": "NAI"
+  },
+  "nai.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "NAI"
   },
@@ -18327,6 +18351,10 @@
    "decimals": 18,
    "symbol": "NEARN"
   },
+  "nearneakat.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "NEARNEAKAT"
+  },
   "nearnia.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NEARNIA"
@@ -20642,6 +20670,10 @@
    "decimals": 18,
    "symbol": "NORTH"
   },
+  "norug.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "NORUG"
+  },
   "nosamo.tkn.near": {
    "decimals": 14,
    "symbol": "NOSAMO"
@@ -22081,6 +22113,10 @@
   "overdose.nearlytrade.near": {
    "decimals": 18,
    "symbol": "OVERDOSE"
+  },
+  "overlord.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "OVERLORD"
   },
   "overshoot-f02bbe.rhea.meme-launchpad.near": {
    "decimals": 18,
@@ -25909,6 +25945,10 @@
    "decimals": 18,
    "symbol": "rort"
   },
+  "rosc.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "ROSC"
+  },
   "rot.nearlytrade.near": {
    "decimals": 18,
    "symbol": "ROT"
@@ -28267,6 +28307,10 @@
   "starknet.omft.near": {
    "decimals": 18,
    "symbol": "STRK"
+  },
+  "starter.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "STARTER"
   },
   "stb.token0.near": {
    "decimals": 18,
