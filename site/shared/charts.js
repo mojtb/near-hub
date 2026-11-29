@@ -99,9 +99,34 @@
     ink: css(el, '--chart-ink'), grid: css(el, '--chart-grid'), surface: css(el, '--chart-surface'), strong: css(el, '--chart-strong'), mark: css(el, '--chart-mark'),
     tipBg: css(el, '--tip-bg'), tipInk: css(el, '--tip-ink'), font: css(el, '--chart-font') || 'sans-serif',
   });
+  /* Dismiss active ECharts tooltips on page scroll, so a tooltip never rides along over the sticky header */
+  const tipCharts = new Set();
+  const trackTip = (box, ec) => {
+    const mark = () => { tipCharts.add(ec); };
+    box.addEventListener('pointerenter', mark, { passive: true });
+    box.addEventListener('pointermove', mark, { passive: true });
+    box.addEventListener('pointerdown', mark, { passive: true });
+    return () => {
+      tipCharts.delete(ec);
+      box.removeEventListener('pointerenter', mark);
+      box.removeEventListener('pointermove', mark);
+      box.removeEventListener('pointerdown', mark);
+    };
+  };
+  addEventListener('scroll', () => {
+    if (!tipCharts.size) return;
+    tipCharts.forEach((ec) => {
+      if (ec && !ec.isDisposed()) {
+        ec.dispatchAction({ type: 'hideTip' });
+        ec.dispatchAction({ type: 'updateAxisPointer', currTrigger: 'leave' });
+      }
+    });
+    tipCharts.clear();
+  }, { passive: true });
+
   const tooltipBase = (t) => ({
     backgroundColor: t.tipBg, borderWidth: 0, padding: [9, 11], confine: true, textStyle: { color: t.tipInk, fontSize: 12.5, fontFamily: t.font },
-    extraCssText: 'border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.28);',
+    extraCssText: 'border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.28);z-index:10;',
   });
   const baseOption = (t) => ({ animation: !reduce(), animationDuration: 850, animationEasing: 'cubicOut', animationDurationUpdate: 480, animationEasingUpdate: 'cubicInOut', useUTC: true, textStyle: { fontFamily: t.font } });
   const axisText = (t) => ({ color: t.ink, fontSize: 12, fontFamily: t.font });
@@ -330,9 +355,11 @@
        listener sits on the chart's box and hears the wheel first: with no Ctrl it keeps the event from ECharts, and
        the page scrolls as it does anywhere else. */
     box.addEventListener('wheel', (e) => { if (!e.ctrlKey) e.stopPropagation(); }, { capture: true, passive: true });
+    let untrack = null;
     const mount = () => {
       paintLegend();
       ec = echarts.init(box, null, { renderer: 'canvas' });
+      untrack = trackTip(box, ec);
       if (o.group) { ec.group = o.group; echarts.connect(o.group); }
       ec.setOption(build());
       replan();
@@ -355,7 +382,7 @@
     return {
       update(next) { o = { ...o, ...next }; paintLegend(); if (ec) { ec.setOption(build(), { replaceMerge: ['series', 'dataZoom'] }); ec.resize(); replan(); syncBars(); } },
       redraw() { paintLegend(); if (ec) { ec.setOption(build(), true); replan(); } },
-      destroy() { cancel(); ro.disconnect(); if (ec) ec.dispose(); host.innerHTML = ''; },
+      destroy() { cancel(); ro.disconnect(); if (untrack) untrack(); if (ec) ec.dispose(); host.innerHTML = ''; },
     };
   }
 
@@ -431,10 +458,10 @@
 
   /* Base styles every chart host needs */
   const base = document.createElement('style');
-  base.textContent = `.lcc-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;font-size:13px;color:var(--chart-strong)}.lcc-key{display:inline-flex;align-items:center;gap:6px}.lcc-key i{width:10px;height:10px;border-radius:3px;display:block}
+  base.textContent = `.lcc-box,.vz-ec{position:relative;isolation:isolate}.lcc-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;font-size:13px;color:var(--chart-strong)}.lcc-key{display:inline-flex;align-items:center;gap:6px}.lcc-key i{width:10px;height:10px;border-radius:3px;display:block}
   .lcc-tip-head{opacity:.68;margin-bottom:5px;font-size:11.5px}.lcc-tip-row{display:flex;align-items:center;gap:7px;padding:1.5px 0;min-width:150px}.lcc-tip-row i{width:8px;height:8px;border-radius:50%;flex:none}.lcc-tip-row span{flex:1;min-width:0}.lcc-tip-row b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.lcc-tip-total{border-top:1px solid rgba(128,128,128,.3);margin-top:4px;padding-top:5px}
   .lcc-rank{display:grid;gap:3px}.lcc-rbar{display:grid;gap:12px;align-items:center;padding:5px 0}.lcc-rl{font-size:13.5px;overflow-wrap:anywhere;line-height:1.25;color:var(--chart-strong)}.lcc-rl.on{font-weight:650}.lcc-rt{display:flex;align-items:center;gap:9px;min-width:0}.lcc-rt i{display:block;height:14px;border-radius:0 4px 4px 0}.lcc-rt b{font-weight:600;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--chart-strong)}`;
   document.head.append(base);
 
-  window.LCC = { fmt, model, baseline, timeChart, spark, miniBars, ring, hbars, weeklyOf, priceAt, issuanceValue, rangeFrom, reviewBar, reduce, whenVisible, whenDrawable, echartsArrived, theme, tooltipBase, baseOption, axisText, gradient, rgba, resolve, textWidth };
+  window.LCC = { fmt, model, baseline, timeChart, spark, miniBars, ring, hbars, weeklyOf, priceAt, issuanceValue, rangeFrom, reviewBar, reduce, whenVisible, whenDrawable, echartsArrived, theme, tooltipBase, trackTip, baseOption, axisText, gradient, rgba, resolve, textWidth };
 })();
