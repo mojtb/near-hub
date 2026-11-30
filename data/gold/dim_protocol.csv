@@ -1,48 +1,48 @@
 protocol_id,protocol_slug,protocol_name,category,url,parent_protocol,near_tvl_usd,total_tvl_usd,is_cex,read_on
-1044,stader,Stader,Liquid Staking,https://staderlabs.com,,0.0,118722102.90023966,false,2026-11-29
-1226,oin-finance,Oin Finance,Algo-Stables,https://oin.finance,,,,false,2026-11-29
-1541,portal,Portal,Bridge,https://portalbridge.com,,2985332.4014382,1114014946.7122178,false,2026-11-29
-1546,rhea-lend,Rhea Lend,Lending,https://lending.rhea.finance/,"parent#rhea-finance",113580623.59870768,113580623.59870768,false,2026-11-29
-1547,jumbo-exchange,Jumbo Exchange,Dexs,https://jumbo.exchange/swap,,891274.7845541988,891274.7845541988,false,2026-11-29
-1740,linear-protocol,LiNEAR Protocol,Liquid Staking,https://linearprotocol.org,,35594205.71755333,35594205.71755333,false,2026-11-29
-1813,spin-spot,Spin Spot,Dexs,"","parent#spin",48766.06782935133,48766.06782935133,false,2026-11-29
-1967,pembrock-finance,PembRock Finance,Yield,"",,0.015695163414639595,0.015695163414639595,false,2026-11-29
-2148,roketo,Roketo,Payments,"",,5456.322674221887,5456.322674221887,false,2026-11-29
-2264,orderly-bridge,Orderly Bridge,Bridge,https://orderly.network,"parent#orderly-network",301764.03860554507,17175037.204084646,false,2026-11-29
-2269,binance-cex,Binance CEX,CEX,https://www.binance.com,,442741473.0200118,107899046411.0303,true,2026-11-29
-2274,kucoin,KuCoin,CEX,https://www.kucoin.com,,21356242.630705923,2551589928.9409313,true,2026-11-29
-2275,bitfinex,Bitfinex,CEX,https://www.bitfinex.com,,2523233.6590505894,11232700146.36258,true,2026-11-29
-2295,swissborg,SwissBorg,CEX,https://swissborg.com,,4808617.732262261,633867470.2754967,true,2026-11-29
-2314,gate,Gate,CEX,https://www.gate.com,,16300207.339178113,5171830774.456399,true,2026-11-29
-2352,bitget,Bitget,CEX,https://www.bitget.com,,12848644.041422723,5457309455.462596,true,2026-11-29
-2422,tonic,Tonic,Dexs,"",,29260.698783203712,29260.698783203712,false,2026-11-29
-2620,phoenix-bonds,Phoenix Bonds,Yield Aggregator,https://phoenixbonds.org/,,138550.40466469803,138550.40466469803,false,2026-11-29
-2635,lazyfi,LazyFi,Gaming,"",,45.16764841761085,45.16764841761085,false,2026-11-29
-2660,spin-perps,Spin Perps,Derivatives,"","parent#spin",9799.152198831582,9799.152198831582,false,2026-11-29
-2661,spin-dov,Spin DOV,Options Vault,"","parent#spin",21304.55202729999,21304.55202729999,false,2026-11-29
-2928,veax-clmm,Veax CLMM,Dexs,https://veax.com/,"parent#veax",6921.502790206509,6921.502790206509,false,2026-11-29
-3075,mexc,MEXC,CEX,https://www.mexc.com,,4.319068138770001,3199704645.119674,true,2026-11-29
-3221,near-bridge,NEAR Bridge,Canonical Bridge,https://near.org/,"parent#near-protocol",40403378.98027046,100279078.91467068,false,2026-11-29
-3287,trustake,TruStake,Liquid Staking,https://app.truyields.com,"parent#trufin-protocol",186517.51599769422,1844311.6170535632,false,2026-11-29
-3312,here-wallet-staking,HERE Wallet staking,Liquid Staking,https://herewallet.app/stake,,642998.2325428186,642998.2325428186,false,2026-11-29
-3543,bitstamp,Bitstamp,CEX,https://www.bitstamp.net,,7668198.03334793,3533359235.425614,true,2026-11-29
-3866,rainbow-bridge,Rainbow Bridge,Bridge,https://rainbowbridge.app/transfer,,7780.64431969097,96369.70617429836,false,2026-11-29
-3896,neko,NEKO,Farm,"",,0.0,0.0,false,2026-11-29
-4122,octopus-network,Octopus Network,Restaking,"",,0.0,0.0,false,2026-11-29
-4266,backpack,Backpack,CEX,https://backpack.exchange,,2456899.2789966827,285643365.79597807,true,2026-11-29
-4579,flipster,Flipster,CEX,https://flipster.io,,1465.4022453117145,3215318.0535074673,true,2026-11-29
-4800,allstake,Allstake,Restaking,https://allstake.org/,,430473.10961800796,430598.57908141305,false,2026-11-29
-4960,nearlend-dao,Nearlend DAO,Lending,"",,19.384417345052526,19.384417345052526,false,2026-11-29
-5050,deltatrade,DeltaTrade,Dexs,https://www.deltatrade.ai,,86331.94546139451,87540.8125777294,false,2026-11-29
-5185,meme-cooking,Meme Cooking,Launchpad,https://testnet.meme.cooking/board,,1407.5385967413606,1407.5385967413606,false,2026-11-29
-541,rhea-dex,Rhea Dex,Dexs,https://dex.rhea.finance/,"parent#rhea-finance",19274476.46559048,19274476.46559048,false,2026-11-29
-557,meta-pool-near,Meta Pool Near,Liquid Staking,https://main.metapool.app/stake?token=near,"parent#meta-pool",63553671.887412876,63553685.72285044,false,2026-11-29
-5689,kaio,KAIO,RWA,https://www.kaio.xyz/,,3996549.319262378,34658537.577579565,false,2026-11-29
-577,allbridge-classic,Allbridge Classic,Bridge,https://app.allbridge.io,"parent#allbridge",243.24283225054478,7320.9797274682605,false,2026-11-29
-6225,near-intents,NEAR Intents,Bridge,https://near.com/,"parent#near-protocol",69588744.36732501,154092541.38428837,false,2026-11-29
-6570,templar-lending,Templar Lending,Lending,https://www.templarfi.org/,"parent#templar-protocol",455973.72204489063,23956448.244919296,false,2026-11-29
-6715,bitlo,Bitlo,CEX,https://www.bitlo.com/,,2.090340880596524,7334033.371792073,true,2026-11-29
-6717,moremarkets.xyz,MoreMarkets.xyz,Yield,"",,0.0,426878.4539356547,false,2026-11-29
-6985,rhea-lst,RHEA LST,Liquid Staking,https://www.rhea.finance/,"parent#rhea-finance",55409943.22944409,55409943.22944409,false,2026-11-29
-6986,dewfinance,DewFinance,Onchain Capital Allocator,https://dew.finance/,,220426.78037393352,220426.78037393352,false,2026-11-29
-7013,gate-us,Gate US,CEX,https://www.gate.com/en-us,,468298.8426083214,49208666.06372592,true,2026-11-29
+1044,stader,Stader,Liquid Staking,https://staderlabs.com,,0.0,119612964.88520251,false,2026-11-30
+1226,oin-finance,Oin Finance,Algo-Stables,https://oin.finance,,,,false,2026-11-30
+1541,portal,Portal,Bridge,https://portalbridge.com,,2984121.4956093696,1108275576.0759668,false,2026-11-30
+1546,rhea-lend,Rhea Lend,Lending,https://lending.rhea.finance/,"parent#rhea-finance",115494441.06750013,115494441.06750013,false,2026-11-30
+1547,jumbo-exchange,Jumbo Exchange,Dexs,https://jumbo.exchange/swap,,905404.5995626335,905404.5995626335,false,2026-11-30
+1740,linear-protocol,LiNEAR Protocol,Liquid Staking,https://linearprotocol.org,,36231308.8868128,36231308.8868128,false,2026-11-30
+1813,spin-spot,Spin Spot,Dexs,"","parent#spin",49462.27338249539,49462.27338249539,false,2026-11-30
+1967,pembrock-finance,PembRock Finance,Yield,"",,0.015573585126448191,0.015573585126448191,false,2026-11-30
+2148,roketo,Roketo,Payments,"",,5459.603904316083,5459.603904316083,false,2026-11-30
+2264,orderly-bridge,Orderly Bridge,Bridge,https://orderly.network,"parent#orderly-network",303085.77148205444,17167168.780968104,false,2026-11-30
+2269,binance-cex,Binance CEX,CEX,https://www.binance.com,,448117939.4935783,108162160307.43517,true,2026-11-30
+2274,kucoin,KuCoin,CEX,https://www.kucoin.com,,21840021.918590136,2574069792.4157805,true,2026-11-30
+2275,bitfinex,Bitfinex,CEX,https://www.bitfinex.com,,2554615.0270502483,11379534520.380463,true,2026-11-30
+2295,swissborg,SwissBorg,CEX,https://swissborg.com,,4888218.479051528,639237359.241528,true,2026-11-30
+2314,gate,Gate,CEX,https://www.gate.com,,16708885.062609673,5252625572.042636,true,2026-11-30
+2352,bitget,Bitget,CEX,https://www.bitget.com,,12644940.35078808,5483045283.574854,true,2026-11-30
+2422,tonic,Tonic,Dexs,"",,29548.712826512987,29548.712826512987,false,2026-11-30
+2620,phoenix-bonds,Phoenix Bonds,Yield Aggregator,https://phoenixbonds.org/,,141871.54206057222,141871.54206057222,false,2026-11-30
+2635,lazyfi,LazyFi,Gaming,"",,45.942429307465524,45.942429307465524,false,2026-11-30
+2660,spin-perps,Spin Perps,Derivatives,"","parent#spin",9799.1587406859,9799.1587406859,false,2026-11-30
+2661,spin-dov,Spin DOV,Options Vault,"","parent#spin",21712.228159864295,21712.228159864295,false,2026-11-30
+2928,veax-clmm,Veax CLMM,Dexs,https://veax.com/,"parent#veax",7008.6301828558,7008.6301828558,false,2026-11-30
+3075,mexc,MEXC,CEX,https://www.mexc.com,,4.396507546935,3179482623.215922,true,2026-11-30
+3221,near-bridge,NEAR Bridge,Canonical Bridge,https://near.org/,"parent#near-protocol",41119383.944428556,100039833.43862197,false,2026-11-30
+3287,trustake,TruStake,Liquid Staking,https://app.truyields.com,"parent#trufin-protocol",189795.79211744346,1839457.1713994485,false,2026-11-30
+3312,here-wallet-staking,HERE Wallet staking,Liquid Staking,https://herewallet.app/stake,,653884.3923570425,653884.3923570425,false,2026-11-30
+3543,bitstamp,Bitstamp,CEX,https://www.bitstamp.net,,7782005.780578998,3543382609.3566628,true,2026-11-30
+3866,rainbow-bridge,Rainbow Bridge,Bridge,https://rainbowbridge.app/transfer,,7902.473197501547,97397.00982771418,false,2026-11-30
+3896,neko,NEKO,Farm,"",,0.0,0.0,false,2026-11-30
+4122,octopus-network,Octopus Network,Restaking,"",,0.0,0.0,false,2026-11-30
+4266,backpack,Backpack,CEX,https://backpack.exchange,,2501574.6016178485,286070941.967478,true,2026-11-30
+4579,flipster,Flipster,CEX,https://flipster.io,,1505.8321230272481,3225362.5926173097,true,2026-11-30
+4800,allstake,Allstake,Restaking,https://allstake.org/,,428975.51767873426,429102.1338695343,false,2026-11-30
+4960,nearlend-dao,Nearlend DAO,Lending,"",,19.69169460394219,19.69169460394219,false,2026-11-30
+5050,deltatrade,DeltaTrade,Dexs,https://www.deltatrade.ai,,87096.64723914105,88320.49846678354,false,2026-11-30
+5185,meme-cooking,Meme Cooking,Launchpad,https://testnet.meme.cooking/board,,1431.4763279784586,1431.4763279784586,false,2026-11-30
+541,rhea-dex,Rhea Dex,Dexs,https://dex.rhea.finance/,"parent#rhea-finance",19392945.955419213,19392945.955419213,false,2026-11-30
+557,meta-pool-near,Meta Pool Near,Liquid Staking,https://main.metapool.app/stake?token=near,"parent#meta-pool",64686778.40902929,64686791.82800961,false,2026-11-30
+5689,kaio,KAIO,RWA,https://www.kaio.xyz/,,3996587.5152497957,34658868.81759676,false,2026-11-30
+577,allbridge-classic,Allbridge Classic,Bridge,https://app.allbridge.io,"parent#allbridge",248.60791143140506,7404.651118077885,false,2026-11-30
+6225,near-intents,NEAR Intents,Bridge,https://near.com/,"parent#near-protocol",72672205.41072655,156497631.20930707,false,2026-11-30
+6570,templar-lending,Templar Lending,Lending,https://www.templarfi.org/,"parent#templar-protocol",463769.6744739733,24016932.11701403,false,2026-11-30
+6715,bitlo,Bitlo,CEX,https://www.bitlo.com/,,2.128491959748361,7386470.921916994,true,2026-11-30
+6717,moremarkets.xyz,MoreMarkets.xyz,Yield,"",,0.0,427492.64071361395,false,2026-11-30
+6985,rhea-lst,RHEA LST,Liquid Staking,https://www.rhea.finance/,"parent#rhea-finance",56410292.01418725,56410292.01418725,false,2026-11-30
+6986,dewfinance,DewFinance,Onchain Capital Allocator,https://dew.finance/,,221712.3535859922,221712.3535859922,false,2026-11-30
+7013,gate-us,Gate US,CEX,https://www.gate.com/en-us,,466226.6744781181,49823801.479315184,true,2026-11-30

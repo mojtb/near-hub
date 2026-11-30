@@ -1,4 +1,4 @@
-<script>try{var t=localStorage.getItem('nearhub.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}
+<script>try{var t=localStorage.getItem('nearhub.theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t}}catch(e){}
 /* The link home names the Hub's folder (../), as the server serves it. Opened from a folder on disk, a folder would list
    its files, so there a click on such a link goes to the folder's index.html. */
 if(location.protocol==='file:')addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.protocol==='file:'&&/\/$/.test(a.pathname))a.pathname+='index.html'},true);</script>
@@ -18,6 +18,7 @@ if(location.protocol==='file:')addEventListener('click',function(e){var a=e.targ
    backfill, and bare track is history the source cannot give. The kind of history is a text label, never a colour.
    Identifiers inside descriptions are set in mono, and a table's name there links to its page. */
 :root{
+  color-scheme:light dark;
   --night:#090e0d; --night-2:#0e1413; --night-ink:#f3f7f5; --night-mute:rgba(243,247,245,.62); --night-faint:rgba(243,247,245,.44); --night-line:rgba(243,247,245,.11); --mint:#00ec97;
   --page:#f4f5f5; --surface:#ffffff; --index:#ffffff; --soft:#f1f3f2; --ink:#0c100f; --ink-2:#2c3331; --mute:#59625f; --faint:#646c69;
   --line:rgba(12,16,15,.09); --line-2:rgba(12,16,15,.17); --accent:#008a60; --wash:#e8faf2; --focus:#2f5fd6; --hue:#1fb58a;
@@ -29,6 +30,8 @@ if(location.protocol==='file:')addEventListener('click',function(e){var a=e.targ
   --side:292px; --r:16px; --head-h:60px; --gutter:clamp(16px,2.6vw,40px); --top:env(safe-area-inset-top,0px);
   --lab:244px; --spanw:50px; --kindw:104px; --gap:14px;
 }
+:root:has(> head > meta[name="color-scheme"][content="light"]),:root[data-theme="light"]{color-scheme:light}
+:root:has(> head > meta[name="color-scheme"][content="dark"]),:root[data-theme="dark"]{color-scheme:dark}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --page:#0b0f0e; --surface:#131817; --index:#0e1413; --soft:#1b211f; --ink:#eff3f1; --ink-2:rgba(239,243,241,.86); --mute:#a4adaa; --faint:#7d8784;
@@ -1232,29 +1235,35 @@ document.addEventListener('click', e => {
 let rt = null;
 addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { drawTimeline(); drawHist(); }, 150); });
 addEventListener('hashchange', route);
-// Day and night, as on the Hub: the button shows the state the page is in
-const root = document.documentElement, themeBtn = document.getElementById('themeBtn');
+// Day and night, as on the Hub: follow the system on first visit, remember any manual override, and sync <meta name="color-scheme">.
+const root = document.documentElement, themeBtn = document.getElementById('themeBtn'), themeMeta = document.querySelector('meta[name="color-scheme"]');
 const MOON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>';
 const SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></svg>';
 const dark = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches;
-const paintTheme = () => { themeBtn.innerHTML = isDark() ? MOON : SUN; themeBtn.setAttribute('aria-pressed', String(isDark())); };
+const paintTheme = () => { const d = isDark(); themeBtn.innerHTML = d ? MOON : SUN; themeBtn.setAttribute('aria-pressed', String(d)); themeBtn.title = d ? 'Night mode is on' : 'Day mode is on'; };
 // The choice is kept under one key that the Hub reads too, so a change on either shows on the other:
 // at once in another tab, and on return in this one.
 const THEME_KEY = 'nearhub.theme';
-const syncTheme = () => {
-  let t = null;
-  try { t = localStorage.getItem(THEME_KEY); } catch (e) { /* storage blocked: the page follows the system */ }
-  if ((t === 'dark' || t === 'light') && root.dataset.theme !== t) root.dataset.theme = t;
+const applyTheme = t => {
+  const next = t === 'dark' || t === 'light' ? t : null;
+  if (themeMeta) themeMeta.content = next || 'light dark';
+  if (next) { if (root.dataset.theme !== next) root.dataset.theme = next; }
+  else if (root.dataset.theme) delete root.dataset.theme;
   paintTheme();
 };
+const syncTheme = () => {
+  let t;
+  try { t = localStorage.getItem(THEME_KEY); } catch (e) { paintTheme(); return; }
+  applyTheme(t === 'dark' || t === 'light' ? t : null);
+};
 themeBtn.addEventListener('click', () => {
-  root.dataset.theme = isDark() ? 'light' : 'dark';
-  try { localStorage.setItem(THEME_KEY, root.dataset.theme); } catch (e) { /* storage blocked */ }
-  paintTheme();
+  const sys = dark.matches ? 'dark' : 'light', next = isDark() ? 'light' : 'dark', store = next === sys ? null : next;
+  applyTheme(store);
+  try { if (store) localStorage.setItem(THEME_KEY, store); else localStorage.removeItem(THEME_KEY); } catch (e) { /* storage blocked */ }
 });
-dark.addEventListener('change', paintTheme);
-addEventListener('storage', e => { if (e.key === THEME_KEY) syncTheme(); });
+dark.addEventListener('change', () => { if (!root.dataset.theme) paintTheme(); });
+addEventListener('storage', e => { if (e.key === null || e.key === THEME_KEY) syncTheme(); });
 addEventListener('pageshow', syncTheme);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) syncTheme(); });
 syncTheme();

@@ -825,6 +825,8 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
                    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+                   '<meta name="color-scheme" content="light dark">\n'
+                   '<script>try{var t=localStorage.getItem(\'nearhub.theme\');if(t===\'dark\'||t===\'light\'){document.documentElement.dataset.theme=t;var m=document.querySelector(\'meta[name="color-scheme"]\');if(m)m.content=t}}catch(e){}</script>\n'
                    f'{SHARE_TAGS}</head>\n<body>\n'
                    f"{fragment}\n</body>\n</html>\n")
     if args.fragment:

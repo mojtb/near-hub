@@ -8934,6 +8934,10 @@
    "decimals": 18,
    "symbol": "GACHI"
   },
+  "gal.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "GAL"
+  },
   "gaminear.nearlytrade.near": {
    "decimals": 18,
    "symbol": "GAMINEAR"
@@ -12575,6 +12579,10 @@
   "jsn.nearlytrade.near": {
    "decimals": 18,
    "symbol": "JSN"
+  },
+  "jt.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "JT"
   },
   "jubjub-2.nearlytrade.near": {
    "decimals": 18,
@@ -16714,6 +16722,10 @@
   "nearbeer.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NEARBEER"
+  },
+  "nearbetter.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "NEARBETTER"
   },
   "nearbi.nearbased.near": {
    "decimals": 18,
@@ -30234,6 +30246,10 @@
    "decimals": 24,
    "symbol": "TOUKO"
   },
+  "touro.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TOURO"
+  },
   "townie.nearlytrade.near": {
    "decimals": 18,
    "symbol": "TOWNIE"
@@ -31214,6 +31230,10 @@
   },
   "venear-2.nearlytrade.near": {
    "decimals": 18,
+   "symbol": "VENEAR"
+  },
+  "venear.dao": {
+   "decimals": 24,
    "symbol": "VENEAR"
   },
   "venear.nearlytrade.near": {
