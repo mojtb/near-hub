@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 from bisect import bisect_left, bisect_right
+import html as html_lib
 import json
 import math
 import os
@@ -34,20 +35,114 @@ HUB = ROOT / "site"  # the dashboard this guide is a companion to; the guide lin
 # What a link to the guide shows when it is shared. A share card needs full addresses, so the site's own is written
 # here. The card is the dashboard's, site/share-card.png.
 SITE_URL = "https://nearhub.tech"
-SHARE_TEXT = ("The finished tables behind NEAR Hub and their fields: what each one measures, where it comes from, "
-              "and how much history is in.")
-SHARE_TAGS = (f'<meta name="description" content="{SHARE_TEXT}">\n'
-              '<meta property="og:type" content="website">\n'
-              '<meta property="og:site_name" content="NEAR Hub">\n'
-              '<meta property="og:title" content="NEAR Hub Docs: a guide to every table and field">\n'
-              f'<meta property="og:description" content="{SHARE_TEXT}">\n'
-              f'<meta property="og:url" content="{SITE_URL}/docs/">\n'
-              f'<meta property="og:image" content="{SITE_URL}/share-card.png">\n'
-              '<meta property="og:image:width" content="1200">\n'
-              '<meta property="og:image:height" content="630">\n'
-              '<meta property="og:image:alt" content="NEAR Hub: an investment case for NEAR, tested claim by claim. '
-              'The case, as five links.">\n'
-              '<meta name="twitter:card" content="summary_large_image">\n')
+DOCS_TITLE = "NEAR Hub Docs: NEAR Protocol Data Warehouse & Table Guide"
+
+
+def build_head_seo(data: Dict[str, Any]) -> str:
+    meta = data["meta"]
+    desc = (f"Data dictionary for the NEAR Hub open NEAR Protocol warehouse: {meta['tables']} gold tables and "
+            f"{meta['columns']} fields covering NEAR Intents, revenue, supply, ETF flows, and SQL lineage.")
+    desc_attr = html_lib.escape(desc, quote=True)
+    title_html = html_lib.escape(DOCS_TITLE, quote=True)
+    datasets = []
+    for area in data["areas"]:
+        area_tables = [t["name"] for t in data["tables"] if t["area"] == area]
+        if area_tables:
+            datasets.append({
+                "@type": "Dataset",
+                "name": f"NEAR Hub — {area}",
+                "description": f"{len(area_tables)} tables in the {area} area: {', '.join(area_tables)}.",
+                "url": f"{SITE_URL}/docs/",
+            })
+    jsonld = json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "DataCatalog",
+                "@id": f"{SITE_URL}/docs/#datacatalog",
+                "name": "NEAR Hub Data Warehouse",
+                "url": f"{SITE_URL}/docs/",
+                "description": desc,
+                "inLanguage": "en",
+                "dateModified": meta["pin"],
+                "license": "https://github.com/mojtb/near-hub/blob/main/LICENSE",
+                "isPartOf": {"@id": f"{SITE_URL}/#website"},
+                "creator": {
+                    "@type": "Person",
+                    "name": "Mo_DeFi",
+                    "url": "https://x.com/Mo_DeFi",
+                    "sameAs": ["https://x.com/Mo_DeFi", "https://github.com/mojtb/near-hub"],
+                },
+                "keywords": [
+                    "NEAR Protocol", "NEAR Intents", "on-chain data warehouse",
+                    "DuckDB", "Parquet", "Bitwise NEAR ETF", "crypto analytics",
+                ],
+                "dataset": datasets,
+            },
+            {
+                "@type": "WebPage",
+                "@id": f"{SITE_URL}/docs/#webpage",
+                "url": f"{SITE_URL}/docs/",
+                "name": DOCS_TITLE,
+                "description": desc,
+                "inLanguage": "en",
+                "dateModified": meta["pin"],
+                "isPartOf": {"@id": f"{SITE_URL}/#website"},
+            },
+        ],
+    }, separators=(",", ":")).replace("</", "<\\/")
+    return (
+        f'<title>{title_html}</title>\n'
+        f'<meta name="description" content="{desc_attr}">\n'
+        f'<link rel="canonical" href="{SITE_URL}/docs/">\n'
+        '<meta property="og:type" content="website">\n'
+        '<meta property="og:site_name" content="NEAR Hub">\n'
+        f'<meta property="og:title" content="{title_html}">\n'
+        f'<meta property="og:description" content="{desc_attr}">\n'
+        f'<meta property="og:url" content="{SITE_URL}/docs/">\n'
+        f'<meta property="og:image" content="{SITE_URL}/share-card.png">\n'
+        '<meta property="og:image:width" content="1200">\n'
+        '<meta property="og:image:height" content="630">\n'
+        '<meta property="og:image:alt" content="NEAR Hub: an investment case for NEAR Protocol, tested claim by claim. '
+        'The case, as five links.">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        '<meta name="twitter:creator" content="@Mo_DeFi">\n'
+        f'<meta name="twitter:title" content="{title_html}">\n'
+        f'<meta name="twitter:description" content="{desc_attr}">\n'
+        f'<meta name="twitter:image" content="{SITE_URL}/share-card.png">\n'
+        f'<script type="application/ld+json">{jsonld}</script>\n'
+    )
+
+
+def build_noscript_index(data: Dict[str, Any], home: str) -> str:
+    """Deterministic semantic fallback inside <noscript> listing every gold table for non-JS crawlers."""
+    meta = data["meta"]
+    sections = []
+    for area in data["areas"]:
+        area_tables = [t for t in data["tables"] if t["area"] == area]
+        if not area_tables:
+            continue
+        items = []
+        for t in area_tables:
+            span = f" ({t['first']} to {t['last']})" if t.get("first") and t.get("last") else ""
+            src = f" Sources: {t['sources']}." if t.get("sources") else ""
+            items.append(
+                f"<li><code>{html_lib.escape(t['name'])}</code> — "
+                f"{html_lib.escape(t['description'])}{html_lib.escape(span)}{html_lib.escape(src)}</li>"
+            )
+        sections.append(f"<section><h2>{html_lib.escape(area)}</h2><ul>{''.join(items)}</ul></section>")
+    home_attr = html_lib.escape(home, quote=True)
+    return (
+        '<noscript><article class="seo-fallback">'
+        '<h1>NEAR Hub Docs: NEAR Protocol Data Warehouse &amp; Table Guide</h1>'
+        f"<p>Guide to all {meta['tables']} gold tables and {meta['columns']} documented fields in the NEAR Hub "
+        f"open DuckDB and Parquet data warehouse for NEAR Protocol (pinned {html_lib.escape(meta['pin'])}, "
+        f"history from {html_lib.escape(meta['earliest'])} through {html_lib.escape(meta['last_day'])}). "
+        f'<a href="{home_attr}">Back to the NEAR Hub dashboard</a> or '
+        '<a href="https://github.com/mojtb/near-hub">inspect the SQL models and code on GitHub</a>.</p>'
+        f"{''.join(sections)}"
+        "</article></noscript>"
+    )
 EPOCH = date(1970, 1, 1)
 DATE_COLUMNS = ("date_day", "snapshot_date", "week_start", "month_start", "event_date")
 RECEIVER_WINDOW_DAYS = 365  # the window ingest/sources/neardata.py backfills
@@ -821,16 +916,22 @@ def main() -> None:
     hub = args.hub or os.path.relpath(HUB, out.parent).replace(os.sep, "/")
     # The folder, not its index.html, so the address bar shows nearhub.tech/ (a file:// copy adds index.html on click)
     home = args.hub_home or f"{hub}/"
-    fragment = TEMPLATE.read_text().replace("__HUB_HOME__", home).replace("__HUB__", hub).replace("__DOCSITE_DATA__", payload)
+    noscript_html = build_noscript_index(data, home)
+    rendered = (TEMPLATE.read_text()
+                .replace("__HUB_HOME__", home)
+                .replace("__HUB__", hub)
+                .replace("__DOCSITE_DATA__", payload)
+                .replace("__DOCSITE_NOSCRIPT__", noscript_html))
+    head_part, body_part = rendered.split("<!-- __BODY__ -->\n", 1)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
                    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
                    '<meta name="color-scheme" content="light dark">\n'
-                   '<script>try{var t=localStorage.getItem(\'nearhub.theme\');if(t===\'dark\'||t===\'light\'){document.documentElement.dataset.theme=t;var m=document.querySelector(\'meta[name="color-scheme"]\');if(m)m.content=t}}catch(e){}</script>\n'
-                   f'{SHARE_TAGS}</head>\n<body>\n'
-                   f"{fragment}\n</body>\n</html>\n")
+                   f'{build_head_seo(data)}{head_part}</head>\n<body>\n'
+                   f"{body_part}\n</body>\n</html>\n")
     if args.fragment:
         # A host that wraps the page has no folder beside it, so the links to the dashboard's icons are left out
+        fragment = rendered.replace("<!-- __BODY__ -->\n", "")
         args.fragment.write_text(re.sub(r'<link rel="icon"[^>]*>\n', "", fragment))
     running = [j for j in data["jobs"] if j["status"] == "running"]
     shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out

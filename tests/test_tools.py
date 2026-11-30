@@ -143,3 +143,36 @@ def test_years_to_breakeven_is_compound_growth_and_none_when_volume_is_not_growi
     assert years_to(0.9, 0.5) == 0.0
     assert years_to(3.0, 0.0) is None
     assert years_to(3.0, -0.1) is None
+
+
+def test_site_seo_files_and_valid_head_structure():
+    import re
+    import xml.etree.ElementTree as ET
+
+    site = REPO / "site"
+    robots = (site / "robots.txt").read_text()
+    assert "Sitemap: https://nearhub.tech/sitemap.xml" in robots
+
+    pin = (REPO / "data" / "PINNED").read_text().strip()
+    root = ET.fromstring((site / "sitemap.xml").read_text())
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locs = [el.text for el in root.findall("s:url/s:loc", ns)]
+    lastmods = [el.text for el in root.findall("s:url/s:lastmod", ns)]
+    assert locs == ["https://nearhub.tech/", "https://nearhub.tech/docs/"]
+    assert lastmods == [pin, pin]
+
+    for rel, canonical in (("index.html", "https://nearhub.tech/"), ("docs/index.html", "https://nearhub.tech/docs/")):
+        doc = (site / rel).read_text()
+        head = re.search(r"<head>(.*?)</head>", doc, re.S).group(1)
+        body = re.search(r"<body>(.*?)</body>", doc, re.S).group(1)
+        assert "<title>" in head and "<title>" not in body
+        assert f'<link rel="canonical" href="{canonical}">' in head
+        assert "claude:viewport-fit-sides" not in doc
+        ld_matches = re.findall(r'<script type="application/ld\+json">(.*?)</script>', head, re.S)
+        assert len(ld_matches) == 1
+        ld = json.loads(ld_matches[0])
+        assert ld["@context"] == "https://schema.org"
+        assert "<noscript>" in body and "<h1>" in body
+        if rel == "index.html":
+            assert 'href="docs/"' in body
+

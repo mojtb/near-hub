@@ -2,15 +2,13 @@
 /* The link home names the Hub's folder (../), as the server serves it. Opened from a folder on disk, a folder would list
    its files, so there a click on such a link goes to the folder's index.html. */
 if(location.protocol==='file:')addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.protocol==='file:'&&/\/$/.test(a.pathname))a.pathname+='index.html'},true);</script>
-<title>NEAR Hub Docs</title>
 <link rel="icon" type="image/png" href="__HUB__/favicon.png">
 <link rel="icon" type="image/svg+xml" href="__HUB__/favicon.svg">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- The fonts are fetched without holding up the first paint: the page shows in the system fonts until they arrive -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap"></noscript>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap"><style>.app{display:block}.index{display:none}.seo-fallback{max-width:60rem;margin:0 auto;padding:2rem var(--gutter,24px) 3.5rem}.seo-fallback h1{font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.15;margin-bottom:.75rem}.seo-fallback h2{font-size:1.2rem;margin:1.75rem 0 .5rem}.seo-fallback p{margin:.6rem 0;line-height:1.55}.seo-fallback ul{margin:.4rem 0 1rem;padding-left:1.3rem}.seo-fallback li{margin:.35rem 0}</style></noscript>
 <style>
 /* The warehouse guide, in NEAR Hub's look: the Hub's header and logo, an index of every table beside it, and a
    reading pane. Everything follows the theme, the header and the footer included: light by day and dark by night.
@@ -492,7 +490,7 @@ footer.foot .wrap{padding-block:24px 30px}
 .foot-l a:hover::after{opacity:1;transform:translateX(2px) rotate(45deg)}
 @media (prefers-reduced-motion:reduce){.foot-l a::after{transition:none}}
 </style>
-
+<!-- __BODY__ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="lcm-t"><path d="M10 0H22C28.8 0 32 3.2 32 10V22C32 28.8 28.8 32 22 32H10C3.2 32 0 28.8 0 22V10C0 3.2 3.2 0 10 0Z"/></clipPath><linearGradient id="lcm-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#66fbca"/><stop offset=".42" stop-color="#00ec97"/><stop offset="1" stop-color="#00b377"/></linearGradient><radialGradient id="lcm-s" cx=".26" cy=".1" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="lcm-p" gradientUnits="userSpaceOnUse" cx="19" cy="20" r="14"><stop offset="0" stop-color="#03241a" stop-opacity=".26"/><stop offset="1" stop-color="#03241a" stop-opacity="0"/></radialGradient><linearGradient id="lcm-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#02130d" stop-opacity="0"/><stop offset="1" stop-color="#02130d" stop-opacity=".38"/></linearGradient><linearGradient id="lcm-k" gradientUnits="userSpaceOnUse" x1="0" y1="7" x2="0" y2="25"><stop offset="0" stop-color="#0f2a20"/><stop offset="1" stop-color="#040c09"/></linearGradient><filter id="lcm-b" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation=".8"/></filter></defs><symbol id="lc-mark" viewBox="0 0 32 32"><path d="M10 0H22C28.8 0 32 3.2 32 10V22C32 28.8 28.8 32 22 32H10C3.2 32 0 28.8 0 22V10C0 3.2 3.2 0 10 0Z" fill="url(#lcm-f)"/><g clip-path="url(#lcm-t)"><rect width="32" height="32" fill="url(#lcm-s)"/><path d="M0 23.4H11.2V18.6H16V13.8H20.8V9H32V32H0Z" fill="url(#lcm-p)"/><path d="M10 0H22C28.8 0 32 3.2 32 10V22C32 28.8 28.8 32 22 32H10C3.2 32 0 28.8 0 22V10C0 3.2 3.2 0 10 0Z" fill="none" stroke="url(#lcm-r)" stroke-width="1.7"/><path transform="translate(.5 1.1)" d="M5.2 22.2H10V17.4H14.8V12.6H19.6V7.8H26.8V10.2H22V15H17.2V19.8H12.4V24.6H5.2Z" fill="#02130d" stroke="#02130d" stroke-width="1" stroke-linejoin="round" opacity=".36" filter="url(#lcm-b)"/></g><path d="M5.2 22.2H10V17.4H14.8V12.6H19.6V7.8H26.8V10.2H22V15H17.2V19.8H12.4V24.6H5.2Z" fill="url(#lcm-k)" stroke="url(#lcm-k)" stroke-width="1" stroke-linejoin="round"/></symbol></svg>
 <header class="head">
   <a class="brand" href="__HUB_HOME__" aria-label="NEAR Hub, the dashboard"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><use href="#lc-mark"/></svg><span class="brand-t"><span class="brand-q">NEAR</span> Hub</span></a>
@@ -517,7 +515,7 @@ footer.foot .wrap{padding-block:24px 30px}
     </div>
     <nav class="nav" id="nav"></nav>
   </aside>
-  <main id="main" tabindex="-1"></main>
+  <main id="main" tabindex="-1">__DOCSITE_NOSCRIPT__</main>
 </div>
 <div class="tip" id="tip" role="tooltip" hidden></div>
 
@@ -988,7 +986,7 @@ function queueSection() {
   </section>`;
 }
 function renderOverview(anchor) {
-  document.title = 'NEAR Hub Docs';
+  document.title = 'NEAR Hub Docs: NEAR Protocol Data Warehouse & Table Guide';
   main.innerHTML = statsBand() + '<div class="sheet">' + timelineSection() + queueSection() + footer() + '</div>';
   wireHero();
   drawTimeline();
