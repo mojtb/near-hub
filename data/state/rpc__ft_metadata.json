@@ -6490,6 +6490,10 @@
    "decimals": 18,
    "symbol": "DIN"
   },
+  "dingwei.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "DINGWEI"
+  },
   "dinu-2.nearlytrade.near": {
    "decimals": 18,
    "symbol": "DINU"
@@ -7783,6 +7787,10 @@
    "decimals": 18,
    "symbol": "ENINU"
   },
+  "enough.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "ENOUGH"
+  },
   "enu.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "ENU"
@@ -7906,6 +7914,10 @@
   "eth-0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce.omft.near": {
    "decimals": 18,
    "symbol": "SHIB"
+  },
+  "eth-0x96f6ef951840721adbf46ac996b59e0235cb985c.omft.near": {
+   "decimals": 18,
+   "symbol": "USDY"
   },
   "eth-0x9d39a5de30e57443bff2a8307a4256c8797a3497.omft.near": {
    "decimals": 18,
@@ -11968,6 +11980,10 @@
    "decimals": 18,
    "symbol": "INFERA"
   },
+  "infinite-2.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "INFINITE"
+  },
   "infinite.nearlytrade.near": {
    "decimals": 18,
    "symbol": "INFINITE"
@@ -13685,6 +13701,10 @@
    "symbol": "LONG"
   },
   "longcat.token0.near": {
+   "decimals": 18,
+   "symbol": "LONGCAT"
+  },
+  "longcat.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "LONGCAT"
   },
@@ -16371,6 +16391,10 @@
    "decimals": 18,
    "symbol": "NEAR"
   },
+  "near-30.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NEAR"
+  },
   "near-4.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NEAR"
@@ -18259,6 +18283,10 @@
    "decimals": 18,
    "symbol": "NEARMAN"
   },
+  "nearmas.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NEARMAS"
+  },
   "nearmaxx-2.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NEARMAXX"
@@ -18638,6 +18666,10 @@
   "nearsale.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "NEARSALE"
+  },
+  "nearsanta.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "NEARSANTA"
   },
   "nearseazon.v2-launchpad.justhoot.near": {
    "decimals": 18,
@@ -26245,6 +26277,18 @@
    "decimals": 18,
    "symbol": "SANDYCAT"
   },
+  "santa.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "SANTA"
+  },
+  "santacoin.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "SANTACOIN"
+  },
+  "santacoin.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "SANTACOIN"
+  },
   "sasasas.nearlytrade.near": {
    "decimals": 18,
    "symbol": "SASASAS"
@@ -26264,6 +26308,10 @@
   "sasha.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "SASHA"
+  },
+  "satman.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "SATMAN"
   },
   "satoshi.nearlytrade.near": {
    "decimals": 18,
@@ -28532,6 +28580,10 @@
    "decimals": 18,
    "symbol": "SUPERCYCLE"
   },
+  "supererica.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "SUPERERICA"
+  },
   "superinu-2.nearlytrade.near": {
    "decimals": 18,
    "symbol": "SUPERINU"
@@ -29595,6 +29647,10 @@
   "tetsuo.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "TETSUO"
+  },
+  "tez.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TEZ"
   },
   "tfrog1.tfactory.near": {
    "error": "UNKNOWN_ACCOUNT"
