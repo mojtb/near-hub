@@ -24,10 +24,31 @@ dune as (
     where snapshot_date = (select max(snapshot_date) from {{ ref('fct_intents_dashboard_readings') }})
 ),
 
--- A dashboard reading is taken in a browser on request, so it stands still while the daily series move on. Its all-time tiles are
--- therefore compared with the other source on the reading's last full day, which is what the tiles covered.
+-- A dashboard reading is taken in a browser on request, so it stands still while the daily series move on. Its tiles are
+-- therefore compared with the other source on the last day they covered. That is normally the day before the reading,
+-- but a reading taken before Dune's daily run can mix two runs: on 2026-12-02 the all-time volume query had been re-run
+-- early and reached 2026-12-01, while the other tiles still ended on 2026-11-30. So the day is read from the reading
+-- itself: dune_day is the last day of the past-day and TVL tiles, dune_all_time_day the last day of the all-time series.
+-- A reading without those dates (the one of 2026-11-01 lists the tiles as displayed) falls back to the day before it.
+latest_dune_reading as (
+    select max(snapshot_date) as s from {{ ref('fct_intents_dashboard_readings') }}
+),
+
+dune_tile_days as (
+    select query_id, max(cast(left(row_doc->>'date_at', 10) as date)) as last_day
+    from {{ ref('stg_dune_public__query_results') }}, latest_dune_reading
+    where snapshot_date = s and query_id in (5175161, 7586891, 5179085)
+    group by query_id
+),
+
 dune_day as (
-    select max(snapshot_date) - 1 as d from {{ ref('fct_intents_dashboard_readings') }}
+    select coalesce((select min(last_day) from dune_tile_days where query_id <> 5179085), s - 1) as d
+    from latest_dune_reading
+),
+
+dune_all_time_day as (
+    select coalesce((select last_day from dune_tile_days where query_id = 5179085), s - 1) as d
+    from latest_dune_reading
 ),
 
 dune_assets as (select * from {{ ref('fct_dune_intents_asset_daily') }}),
@@ -509,12 +530,12 @@ checks as (
         3.0 as tolerance_pct, 'same_upstream' as independence
 
     union all select 'intents_volume_all_time_page_vs_dune', 'Intents all-time volume, USD', null,
-        'revenue.near.org, cumulative on the reading''s last day', (select cumulative_volume_usd from page_volume, dune_day where date_day = d),
+        'revenue.near.org, cumulative on the reading''s last day', (select cumulative_volume_usd from page_volume, dune_all_time_day where date_day = d),
         'Dune public page, all scopes', (select value_usd from dune where metric = 'volume_all_time' and scope = 'all'),
         1.0, 'same_upstream'
 
     union all select 'intents_volume_all_time_nearblocks_vs_dune_public', 'Public Intents all-time volume, USD', null,
-        'NearBlocks, cumulative on the reading''s last day', (select public_volume_cumulative_usd from intents, dune_day where date_day = d),
+        'NearBlocks, cumulative on the reading''s last day', (select public_volume_cumulative_usd from intents, dune_all_time_day where date_day = d),
         'Dune public page, public scope', (select value_usd from dune where metric = 'volume_all_time' and scope = 'public'),
         3.0, 'independent'
 
