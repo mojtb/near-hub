@@ -271,7 +271,7 @@ it can be inspected, and is not shown.
 | [`ingest/`](ingest) | One fetcher per source, run by `make ingest`; the BigQuery queries are in [`ingest/sql/bigquery/`](ingest/sql/bigquery) |
 | [`warehouse/`](warehouse) | The dbt models: silver types each response, gold holds the tables a reader should use, and the data tests |
 | [`tools/`](tools) | The build steps: export, verify, catalog, thesis, the site's data and the table guide |
-| [`site/`](site) | The dashboard, served at [nearhub.tech](https://nearhub.tech): one page, its data, and the table guide in `site/docs/` |
+| [`site/`](site) | The dashboard, served at [nearhub.tech](https://nearhub.tech): one page, a copy of it at each subject's own address (nearhub.tech/supply/ and so on), the thesis and an About page (nearhub.tech/thesis/, nearhub.tech/about/), its data, and the table guide in `site/docs/` |
 | [`docs/`](docs) | Method notes: architecture, sources, reconciliation, the catalog and dated audits |
 | [`tests/`](tests) | Unit tests for the fetchers, the tools and the warehouse |
 

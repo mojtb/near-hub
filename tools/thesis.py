@@ -4,6 +4,9 @@
 Run after `make warehouse`. The warehouse is opened read-only. Every figure in THESIS.md is read from the warehouse
 here (gold tables, and silver for the one line about nightly reads), so the file holds no typed number: to change a claim or its bar, edit registry/claims.csv; to change the
 wording, edit this module. Running it twice in a row writes the same file.
+
+It also writes site/thesis/index.md, the text of the site's thesis page (nearhub.tech/thesis/, which tools/site_pages.py
+writes from it): the same case from the same figures, shorter, without the sections for readers of the repository.
 """
 from __future__ import annotations
 
@@ -891,3 +894,283 @@ md: list[str] = [
 OUT.write_text("\n".join(md))
 print(f"wrote THESIS.md: {len(claims)} claims, {tally['for']} for, {tally['against']} against, {tally['open']} not settled, "
       f"settled through {settled}")
+
+
+# ---- The site's thesis page ------------------------------------------------------------------------------------------
+# nearhub.tech/thesis/ tells the same case from the same figures, shorter: each point is made once, and the sections for
+# readers of the repository (the sample prompt's hypothesis, Check it yourself, How each claim is measured) and the
+# history of the claim set stay in THESIS.md. tools/site_pages.py makes this text the page.
+PAGE = ROOT / "site" / "thesis" / "index.md"
+
+
+def page() -> list[str]:
+    """The thesis page's Markdown. Its opening line gives the days the data runs through, which the page prints under its
+    title; the page shows the sections from The verdict on."""
+    two_ways = (
+        f"Of the {len(by_reading['state'])} that test where NEAR stands today, "
+        f"{sum(1 for c in by_reading['state'] if c['stands'] == 'for')} support it; of the {len(by_reading['direction'])} "
+        f"that test which way it is moving, {sum(1 for c in by_reading['direction'] if c['stands'] == 'for')} do. "
+    ) if by_reading["state"] and by_reading["direction"] else ""
+    ramp_line = (f"HSP-029, which sets that cut, has passed its vote but is not in force: validators must adopt it first, "
+                 f"so {CUT} is a scenario, not a schedule." if ramp["status"] == "passed_vote_not_in_force" else
+                 f"The {CUT} rate is HSP-029's end state; its status in the registry is `{ramp['status']}`.")
+    watch_line = (f"All {COUNT[len(watch)]} hold today." if not watch_failing else
+                  f"{COUNT[watch_failing].capitalize()} {'does' if watch_failing == 1 else 'do'} not hold today.")
+
+    # The verdict, with the price both multiples are counted at said once, under How far away
+    if dilution["offset_share"] >= 1:
+        verdict = (f"**The gap has closed.** {NEEDS} Over the 30 days to {day(settled)} they came to "
+                   f"{pct(dilution['offset_share'])} of it, so they match it. Whether that lasts turns on the price, the fee "
+                   "rate and NEAR's share of fees, which are not forecast here.")
+    else:
+        if m_now <= 1:
+            match = (f"At NEAR's close on {day(price_day)}, today's Intents volume would already be enough to match it: the "
+                     f"break-even multiple is {m_now:.1f}×.")
+        else:
+            match = (f"To match it, Intents volume has to be {m_now:.1f}× today's, " +
+                     (f"or {m_cut:.1f}× {CUT_WHEN}." if m_cut > 1 else
+                      f"and {CUT_WHEN}, today's volume would be enough ({m_cut:.1f}×)."))
+        before = ("" if share_before is None else
+                  f", {'down from' if share_before > dilution['offset_share'] else 'up from'} {pct(share_before)} in the 30 "
+                  "days before")
+        verdict = (f"**Not yet.{f' The rating is {rated}.' if rated else ''}** {NEEDS} Over the 30 days to {day(settled)} "
+                   f"they offset {pct(dilution['offset_share'])} of it{before}. {match}{pace_line} That is arithmetic, not a "
+                   "forecast: [How far away](#how-far-away) sets out the sums.")
+    why = (f"**Why {rated}.** The test that decides the case, whether revenue and burn match the new NEAR, fails, so the "
+           f"evidence does not support buying on the case today. {direction_for} of the {len(by_reading['direction'])} tests "
+           "of which way NEAR is moving support it, so it does not support selling either. This is the author's reading of "
+           "the scorecard, not investment advice." if rated else "")
+    wallets_line = (
+        f"The revenue wallets are the {COUNT[len(revenue_wallets)]} accounts revenue.near.org names: "
+        f"{', '.join(revenue_wallets[:-1])} and {revenue_wallets[-1]}. Received means held in those accounts, not returned "
+        "to holders: the data records no rule for what that NEAR is used for."
+    ) if len(revenue_wallets) > 1 else ""
+
+    price_basis = (f"The multiples hold the price, the fee rate and NEAR's share of fees as measured, at NEAR's close of "
+                   f"${price_now:.2f} on {day(price_day)}."
+                   + (f" At the prices the wallets received over the 30 days, ${received_price:.2f} a NEAR on average, "
+                      f"today's multiple is {received_multiple:.1f}×." if received_multiple and received_price else ""))
+    how_far = [
+        "## How far away",
+        "",
+        f"Intents volume over the 30 days to {day(grown['as_of_date'])} was {usd(grown['volume_30d_usd'])}, against "
+        f"{usd(grown['volume_30d_year_earlier_usd'])} a year earlier. The years to break even at that pace, and at round "
+        "ones:",
+        "",
+        f"| Growth of Intents volume a year | Years to break even, issuance as now | Years after the cut to {CUT} |",
+        "|---|---|---|",
+        *horizon_rows,
+        "",
+        "The break-even multiple turns on NEAR's share of the fees charged on Intents:",
+        "",
+        f"| NEAR's share of fees | Multiple, issuance as now | Multiple, at {CUT} |",
+        "|---|---|---|",
+        *[f"| {pct(scenarios[('current', k)]['capture_rate']) + ', as measured' if k == 'measured' else trim(pct(scenarios[('current', k)]['capture_rate']))} | "
+          f"{scenarios[('current', k)]['breakeven_volume_multiple']:.2f}× | "
+          f"{scenarios[('hsp029_end_state', k)]['breakeven_volume_multiple']:.2f}× |" for k in CASES],
+        "",
+        f"{price_basis} Issuance is paid in NEAR and revenue is charged in dollars, so a higher price moves the break-even "
+        "further away and a lower one brings it closer.",
+        "",
+    ]
+
+    def reason(c: dict) -> str:
+        """Why the data cannot settle a claim: the first sentence of dim_claim.test, without the tables and files it
+        names. THESIS.md gives the whole test."""
+        text = re.sub(r"^Not (testable|settled):\s*", "", c["test"])
+        text = re.split(r"(?<=[a-z0-9)])\.\s", text, maxsplit=1)[0].rstrip(".")
+        text = re.sub(r"\s*\((?:registry/|gold\.|silver\.|fct_|dim_|stg_)[^)]*\)", "", text)
+        return text[:1].upper() + text[1:]
+
+    tripped = ("So revenue here is what the wallets received on chain, not what NEAR reports, until a cause for the gap is "
+               "published." if revenue_check["status"] == "fails" else "")
+
+    # What to watch: only what is still ahead of the data, whatever the registry calls an event dated on or before it
+    def event(e: dict) -> str:
+        if "HSP-029" in e["title"] and "timelock" in e["title"].lower():
+            return f"{e['title']}. That does not start the cut to {CUT}: validators must still adopt it."
+        if re.search(r"Sweat Wallet due to end", e["title"], re.I):
+            return (f"Sweat Wallet is due to end in its present form. Its relayer carried {pct(sweat['share'])} of the "
+                    f"transactions outside the batch streams over the 30 days to {day(sweat['d'])}, so another break in "
+                    "the transaction counts is likely.")
+        return f"{e['title']}. {e['detail'].rstrip('.')}."
+
+    v1 = ("NearBlocks switches /v1 off, and with it the signer count behind the usage claim. NEAR's public BigQuery "
+          "dataset, which counts the same signers "
+          + (f"on every one of the {signers_bq['b']} days both hold" if signers_bq["a"] == signers_bq["b"] else
+             f"on {signers_bq['a']} of the {signers_bq['b']} days both hold")
+          + ", can carry it on.")
+    month_end = (f"{months['next_end']:%B %Y} closes, and the {len(complete)} claims that read complete months"
+                 + (f", {complete_for} of them for the case today," if complete_for else "")
+                 + f" move to the {'three months' if three else 'months'} to {day(months['next_end'])}.")
+    cut = None
+    if cut_vote and cut_vote["in_force_date"] is None:
+        steps = ([f"after a grace period of {cut_vote['grace_days']} days"] if cut_vote["grace_days"] else []) + \
+                ([f"the cap falls in a straight line over {cut_vote['ramp_months']} months"] if cut_vote["ramp_months"] else [])
+        took = (f"The one other voted change here took {precedents[0]['days']} days from the end of its vote to come into "
+                "force." if len(precedents) == 1 else
+                f"The {len(precedents)} other voted changes here took between {min(d['days'] for d in precedents)} and "
+                f"{max(d['days'] for d in precedents)} days from the end of their votes to come into force."
+                if precedents else "")
+        cut = (f"HSP-029's cut to {CUT} comes into force" + (f": {', '.join(steps)}." if steps else ".")
+               + (f" {took}" if took else ""))
+    ahead = sorted(
+        [(e["event_date"], event(e)) for e in events if e["event_date"] > last_day]
+        + ([(V1_ENDS, v1)] if V1_ENDS > last_day else [])
+        + ([(months["next_end"], month_end)] if complete else [])
+        + ([(None, cut)] if cut else []),
+        key=lambda r: (r[0] is None, r[0] or date.min))
+
+    # Limits: what the results lean on, each said once
+    nearest_line = "- " + " ".join(filter(None, [
+        (f"The result nearest its bar is \"{nearest['claim']}\": {figure(nearest['value'], nearest['unit'])} against a bar "
+         f"of {WORDS[nearest['comparison']]} {figure(nearest['threshold'], nearest['unit'], True)}; reversed, the count "
+         f"would be {turned(nearest)[0]} for and {turned(nearest)[1]} against.") if nearest else "",
+        (f"Of the claims that read any rise or fall, the smallest change is \"{least['claim']}\", "
+         f"{figure(least['value'], least['unit'])}; reversed, the count would be {turned(least)[0]} for and "
+         f"{turned(least)[1]} against.") if least else ""]))
+
+    def leans(c: dict) -> str:
+        """Why a result for the case is a close call: its value, its bar, and the reading that would turn it."""
+        bar = f"{WORDS[c['comparison']]} {figure(c['threshold'], c['unit'], True)}"
+        if c["claim_id"] == "zcash_is_on_a_fifth_of_volume":
+            return (f"Zcash is on one side of {figure(c['value'], c['unit'])} of 1Click volume against a bar of {bar}, and "
+                    f"of {pct(zec_month['v'])} in {zec_month['d']:%B %Y} alone.")
+        return (f"The share of supply still locked, {figure(c['value'], c['unit'])}, counts the {near(strict['never'])} in "
+                "lockups whose owners never switched transfers on as unlocked, as NEAR Explorer does"
+                + (f"; counted as locked it would be {figure(strict['share'], c['unit'])}, over the bar of {bar}."
+                   if over_bar else "."))
+
+    close_calls = {1: "One result for the case sits close to its bar or rests on a definition.",
+                   2: "Two results for the case sit close to their bars or rest on a definition."}
+    shared_months = (
+        f"- {len(shared)} of the {tally['for']} results for the case read the same {span}, to {day(months['this_end'])}" +
+        (f", and {len(shared_intents)} of them measure NEAR Intents, so one strong or weak {stretch} for Intents would "
+         f"move those {len(shared_intents)} together: they are fewer independent pieces of evidence than their number "
+         "suggests." if len(shared_intents) >= 2 else
+         f", so one strong or weak {stretch} would move them together: they are fewer independent pieces of evidence "
+         "than their number suggests.")
+    ) if len(shared) >= 3 else ""
+    chain = (
+        f" The chain's record checks their direction, not their dollars: over the three months to "
+        f"{day(months['this_end'])}, against the three before, transactions sent to `intents.near` changed by "
+        f"{signed(chain_check['txns'], 1)} and the volume NEAR reports by {signed(chain_check['volume'], 1)}."
+    ) if share_claim and share_claim["as_of_date"] == months["this_end"] and chain_check["txns"] is not None else ""
+    stamp = ""
+    if proof_file.exists():
+        stamp = (" The claims file is timestamped with an OpenTimestamps proof, so a later change to a bar would show."
+                 if stamped == hashlib.sha256(claims_file.read_bytes()).digest() else ots_line)
+    # The bars note without the column it ends on, which THESIS.md's table of how each claim is measured shows
+    bars = re.sub(r";\s*why_this_threshold\b.*$", "", bars_note) if bars_note else ""
+    limits = [
+        *([f"- {bars}.{stamp}"] if bars else []),
+        f"- The ETF claim reads the last 30 days, {figure(etf['ratio_30d'], 'multiple')} what the chain issued. Since its "
+        f"first trading day the fund has taken in {etf['ratio_all']:.2f}×, but "
+        f"{pct(etf['first_week_near'] / etf['held_near'], 0)} of the NEAR it holds arrived in its first week, and it has "
+        f"handed back {near(etf['peak_near'] - etf['held_near'])} since its peak on {day(etf['peak_day'])}.",
+        f"- The share of new NEAR received by the wallets or burned is up on the 90 days before, but not steadily: over the "
+        f"270 days to {day(settled)} the 30-day share moved between {pct(offset_range['low'])} and "
+        f"{pct(offset_range['high'])}.",
+        *([nearest_line] if nearest or least else []),
+        *([f"- {close_calls[len(leaning)]} {' '.join(leans(c) for c in leaning)} {IF_ALL[len(leaning)].capitalize()}, "
+           f"the count would be {tally['for'] - len(leaning)} for and {tally['against'] + len(leaning)} against."]
+          if leaning else []),
+        *([f"- The sums set revenue against new NEAR only, but NEAR that already existed reaches the market too: "
+           f"`treasury.near` paid out {near(treasury['paid'])} in {treasury['transfers']} transfers between "
+           f"{day(treasury['first_day'])} and {day(treasury['last_day'])}, "
+           f"{pct(treasury['paid'] / created_year['supply'])} of supply, beside the {near(created_year['minted'])} "
+           f"created over the 365 days to {day(last_day)}. The Supply page charts the payouts."]
+          if treasury["paid"] and treasury["paid"] >= 1e6 else []),
+        *([shared_months] if shared_months else []),
+        f"- Intents volume and fees are NEAR's own published series.{chain} Revenue rebuilt from the wallets' transfers, "
+        f"{usd(wallets['value_b'])} all time, is "
+        + (f"within {wallets['diff_pct']:.2f}% of" if wallets["status"] == "agree" else f"{wallets['diff_pct']:.2f}% from")
+        + f" DefiLlama's {usd(wallets['value_a'])}, but DefiLlama counts the same wallets, so this confirms the count and "
+        "nothing more.",
+        f"- Market caps are not on one supply rule: NEAR's counts nearly all of its supply, each peer's what its project "
+        f"reports as circulating. Most of what DefiLlama counts as app fees is passed on to others, so the valuation result "
+        f"leans on its basis: NEAR is {premium['app_fees']:.2f}× the median peer on app fees and "
+        f"{premium['app_revenue']:.2f}× on the fees applications keep.",
+        f"- {pct(month['confidential_volume_share'], 0)} of Intents volume in {month['month_start']:%B %Y} settled "
+        "confidentially, and that share is rising, so less of Intents can be checked from outside.",
+        f"- Across the warehouse, {recon['independent_agree']} comparisons between independent sources agree, "
+        f"{recon['shared_agree']} agree but share an upstream, and {recon['differs']} differ; the Checks page gives the "
+        "reason for each difference.",
+        "- This is an entry in the NEAR HACKATHON Investment Thesis track, whose prizes are paid in NEAR, so the author "
+        "could gain exposure to the asset analysed here. It is independent of the NEAR Foundation and not investment "
+        "advice.",
+    ]
+
+    return [
+        "# The long case for NEAR, and what the data says about it",
+        "",
+        f"_The text of the site's thesis page, nearhub.tech/thesis/, written by `make thesis` with THESIS.md from the "
+        f"warehouse pinned at {pinned}: data through {day(last_day)}, fees and revenue settled through {day(settled)}. "
+        "THESIS.md gives the whole case and how each claim is measured._",
+        "",
+        "## The verdict",
+        "",
+        verdict,
+        "",
+        *([why, ""] if why else []),
+        "## The claim",
+        "",
+        f"Over the 30 days to {day(settled)}, NEAR created {near(dilution['minted_30d_near'])}, which is "
+        f"{pct(dilution['gross_inflation_rate'], 2)} of supply a year. Gas burned and the NEAR its revenue wallets "
+        f"received came to {pct(dilution['offset_share'])} of that: {received_points:.1f}% received and held by the "
+        f"wallets, {share_points - received_points:.1f}% burned. **The long case is that this gap closes:** NEAR Intents "
+        f"keeps growing, NEAR keeps a larger share of the fees charged on it, and issuance falls to {CUT} a year. "
+        f"{ramp_line}",
+        "",
+        *([wallets_line, ""] if wallets_line else []),
+        f"Only the burned part leaves supply, so total supply grows {pct(supply_growth, 2)} a year and the NEAR outside "
+        f"the revenue wallets {pct(dilution['net_inflation_rate'], 2)}." + (f" {staking}" if staking else ""),
+        "",
+        f"The warehouse holds {tested} claims the data can settle, each with a measurement and a bar: "
+        f"**{tally['for']} support the long case and {tally['against']} count against it**. {two_ways}The count is not a "
+        "vote: the claims do not weigh the same, and the one that decides the case, how far revenue is from covering "
+        f"issuance, is among those {by_id['a_doubling_of_volume_reaches_deflation_after_the_cut']['stands']}. "
+        f"{COUNT[tally['open']].capitalize()} more cannot be settled yet.",
+        "",
+        *how_far,
+        "## Evidence for",
+        "",
+        "These results support the long case: a bull claim that holds, or a bear claim that fails.",
+        "",
+        *table([c for c in claims if c["stands"] == "for"]),
+        "",
+        "## Evidence against",
+        "",
+        "These results count against it: a bull claim that fails, or a bear claim that holds.",
+        "",
+        *table([c for c in claims if c["stands"] == "against"]),
+        "",
+        "## What the data cannot settle yet",
+        "",
+        *[f"- **{c['claim']}.** {reason(c)}." for c in claims if c["stands"] == "open"],
+        "",
+        "## What would change my mind",
+        "",
+        f"{COUNT[len(watch)].capitalize()} claims are kept as tripwires: the case weakens when one stops holding. "
+        f"{watch_line}",
+        "",
+        *[f"- **{c['claim']}.** It {c['status']}: {figure(c['value'], c['unit'])} against a bar of "
+          f"{WORDS[c['comparison']]} {figure(c['threshold'], c['unit'], True)}."
+          + (f" {tripped}" if tripped and c["claim_id"] == "revenue_reaches_the_wallets" else "") for c in watch],
+        "",
+        f"Beyond those, two figures decide the case: the share of new NEAR the wallets receive or burn, "
+        f"{pct(dilution['offset_share'])} now, has to reach 100%, and the break-even multiple, "
+        f"{scenario['current']['breakeven_volume_multiple']:.1f}× now, has to reach 1×.",
+        "",
+        *(["## What to watch", "", *[f"- **{day(d) if d else 'No date set'}.** {text}" for d, text in ahead], ""]
+          if ahead else []),
+        "## Limits",
+        "",
+        *limits,
+        "",
+    ]
+
+
+PAGE.parent.mkdir(parents=True, exist_ok=True)
+PAGE.write_text("\n".join(page()))
+print("wrote site/thesis/index.md, the text of the site's thesis page")

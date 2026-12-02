@@ -1,12 +1,12 @@
 """`make site`, step 3: tie the page to the files it loads and stamp crawl metadata.
 
   .venv/bin/python -m tools.site_stamp
-site/index.html loads four scripts from site/shared/. Each link carries `?v=` and the first eight characters of
-that file's SHA-256, so a browser or a host never pairs a cached old data file with a new page. The page changes
-only when a file it loads changed, so running this twice in a row changes nothing. It also writes the data's date
-into the footer's "Data through", updates JSON-LD dateModified and site/sitemap.xml from data/PINNED, and fills
-the <noscript> summary inside <main> from the warehouse so non-JS crawlers read the same live thesis without
-altering the visible site.
+site/index.html loads five scripts and two stylesheets from site/shared/. Each link carries `?v=` and the first eight
+characters of that file's SHA-256, so a browser or a host never pairs a cached old file with a new page. The page
+changes only when a file it loads changed, so running this twice in a row changes nothing. It also writes the data's
+date into the footer's "Data through", updates JSON-LD dateModified from data/PINNED, and fills the <noscript> summary
+inside <main> from the warehouse so non-JS crawlers read the same live thesis without altering the visible site.
+tools/site_pages (step 4) then copies the stamped page to each page's own address and writes site/sitemap.xml.
 """
 from __future__ import annotations
 
@@ -21,14 +21,15 @@ from typing import List, Tuple
 import duckdb
 
 from tools.catalog import verdict
+from tools.site_pages import PAGES
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "site" / "index.html"
-SITEMAP = ROOT / "site" / "sitemap.xml"
 WAREHOUSE = ROOT / "data" / "warehouse.duckdb"
 PINNED = ROOT / "data" / "PINNED"
-SITE_URL = "https://nearhub.tech"
-SCRIPTS = ("catalog.js", "data.js", "charts.js", "viz.js")
+# Each file the page loads from site/shared/, with the attribute that names it
+FILES = (("src", "catalog.js"), ("src", "data.js"), ("src", "charts.js"), ("src", "viz.js"), ("src", "app.js"),
+         ("href", "app.css"), ("href", "app-tail.css"))
 
 SUBJECT_SUMMARIES: Tuple[Tuple[str, str], ...] = (
     ("NEAR Intents", "Cross-chain swaps settled through NEAR: where the volume goes, who pays for it, and how much reaches NEAR's wallets."),
@@ -58,23 +59,6 @@ def _fmt_usd_compact(value: float) -> str:
 def _md_bold_to_html(text: str) -> str:
     escaped = html_lib.escape(text)
     return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
-
-
-def build_sitemap(lastmod: str) -> str:
-    urls = (
-        f"{SITE_URL}/",
-        f"{SITE_URL}/docs/",
-    )
-    entries = "\n".join(
-        f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{lastmod}</lastmod>\n  </url>"
-        for u in urls
-    )
-    return (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"{entries}\n"
-        "</urlset>\n"
-    )
 
 
 def build_noscript_summary(con: duckdb.DuckDBPyConnection) -> str:
@@ -112,8 +96,9 @@ def build_noscript_summary(con: duckdb.DuckDBPyConnection) -> str:
         f"{', more than that' if closed else ''}."
     )
     li = lambda items: "".join(f"<li>{html_lib.escape(item)}</li>" for item in items)
+    folder = {p.name: p.slug for p in PAGES}
     subjects_html = "".join(
-        f"<li><strong>{html_lib.escape(name)}:</strong> {html_lib.escape(desc)}</li>"
+        f'<li><a href="{folder[name]}/"><strong>{html_lib.escape(name)}</strong></a>: {html_lib.escape(desc)}</li>'
         for name, desc in SUBJECT_SUMMARIES
     )
     return (
@@ -141,8 +126,10 @@ def build_noscript_summary(con: duckdb.DuckDBPyConnection) -> str:
         f"<p>Every chart and scorecard test is built from an open DuckDB and Parquet warehouse "
         f"({tables_n} gold tables and {cols_n} documented columns) that anyone can rebuild from committed raw data.</p>"
         '<ul>'
+        '<li><a href="thesis/">The thesis: the verdict, the arithmetic and the evidence for and against</a></li>'
         f'<li><a href="docs/">NEAR Hub Docs: guide to all {tables_n} warehouse tables and {cols_n} fields</a></li>'
         '<li><a href="https://github.com/mojtb/near-hub">Source code, SQL queries, and thesis methodology on GitHub</a></li>'
+        '<li><a href="about/">About NEAR Hub: who writes it, how the claims are tested, how to reach the author</a></li>'
         "</ul>"
         "</section>"
         "</article>"
@@ -152,12 +139,12 @@ def build_noscript_summary(con: duckdb.DuckDBPyConnection) -> str:
 def main() -> None:
     page_text = PAGE.read_text()
     updated = page_text
-    for name in SCRIPTS:
+    for attr, name in FILES:
         path = ROOT / "site" / "shared" / name
         if not path.exists():
             sys.exit(f"{path.relative_to(ROOT)} is missing: run `make site` from the start")
         tag = hashlib.sha256(path.read_bytes()).hexdigest()[:8]
-        updated, found = re.subn(rf'(src="shared/{re.escape(name)})(?:\?v=[^"]*)?"', rf'\1?v={tag}"', updated)
+        updated, found = re.subn(rf'({attr}="shared/{re.escape(name)})(?:\?v=[^"]*)?"', rf'\1?v={tag}"', updated)
         if found != 1:
             sys.exit(f"site/index.html should load shared/{name} exactly once, found {found}")
 
@@ -171,9 +158,6 @@ def main() -> None:
     pin_date = PINNED.read_text().strip() if PINNED.exists() else (as_of_iso or "")
     if pin_date:
         updated = re.sub(r'("dateModified"\s*:\s*")\d{4}-\d{2}-\d{2}(")', rf"\g<1>{pin_date}\g<2>", updated)
-        sitemap_text = build_sitemap(pin_date)
-        if not SITEMAP.exists() or SITEMAP.read_text() != sitemap_text:
-            SITEMAP.write_text(sitemap_text)
 
     if "<!-- seo:start -->" in updated and "<!-- seo:end -->" in updated and WAREHOUSE.exists():
         con = duckdb.connect(str(WAREHOUSE), read_only=True)
@@ -188,7 +172,7 @@ def main() -> None:
 
     if updated != page_text:
         PAGE.write_text(updated)
-    print("site/index.html loads the four files in site/shared/ by their hashes (and site/sitemap.xml is stamped)")
+    print(f"site/index.html loads the {len(FILES)} files in site/shared/ by their hashes")
 
 
 if __name__ == "__main__":
