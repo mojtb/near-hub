@@ -38,6 +38,59 @@ SITE_URL = "https://nearhub.tech"
 DOCS_TITLE = "NEAR Hub Docs: NEAR Protocol Data Warehouse & Table Guide"
 
 
+# Where each table can be downloaded: the files the nightly job publishes, the same files the live site is built from
+DATA_URL = "https://raw.githubusercontent.com/mojtb/near-hub/refs/heads/data/nightly"
+DATA_TERMS = "https://github.com/mojtb/near-hub/blob/main/DATA_NOTICE.md"
+CREATOR = {"@type": "Person", "name": "Mo_DeFi", "url": "https://x.com/Mo_DeFi",
+           "sameAs": ["https://x.com/Mo_DeFi", "https://github.com/mojtb"]}
+
+
+def first_sentence(text: str) -> str:
+    m = re.match(r"(.+?[.!?])(?:\s|$)", " ".join(text.split()))
+    return m.group(1) if m else " ".join(text.split())
+
+
+def area_dataset(area: str, tables: List[Dict[str, Any]], pin: str) -> Dict[str, Any]:
+    """One area of the warehouse as a Dataset in the form search engines read: what it holds, the days it covers, its
+    terms, and a file to download for each table (Parquet, and CSV where the build writes one)."""
+    slug = re.sub(r"[^a-z0-9]+", "-", area.lower()).strip("-")
+    lead = (f"{len(tables)} tables of NEAR Protocol data from the NEAR Hub open warehouse, area \"{area}\". The warehouse is "
+            "DuckDB and Parquet, rebuilt each night from public sources, and every table states the days it covers. Tables: ")
+    parts, room = [], 4900 - len(lead)
+    for i, t in enumerate(tables):
+        part = f"{t['name']}: {first_sentence(t['description'])}"
+        if len(part) + 1 > room:
+            parts.append(f"and {len(tables) - i} more.")
+            break
+        parts.append(part)
+        room -= len(part) + 1
+    dated = [t for t in tables if t["first"] and t["last"]]
+    downloads = []
+    for t in tables:
+        downloads.append({"@type": "DataDownload", "name": f"{t['name']}.parquet", "encodingFormat": "application/vnd.apache.parquet",
+                          "contentUrl": f"{DATA_URL}/{t['path']}"})
+        csv = Path(t["path"]).with_suffix(".csv")
+        if (ROOT / csv).exists():
+            downloads.append({"@type": "DataDownload", "name": csv.name, "encodingFormat": "text/csv", "contentUrl": f"{DATA_URL}/{csv.as_posix()}"})
+    dataset = {
+        "@type": "Dataset",
+        "@id": f"{SITE_URL}/docs/#dataset-{slug}",
+        "name": f"NEAR Hub warehouse: {area}",
+        "description": lead + " ".join(parts),
+        "url": f"{SITE_URL}/docs/",
+        "keywords": ["NEAR Protocol", area, "on-chain data", "DuckDB", "Parquet"],
+        "creator": CREATOR,
+        "isAccessibleForFree": True,
+        "license": DATA_TERMS,
+        "dateModified": pin,
+        "includedInDataCatalog": {"@id": f"{SITE_URL}/docs/#datacatalog"},
+        "distribution": downloads,
+    }
+    if dated:
+        dataset["temporalCoverage"] = f"{min(t['first'] for t in dated)}/{min(max(t['last'] for t in dated), pin)}"
+    return dataset
+
+
 def build_head_seo(data: Dict[str, Any]) -> str:
     meta = data["meta"]
     desc = (f"Data dictionary for the NEAR Hub open NEAR Protocol warehouse: {meta['tables']} gold tables and "
@@ -46,14 +99,9 @@ def build_head_seo(data: Dict[str, Any]) -> str:
     title_html = html_lib.escape(DOCS_TITLE, quote=True)
     datasets = []
     for area in data["areas"]:
-        area_tables = [t["name"] for t in data["tables"] if t["area"] == area]
+        area_tables = [t for t in data["tables"] if t["area"] == area]
         if area_tables:
-            datasets.append({
-                "@type": "Dataset",
-                "name": f"NEAR Hub — {area}",
-                "description": f"{len(area_tables)} tables in the {area} area: {', '.join(area_tables)}.",
-                "url": f"{SITE_URL}/docs/",
-            })
+            datasets.append(area_dataset(area, area_tables, meta["pin"]))
     jsonld = json.dumps({
         "@context": "https://schema.org",
         "@graph": [
@@ -65,20 +113,16 @@ def build_head_seo(data: Dict[str, Any]) -> str:
                 "description": desc,
                 "inLanguage": "en",
                 "dateModified": meta["pin"],
-                "license": "https://github.com/mojtb/near-hub/blob/main/LICENSE",
+                "license": DATA_TERMS,
                 "isPartOf": {"@id": f"{SITE_URL}/#website"},
-                "creator": {
-                    "@type": "Person",
-                    "name": "Mo_DeFi",
-                    "url": "https://x.com/Mo_DeFi",
-                    "sameAs": ["https://x.com/Mo_DeFi", "https://github.com/mojtb/near-hub"],
-                },
+                "creator": CREATOR,
                 "keywords": [
                     "NEAR Protocol", "NEAR Intents", "on-chain data warehouse",
                     "DuckDB", "Parquet", "Bitwise NEAR ETF", "crypto analytics",
                 ],
-                "dataset": datasets,
+                "dataset": [{"@id": d["@id"]} for d in datasets],
             },
+            *datasets,
             {
                 "@type": "WebPage",
                 "@id": f"{SITE_URL}/docs/#webpage",
@@ -94,6 +138,7 @@ def build_head_seo(data: Dict[str, Any]) -> str:
     return (
         f'<title>{title_html}</title>\n'
         f'<meta name="description" content="{desc_attr}">\n'
+        '<meta name="robots" content="max-image-preview:large">\n'
         f'<link rel="canonical" href="{SITE_URL}/docs/">\n'
         '<meta property="og:type" content="website">\n'
         '<meta property="og:site_name" content="NEAR Hub">\n'

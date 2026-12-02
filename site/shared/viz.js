@@ -570,7 +570,7 @@
     warehouse: { name: 'This warehouse', logo: 'github', url: 'https://github.com', what: 'Rebuilt from committed raw data with make warehouse' },
   };
   const SOURCE_GROUPS = [['chain', 'Read from chain'], ['data', 'Data providers'], ['near', "NEAR's reports"], ['prices', 'Prices'], ['fund', 'The fund'], ['code', 'Code and labels']];
-  const logoOf = (id) => { const f = SOURCES[id].logo || id; return `shared/logos/${f.includes('.') ? f : f + '.png'}`; };
+  const logoOf = (id) => { const f = SOURCES[id].logo || id; return `${window.NH_ROOT || ''}shared/logos/${f.includes('.') ? f : f + '.png'}`; };
   const sources = (ids = []) => `<span class="src-row" role="list" aria-label="Sources">${ids.map((id) => {
     const s = SOURCES[id]; if (!s) return '';
     return `<a class="src" role="listitem" href="${s.url}" target="_blank" rel="noopener" data-src="${id}" aria-label="${s.name.replace(/"/g, '&quot;')}: ${s.what.replace(/"/g, '&quot;')}"><img src="${logoOf(id)}" alt="" width="18" height="18" loading="lazy"></a>`;
