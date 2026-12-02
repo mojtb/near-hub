@@ -47,4 +47,11 @@ Each of these ends with `make warehouse fingerprints catalog verify`, which must
   the form that takes a day. A data test fails until the two agree on the newest day. The thesis and the dashboard
   pick the claim up by themselves.
 - **A question on the dashboard:** add its figures to `tools/site_data.py` and its entry to `ANALYSES` in
-  `site/index.html`, with the query it draws, then run `make site`.
+  `site/shared/app.js`, with the query it draws, then run `make site`.
+- **A subject on the dashboard:** add it to `SUBJECTS` in `site/shared/app.js` and give it an address, a title and a
+  description in `PAGES` in `tools/site_pages.py`, then run `make site`. A test fails until the two lists agree.
+- **The site's thesis and About pages:** nearhub.tech/thesis/ is written from `site/thesis/index.md`, a shorter text
+  of the case that `tools/thesis.py` writes with `THESIS.md` from the same figures, so it changes with
+  `tools/thesis.py` and `make thesis`; each claim on it links to the question `CLAIM_AT` in `site/shared/app.js` names.
+  nearhub.tech/about/ is written from `tools/site_about.md`. Both are written by `tools/site_pages.py`, and a test fails
+  if a sentence meant for either page is missing from it.

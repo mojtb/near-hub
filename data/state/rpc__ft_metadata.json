@@ -5458,6 +5458,10 @@
    "decimals": 24,
    "symbol": "ironclawai"
   },
+  "coin.jellykit.near": {
+   "decimals": 24,
+   "symbol": "NJellykit"
+  },
   "coin.meme-legion.near": {
    "decimals": 24,
    "symbol": "Meme Legion"
@@ -9309,6 +9313,10 @@
   "glorilla.nearlytrade.near": {
    "decimals": 18,
    "symbol": "GLORILLA"
+  },
+  "gm.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "GM"
   },
   "gme.tkn.near": {
    "decimals": 8,
@@ -28804,6 +28812,10 @@
    "decimals": 18,
    "symbol": "TAKEOVER"
   },
+  "takraen.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TAKRAEN"
+  },
   "taler.nearlytrade.near": {
    "decimals": 18,
    "symbol": "TALER"
@@ -32575,6 +32587,14 @@
   "zacniggay.nearlytrade.near": {
    "decimals": 18,
    "symbol": "ZACNIGGAY"
+  },
+  "zai.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "ZAI"
+  },
+  "zai.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "ZAI"
   },
   "zakura.nearlytrade.near": {
    "decimals": 18,

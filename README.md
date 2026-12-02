@@ -160,13 +160,13 @@ These lines are generated from the warehouse, and `make verify` fails if they st
 <!-- expected:start -->
 - Data through: **2026-12-01**, the last full UTC day before the pinned snapshot of 2026-12-02; `dq_freshness` lists any source that ends earlier
 - Gold tables and columns: **99** and **977**
-- Reconciliation: **108** comparisons agree, **17** differ, each with a written explanation
+- Reconciliation: **106** comparisons agree, **19** differ, each with a written explanation
 - Issuance over the last 30 days, from supply change plus burn: **2.49%** a year, against **2.50%** in the protocol config
 - Circulating supply, built from NEAR's lockup contracts: **1,311.24M** NEAR, **99.85%** of total supply; on 2025-08-26, the last day NearBlocks computed its own, **1,249.72M** against **1,249.65M**
 - Captured Intents revenue, all time: **$10.88M** per DefiLlama, **$10.85M** rebuilt from wallet transfers
-- Public Intents volume, all time through 2026-11-22, the last full day of the latest Dune reading: **$33.61B** per NearBlocks, **$33.57B** per NEAR's dashboard on Dune
+- Public Intents volume, all time through 2026-12-01, the last full day of the latest Dune reading: **$33.66B** per NearBlocks, **$33.62B** per NEAR's dashboard on Dune
 - Chain Signatures: **16** MPC participants with a threshold of **11**
-- Largest Intents fee channel, per NEAR's dashboard on Dune as read on 2026-11-23: **swapkit**, with **73%** of listed fees
+- Largest Intents fee channel, per NEAR's dashboard on Dune as read on 2026-12-02: **swapkit**, with **73%** of listed fees
 - Bitwise NEAR ETF shares outstanding: **3,800,000** per the fund, **3,800,000** counted on chain in whole baskets
 <!-- expected:end -->
 
@@ -271,7 +271,7 @@ it can be inspected, and is not shown.
 | [`ingest/`](ingest) | One fetcher per source, run by `make ingest`; the BigQuery queries are in [`ingest/sql/bigquery/`](ingest/sql/bigquery) |
 | [`warehouse/`](warehouse) | The dbt models: silver types each response, gold holds the tables a reader should use, and the data tests |
 | [`tools/`](tools) | The build steps: export, verify, catalog, thesis, the site's data and the table guide |
-| [`site/`](site) | The dashboard, served at [nearhub.tech](https://nearhub.tech): one page, its data, and the table guide in `site/docs/` |
+| [`site/`](site) | The dashboard, served at [nearhub.tech](https://nearhub.tech): one page, a copy of it at each subject's own address (nearhub.tech/supply/ and so on), the thesis and an About page (nearhub.tech/thesis/, nearhub.tech/about/), its data, and the table guide in `site/docs/` |
 | [`docs/`](docs) | Method notes: architecture, sources, reconciliation, the catalog and dated audits |
 | [`tests/`](tests) | Unit tests for the fetchers, the tools and the warehouse |
 
@@ -304,7 +304,7 @@ independent project, not affiliated with the NEAR Foundation, and nothing here i
   separate submission; `tools/import_legacy_snapshot.py` records how.
 - **Libraries:** dbt-core, dbt-duckdb, DuckDB, requests and pytest, pinned in `requirements.lock`. The dashboard loads
   D3, ECharts and its fonts from a CDN.
-- **AI assistance:** written with Claude Code. The five readings of NEAR's dashboard on Dune were taken by an
+- **AI assistance:** written with Claude Code. The six readings of NEAR's dashboard on Dune were taken by an
   AI-driven browser at the author's instruction; [DATA_NOTICE.md](DATA_NOTICE.md) says how.
 - **Self-reported data:** figures from NEAR's own dashboard on Dune and from revenue.near.org are NEAR's reports about
   itself. Every table built from them says so, and [DATA_NOTICE.md](DATA_NOTICE.md) says how each reading was taken.

@@ -51,6 +51,7 @@ site:  ## Rebuild every number and chart on the dashboard from the warehouse, in
 	$(PY) -m tools.site_data
 	$(PY) -m tools.site_catalog
 	$(PY) -m tools.site_stamp
+	$(PY) -m tools.site_pages
 	@# The guide is rebuilt with the dashboard. A gold table it has no history line for stops the guide, not the dashboard.
 	-$(PY) -m tools.docsite
 	@echo "Site built as of $(AS_OF): open site/index.html"
@@ -60,6 +61,8 @@ docs:  ## Rebuild the guide to every gold table and field, into site/docs/ (no n
 
 thesis:  ## Rewrite THESIS.md from the claim scorecard in the warehouse (no network, no keys)
 	$(PY) -m tools.thesis
+	@# tools.thesis also writes the text of the site's thesis page, so the page is written again with it
+	$(PY) -m tools.site_pages
 
 query:  ## Run SQL against the warehouse: make query SQL="select * from gold.fct_mpc_state"
 	@# SQL_TEXT is SQL as it was typed: make would otherwise expand a $ in it (a regex anchor, a dollar amount).

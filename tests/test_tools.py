@@ -149,6 +149,8 @@ def test_site_seo_files_and_valid_head_structure():
     import re
     import xml.etree.ElementTree as ET
 
+    from tools.site_pages import PAGES
+
     site = REPO / "site"
     robots = (site / "robots.txt").read_text()
     assert "Sitemap: https://nearhub.tech/sitemap.xml" in robots
@@ -158,21 +160,192 @@ def test_site_seo_files_and_valid_head_structure():
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [el.text for el in root.findall("s:url/s:loc", ns)]
     lastmods = [el.text for el in root.findall("s:url/s:lastmod", ns)]
-    assert locs == ["https://nearhub.tech/", "https://nearhub.tech/docs/"]
-    assert lastmods == [pin, pin]
+    assert locs == [p.url for p in PAGES] + ["https://nearhub.tech/docs/"]
+    assert lastmods == [pin] * len(locs)
 
-    for rel, canonical in (("index.html", "https://nearhub.tech/"), ("docs/index.html", "https://nearhub.tech/docs/")):
+    pages = [(f"{p.slug}/index.html" if p.slug else "index.html", p.url, p.kind) for p in PAGES]
+    for rel, canonical, kind in pages + [("docs/index.html", "https://nearhub.tech/docs/", "view")]:
         doc = (site / rel).read_text()
         head = re.search(r"<head>(.*?)</head>", doc, re.S).group(1)
         body = re.search(r"<body>(.*?)</body>", doc, re.S).group(1)
         assert "<title>" in head and "<title>" not in body
         assert f'<link rel="canonical" href="{canonical}">' in head
+        assert '<meta name="robots" content="max-image-preview:large">' in head
         assert "claude:viewport-fit-sides" not in doc
         ld_matches = re.findall(r'<script type="application/ld\+json">(.*?)</script>', head, re.S)
         assert len(ld_matches) == 1
         ld = json.loads(ld_matches[0])
         assert ld["@context"] == "https://schema.org"
-        assert "<noscript>" in body and "<h1>" in body
+        # A page of text has its words in the page, so it needs no summary for readers without scripts
+        assert ("<noscript>" in body) == (kind != "text") and "<h1>" in body, rel
         if rel == "index.html":
             assert 'href="docs/"' in body
 
+
+
+def test_each_page_has_its_own_address_title_and_description():
+    """Every page at its own address says what it is: a title and description of its own, a canonical address and share
+    tags that agree, structured data naming its place in the site, and links that work from its folder."""
+    import re
+
+    from tools.site_pages import PAGES
+
+    site = REPO / "site"
+    assert len({p.slug for p in PAGES}) == len({p.key for p in PAGES}) == len({p.title for p in PAGES}) == len(PAGES)
+    for page in PAGES:
+        assert len(page.title) <= 60 and 50 <= len(page.description) <= 160, page.slug
+        doc = (site / (f"{page.slug}/index.html" if page.slug else "index.html")).read_text()
+        head = re.search(r"<head>(.*?)</head>", doc, re.S).group(1)
+        meta = dict(re.findall(r'<meta (?:name|property)="([^"]+)" content="([^"]*)">', head))
+        title = page.title.replace("&", "&amp;")
+        description = page.description.replace("&", "&amp;")
+        assert re.search(r"<title>(.*?)</title>", head).group(1) == title
+        assert meta["description"] == meta["og:description"] == meta["twitter:description"] == description
+        assert meta["og:title"] == meta["twitter:title"] == title
+        assert meta["og:url"] == page.url
+        listed = json.loads(re.search(r'<script type="application/json" id="nh-pages">(.*?)</script>', head, re.S).group(1))
+        assert [(p["slug"], p["key"], p["title"], p["description"]) for p in listed] == \
+            [(p.slug, p.key, p.title, p.description) for p in PAGES]
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', head, re.S).group(1))["@graph"]
+        webpage = next(node for node in graph if node["@type"] in ("WebPage", "AboutPage"))
+        assert webpage["url"] == page.url and webpage["description"] == page.description
+        if not page.slug:
+            assert '<html lang="en">' in doc
+            continue
+        assert f'<html lang="en" data-page="{page.key}" data-root="../">' in doc
+        crumbs = next(node for node in graph if node["@type"] == "BreadcrumbList")["itemListElement"]
+        assert [c["item"] for c in crumbs] == ["https://nearhub.tech/", page.url]
+        # One folder down, every link to the site's own files climbs out of the folder first
+        for value in re.findall(r'\s(?:href|src)="([^"]*)"', doc):
+            assert re.match(r"(?:https?:|//|/|#|mailto:|\.\./)", value), (page.slug, value)
+
+
+def test_site_pages_are_what_the_build_writes():
+    """The copies at each address, the home page's head and the sitemap are written from site/index.html; a change
+    to that page or to the list of pages shows here until `make site` is run."""
+    from tools import site_pages
+
+    home, pages, sitemap = site_pages.build(site_pages.PAGE.read_text())
+    assert home == site_pages.PAGE.read_text()
+    assert sitemap == site_pages.SITEMAP.read_text()
+    for page, text in pages:
+        assert text == (site_pages.SITE / page.slug / "index.html").read_text(), page.slug
+    assert site_pages.build(home)[0] == home
+
+
+def test_every_subject_on_the_dashboard_has_a_page():
+    """The subjects the scripts draw (SUBJECTS in site/shared/app.js) and the pages with an address agree, name for name."""
+    import re
+
+    from tools.site_pages import PAGES
+
+    app = (REPO / "site" / "shared" / "app.js").read_text()
+    block = app[app.index("const SUBJECTS=["):app.index("\n];", app.index("const SUBJECTS=["))]
+    subjects = re.findall(r"\{id:'([a-z]+)',short:'[^']*',name:'([^']*)'", block)
+    assert len(subjects) == block.count("{id:'") > 0
+    assert [(f"s-{sid}", name) for sid, name in subjects] == [(p.key, p.name) for p in PAGES if p.key.startswith("s-")]
+
+
+def _page_text(doc: str) -> str:
+    """The words a reader sees in a page's <main>, with the spaces evened out."""
+    import html
+    import re
+
+    main = re.search(r'<main id="main">(.*?)</main>', doc, re.S).group(1)
+    words = re.sub(r"<[^>]+>", " ", re.sub(r"</?(?:a|strong|em|code)\b[^>]*>", "", main))
+    return re.sub(r"\s+", " ", html.unescape(words))
+
+
+def _md_text(text: str) -> str:
+    """A line of Markdown as plain words: a link is its label, and bold, code and escapes are dropped."""
+    import re
+
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text).replace("**", "").replace("`", "").replace("\\|", "|")
+    return re.sub(r"\s+", " ", re.sub(r"^(?:- |\d+\. )", "", text)).strip()
+
+
+def test_thesis_page_is_its_text_with_the_claims_linked():
+    """nearhub.tech/thesis/ is site/thesis/index.md, the shorter text tools/thesis.py writes with THESIS.md: every section
+    under the id GitHub gives it, every sentence and table cell, and each claim linked to the question that charts it.
+    THESIS.md's sections for readers of the repository are not on it, and the two give the same count. Its structured
+    data names it an article by the site's author."""
+    import re
+
+    from tools import site_pages
+
+    md = site_pages.THESIS.read_text()
+    thesis = (REPO / "THESIS.md").read_text()
+    doc = (REPO / "site" / "thesis" / "index.html").read_text()
+    text = _page_text(doc)
+    body = md[md.index("\n## "):]
+    headings = re.findall(r"^## (.+)$", md, re.M)
+    ids = re.findall(r'<h2 id="(?!sp-toc-h)([^"]+)">', doc)
+    assert ids == [site_pages.heading_id(h, set()) for h in headings] and "how-far-away" in ids
+    left = [site_pages.heading_id(h, set()) for h in re.findall(r"^## (.+)$", thesis, re.M)]
+    assert {"check-it-yourself", "how-each-claim-is-measured"} <= set(left) - set(ids)
+    # Written from the same figures, the page and THESIS.md give the count in the same words
+    count = re.search(r"\*\*\d+ support the long case and \d+ count against it\*\*", md)
+    assert count and count.group(0) in thesis
+    assert f'href="{site_pages.REPO_URL}/blob/main/THESIS.md#how-each-claim-is-measured"' in doc
+    assert "[How far away](#how-far-away)" in md  # the text's own link to a section, which these ids keep working
+    for line in body.splitlines():
+        if not line.strip() or re.fullmatch(r"\|[-| :]+\|", line.strip()):
+            continue
+        if line.startswith("|"):
+            for cell in site_pages.table_cells(line):
+                assert _md_text(cell) in text, cell
+        else:
+            assert _md_text(line.lstrip("# ")) in text, line[:80]
+    assert "Data through" in text
+
+    places = site_pages.claim_places((REPO / "site" / "shared" / "app.js").read_text(),
+                                     (REPO / "registry" / "claims.csv").read_text())
+    assert places
+    for claim_id, (words, to) in places.items():
+        # Where the thesis states the claim: in the tables of evidence, or in the claims the data cannot settle
+        assert f'<a href="../{to}">{site_pages.attr(words)}</a>' in doc, claim_id
+
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S).group(1))["@graph"]
+    article = next(node for node in graph if node["@type"] == "Article")
+    assert article["headline"] == re.search(r"^# (.+)$", md, re.M).group(1) == re.search(r"^# (.+)$", thesis, re.M).group(1)
+    assert article["dateModified"] == (REPO / "data" / "PINNED").read_text().strip()
+    assert article["datePublished"] <= article["dateModified"] and article["author"]["name"] == "Mo_DeFi"
+
+
+def test_about_page_is_written_from_its_markdown():
+    """nearhub.tech/about/ is tools/site_about.md: every section and sentence, with an AboutPage naming the author."""
+    import re
+
+    from tools import site_pages
+
+    md = (REPO / "tools" / "site_about.md").read_text()
+    doc = (REPO / "site" / "about" / "index.html").read_text()
+    text = _page_text(doc)
+    assert re.findall(r'<h2 id="(?!sp-toc-h)([^"]+)">', doc) == [site_pages.heading_id(h, set()) for h in re.findall(r"^## (.+)$", md, re.M)]
+    for line in md.splitlines():
+        if line.strip():
+            assert _md_text(line.lstrip("# ")) in text, line[:80]
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S).group(1))["@graph"]
+    about = next(node for node in graph if node["@type"] == "AboutPage")
+    assert about["mainEntity"]["name"] == "Mo_DeFi" and "https://x.com/Mo_DeFi" in about["mainEntity"]["sameAs"]
+    assert 'href="https://x.com/Mo_DeFi"' in doc
+
+
+def test_markdown_for_the_pages_of_text():
+    """The Markdown the pages of text are written from: an underscore inside a word stays a letter, a pipe in a table
+    cell stays in its cell, a heading never takes an id the site's scripts read as a page, and links are added only
+    where THESIS.md names a claim, a table or a subject page."""
+    import pytest
+
+    from tools import site_pages
+
+    assert site_pages.inline("see fct_peer_daily and _this_") == "see fct_peer_daily and <em>this</em>"
+    assert site_pages.inline("**[a](x/)**, `b_c` & \"d\"") == '<strong><a href="x/">a</a></strong>, <code>b_c</code> &amp; &quot;d&quot;'
+    assert site_pages.table_cells(r"| a \| b | c |") == ["a | b", "c"]
+    assert site_pages.heading_id("The sample prompt's hypothesis", set()) == "the-sample-prompts-hypothesis"
+    with pytest.raises(SystemExit):
+        site_pages.heading_id("A note", set())  # a-note would read as a question
+    assert site_pages.with_page_links("charted on the Usage and Capital pages; the Supply page") == \
+        "charted on the [Usage](usage/) and [Capital](capital/) pages; [the Supply page](supply/)"
+    assert site_pages.with_table_links("(fct_peer_daily, `gold.fct_peer_daily`, fct_nope)", {"fct_peer_daily"}) == \
+        "([fct_peer_daily](docs/#fct-peer-daily), [`gold.fct_peer_daily`](docs/#fct-peer-daily), fct_nope)"

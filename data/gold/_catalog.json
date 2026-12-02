@@ -1965,9 +1965,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 500,
+  "rows": 600,
   "first": "2026-11-01",
-  "last": "2026-11-23"
+  "last": "2026-12-02"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -1999,7 +1999,7 @@
     "name": "value_usd",
     "type": "DOUBLE",
     "unit": "USD",
-    "description": "The tile's value: as displayed, rounded to whole dollars, in the 2026-11-01 reading; the query's own value in later readings. A tile over a daily series shows its latest day, the day before the reading."
+    "description": "The tile's value: as displayed, rounded to whole dollars, in the 2026-11-01 reading; the query's own value in later readings. A tile over a daily series shows its latest day, normally the day before the reading. The reading of 2026-12-02 mixes two of Dune's runs: its all-time tiles show 2026-12-01 and the others 2026-11-30."
    },
    {
     "name": "derived_from",
@@ -2008,9 +2008,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 88,
+  "rows": 106,
   "first": "2026-11-01",
-  "last": "2026-11-23"
+  "last": "2026-12-02"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2057,9 +2057,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 34630,
+  "rows": 35356,
   "first": "2024-12-10",
-  "last": "2026-11-22"
+  "last": "2026-11-30"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2106,9 +2106,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 15850,
+  "rows": 16130,
   "first": "2024-12-10",
-  "last": "2026-11-22"
+  "last": "2026-11-30"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2149,9 +2149,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 713,
+  "rows": 721,
   "first": "2024-12-10",
-  "last": "2026-11-22"
+  "last": "2026-11-30"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2192,9 +2192,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 971,
+  "rows": 987,
   "first": "2025-01-01",
-  "last": "2026-11-22"
+  "last": "2026-11-30"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2241,9 +2241,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 51182,
+  "rows": 52438,
   "first": "2026-01-01",
-  "last": "2026-11-22"
+  "last": "2026-11-30"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2411,9 +2411,9 @@
     "description": "Credit to the dashboard and its creator, or to the query's creator for an API read."
    }
   ],
-  "rows": 419942,
+  "rows": 529970,
   "first": "2026-11-01",
-  "last": "2026-11-23"
+  "last": "2026-12-02"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2551,7 +2551,7 @@
     "description": "True where the day belongs to the unbroken run of recent days, false for a day sampled alone, one a week: see fct_intents_1click_daily.is_in_daily_run. Sum or average only where this is true."
    }
   ],
-  "rows": 37363,
+  "rows": 37364,
   "first": "2025-03-27",
   "last": "2026-12-01"
  },
@@ -3326,7 +3326,7 @@
     "description": "Why the row has a value or not, checked in this order. no_price: no list has a positive price in this snapshot. no_decimals: decimals are unknown, which the metadata backlog clears. decimals_disagree: the list counts whole tokens with other decimals than the holding, so the price would be off by powers of ten. sources_disagree: 1Click and Rhea are more than price_disagreement_pct (20) apart, and nothing here says which is right. thin_price: an unvetted token whose position would be worth more than price_depth_multiple (3) times price_depth_usd. valued: value_usd is filled."
    }
   ],
-  "rows": 278552,
+  "rows": 278556,
   "first": "2026-10-28",
   "last": "2026-12-02"
  },
@@ -3496,7 +3496,7 @@
     "description": "True when the epoch had ended at the read, so its production counts are final: the validators' expected blocks add up to the protocol's epoch length (43,200), since every block has one expected producer. False for an epoch the nightly read caught in progress. The backfill reads each such epoch again once it has ended, so only the newest epoch stays false: at the 2026-11-10 pin 688 of 689 epochs were complete, and the one in progress had run 12,907 blocks. The stake columns do not depend on it: stakes are fixed when an epoch starts."
    }
   ],
-  "rows": 251377,
+  "rows": 251370,
   "first": null,
   "last": null
  },
@@ -4248,7 +4248,7 @@
     "description": "True if 1Click has a positive price for the token or registry/tokens.csv lists it. Only these prices count toward depth_usd, and only these tokens can be valued beyond their depth."
    }
   ],
-  "rows": 162890,
+  "rows": 162895,
   "first": "2026-11-01",
   "last": "2026-12-02"
  },
@@ -4564,7 +4564,7 @@
     "description": "True on the rows of the newest reading in the table."
    }
   ],
-  "rows": 45346,
+  "rows": 45355,
   "first": "2026-10-28",
   "last": "2026-12-02"
  },
@@ -4897,9 +4897,9 @@
     "description": "How this row in the history file was reached."
    }
   ],
-  "rows": 45,
+  "rows": 46,
   "first": "2026-09-28",
-  "last": "2026-11-30"
+  "last": "2026-12-01"
  },
  {
   "area": "Market and peers",
@@ -6615,9 +6615,9 @@
     "description": "flow_30d_near over minted_30d_near: how many times the chain's issuance the fund took in over the last 30 days. Negative when it handed back more NEAR than it took in."
    }
   ],
-  "rows": 41,
+  "rows": 42,
   "first": "2026-09-29",
-  "last": "2026-11-30"
+  "last": "2026-12-01"
  },
  {
   "area": "Data quality",
@@ -6846,7 +6846,7 @@
     "description": "Change from first to last, as a percentage."
    }
   ],
-  "rows": 15551,
+  "rows": 15561,
   "first": "2020-02-11",
   "last": "2026-11-30"
  },
@@ -6968,7 +6968,7 @@
     "description": "Any change made before saving, such as trimming."
    }
   ],
-  "rows": 2521,
+  "rows": 2522,
   "first": "2026-10-28",
   "last": "2026-12-02"
  },

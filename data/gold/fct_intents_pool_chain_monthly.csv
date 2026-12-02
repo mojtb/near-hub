@@ -1290,7 +1290,7 @@ date_day,is_month_end,asset_id,contract_id,symbol,dashboard_symbol,token_class,a
 2026-12-01,false,nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near,bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near,USDC,USDC,stablecoin,144447.67791825027,144447.67791825027,one_dollar,227136246,2026-12-02
 2026-12-01,false,nep141:btc.omft.near,btc.omft.near,BTC,BTC,other,88.08319153,5249462.13796658,token_price,227136246,2026-12-02
 2026-12-01,false,nep141:eth-0x0f38f1ce62776d4a0038bc6cac66877a5687383b.omft.near,eth-0x0f38f1ce62776d4a0038bc6cac66877a5687383b.omft.near,TLO,TLO,other,2172803.62390839,2241411.191252989,token_price,227136246,2026-12-02
-2026-12-01,false,nep141:eth-0x2260fac5e5542a773aa44fbcfedf7c193bc2c599.omft.near,eth-0x2260fac5e5542a773aa44fbcfedf7c193bc2c599.omft.near,WBTC,WBTC,other,166.4251402,9929363.398957185,token_price,227136246,2026-12-02
+2026-12-01,false,nep141:eth-0x2260fac5e5542a773aa44fbcfedf7c193bc2c599.omft.near,eth-0x2260fac5e5542a773aa44fbcfedf7c193bc2c599.omft.near,WBTC,WBTC,other,166.4251402,9926946.19099333,token_price,227136246,2026-12-02
 2026-12-01,false,nep141:eth-0x6b175474e89094c44da98b954eedeac495271d0f.omft.near,eth-0x6b175474e89094c44da98b954eedeac495271d0f.omft.near,DAI,DAI,stablecoin,471731.68053180276,471731.68053180276,one_dollar,227136246,2026-12-02
 2026-12-01,false,nep141:eth-0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d.omft.near,eth-0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d.omft.near,USD1,USD1,stablecoin,1063.2507175976725,1063.2507175976725,one_dollar,227136246,2026-12-02
 2026-12-01,false,nep141:eth-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.omft.near,eth-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.omft.near,USDC,USDC,stablecoin,22573439.384938,22573439.384938,one_dollar,227136246,2026-12-02
@@ -1305,7 +1305,7 @@ date_day,is_month_end,asset_id,contract_id,symbol,dashboard_symbol,token_class,a
 2026-12-01,false,nep141:hood-0x5fc5360d0400a0fd4f2af552add042d716f1d168.omft.near,hood-0x5fc5360d0400a0fd4f2af552add042d716f1d168.omft.near,USDG,USDG,stablecoin,145566.734871,145566.734871,one_dollar,227136246,2026-12-02
 2026-12-01,false,nep141:hood.omft.near,hood.omft.near,ETH,ETH,other,62.43372478789881,103715.14718581221,token_price,227136246,2026-12-02
 2026-12-01,false,nep141:lsd-usdt.rhealab.near,lsd-usdt.rhealab.near,nrUsdt,nrUsdt,stablecoin,0.041560802622440045,0.041560802622440045,one_dollar,227136246,2026-12-02
-2026-12-01,false,nep141:miden-0x3084d3c389ececd15fda9770d18c8a.omft.near,miden-0x3084d3c389ececd15fda9770d18c8a.omft.near,WBTC,WBTC,other,0.0986919,5888.219402765104,token_price,227136246,2026-12-02
+2026-12-01,false,nep141:miden-0x3084d3c389ececd15fda9770d18c8a.omft.near,miden-0x3084d3c389ececd15fda9770d18c8a.omft.near,WBTC,WBTC,other,0.0986919,5886.785972417012,token_price,227136246,2026-12-02
 2026-12-01,false,nep141:miden-0x419f8f4bff72959132aa7cea15a4c1.omft.near,miden-0x419f8f4bff72959132aa7cea15a4c1.omft.near,ETH,ETH,other,2.2255194,3697.041509537151,token_price,227136246,2026-12-02
 2026-12-01,false,nep141:miden-0x5cb79d29507d3ad17bb6dc60279e89.omft.near,miden-0x5cb79d29507d3ad17bb6dc60279e89.omft.near,USDT,USDT,stablecoin,7481.071756,7481.071756,one_dollar,227136246,2026-12-02
 2026-12-01,false,nep141:miden-0xe69e6ca6e39df1b10c1e5399399feb.omft.near,miden-0xe69e6ca6e39df1b10c1e5399399feb.omft.near,USDCX,USDCX,stablecoin,7348.889994,7348.889994,one_dollar,227136246,2026-12-02

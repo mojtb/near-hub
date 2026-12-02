@@ -22,7 +22,7 @@ flowchart LR
 | Gold | `warehouse/models/gold/`, schema `gold` | Shared facts and dimensions | One stated grain per table, tested. Every column documented with a unit |
 | Exports | `data/gold/` | Gold as Parquet, CSV for tables up to 5,000 rows, fingerprints, catalog | Rebuilt by `make warehouse` |
 | Thesis | `THESIS.md` | The claim scorecard written out: the case, the evidence for and against, the limits | Written by `make thesis`. No figure is typed |
-| Site | `site/` | The dashboard, its data (`site/shared/data.js`, `site/shared/catalog.js`) and the guide to every table (`site/docs/index.html`) | Data and guide rewritten by `make site` from the warehouse |
+| Site | `site/` | The dashboard (`site/index.html`, its code in `site/shared/app.js` and `app.css`), a copy of the page at each subject's own address (`site/intents/index.html` and so on, written by `tools/site_pages.py`), the thesis and About as pages of text (`site/thesis/`, `site/about/`, written by the same tool from `site/thesis/index.md`, which `make thesis` writes with `THESIS.md`, and from `tools/site_about.md`), its data (`site/shared/data.js`, `site/shared/catalog.js`) and the guide to every table (`site/docs/index.html`) | Data and guide rewritten by `make site` from the warehouse |
 
 ## Why these tools
 
