@@ -93,7 +93,7 @@ Beyond those, two figures decide the case: the share of new NEAR the wallets rec
 
 ## What to watch
 
-- **30 Nov 2026.** November 2026 closes, and the 4 claims that read complete months, 4 of them for the case today, move to the three months to 30 Nov 2026.
+- **When November's fees are final.** The 4 claims that read complete months, 4 of them for the case today, move to the three months to 30 Nov 2026.
 - **30 Dec 2026.** Sweat Wallet is due to end in its present form. Its relayer carried 21.0% of the transactions outside the batch streams over the 30 days to 1 Dec 2026, so another break in the transaction counts is likely.
 - **No date set.** HSP-029's cut to 1.6% comes into force: after a grace period of 90 days, the cap falls in a straight line over 24 months. The one other voted change here took 124 days from the end of its vote to come into force.
 

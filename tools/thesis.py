@@ -1000,9 +1000,14 @@ def page() -> list[str]:
           + (f"on every one of the {signers_bq['b']} days both hold" if signers_bq["a"] == signers_bq["b"] else
              f"on {signers_bq['a']} of the {signers_bq['b']} days both hold")
           + ", can carry it on.")
-    month_end = (f"{months['next_end']:%B %Y} closes, and the {len(complete)} claims that read complete months"
-                 + (f", {complete_for} of them for the case today," if complete_for else "")
-                 + f" move to the {'three months' if three else 'months'} to {day(months['next_end'])}.")
+    moving = (f"the {len(complete)} claims that read complete months"
+              + (f", {complete_for} of them for the case today," if complete_for else "")
+              + f" move to the {'three months' if three else 'months'} to {day(months['next_end'])}.")
+    # A month counts once every day of it has final fees, so for a few days after it ends the claims still read the
+    # months before it: the move is still ahead, though its month is past
+    month_row = ((months["next_end"], day(months["next_end"]), f"{months['next_end']:%B %Y} closes, and {moving}")
+                 if months["next_end"] > last_day else
+                 (last_day, f"When {months['next_end']:%B}'s fees are final", moving[:1].upper() + moving[1:]))
     cut = None
     if cut_vote and cut_vote["in_force_date"] is None:
         steps = ([f"after a grace period of {cut_vote['grace_days']} days"] if cut_vote["grace_days"] else []) + \
@@ -1015,10 +1020,10 @@ def page() -> list[str]:
         cut = (f"HSP-029's cut to {CUT} comes into force" + (f": {', '.join(steps)}." if steps else ".")
                + (f" {took}" if took else ""))
     ahead = sorted(
-        [(e["event_date"], event(e)) for e in events if e["event_date"] > last_day]
-        + ([(V1_ENDS, v1)] if V1_ENDS > last_day else [])
-        + ([(months["next_end"], month_end)] if complete else [])
-        + ([(None, cut)] if cut else []),
+        [(e["event_date"], day(e["event_date"]), event(e)) for e in events if e["event_date"] > last_day]
+        + ([(V1_ENDS, day(V1_ENDS), v1)] if V1_ENDS > last_day else [])
+        + ([month_row] if complete else [])
+        + ([(None, "No date set", cut)] if cut else []),
         key=lambda r: (r[0] is None, r[0] or date.min))
 
     # Limits: what the results lean on, each said once
@@ -1162,8 +1167,7 @@ def page() -> list[str]:
         f"{pct(dilution['offset_share'])} now, has to reach 100%, and the break-even multiple, "
         f"{scenario['current']['breakeven_volume_multiple']:.1f}× now, has to reach 1×.",
         "",
-        *(["## What to watch", "", *[f"- **{day(d) if d else 'No date set'}.** {text}" for d, text in ahead], ""]
-          if ahead else []),
+        *(["## What to watch", "", *[f"- **{when}.** {text}" for _, when, text in ahead], ""] if ahead else []),
         "## Limits",
         "",
         *limits,
