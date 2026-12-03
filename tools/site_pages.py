@@ -7,7 +7,7 @@ address of its own (nearhub.tech/intents/, nearhub.tech/sources/), and so does t
 (nearhub.tech/chain/), so a search engine can list it and a shared link
 shows that page's title and description. Each address is a folder holding a copy of site/index.html with that page's
 title, description, canonical address, share tags, structured data and summary for readers without scripts; the same
-scripts then draw that page's view. A question is a place on its subject's page (nearhub.tech/supply/#a-burn).
+scripts then draw that page's view. A question is a place on its subject's page (nearhub.tech/supply/#burn).
 
 Two pages are text, not views: the thesis (nearhub.tech/thesis/), written from site/thesis/index.md, the shorter text
 tools/thesis.py writes with THESIS.md, and About (nearhub.tech/about/), written from tools/site_about.md. Their words
@@ -27,6 +27,7 @@ import io
 import json
 import re
 from dataclasses import asdict, dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
@@ -244,8 +245,10 @@ TEXT_HUE = "#1fb58a"         # META_HUE in site/shared/app.js: the colour of the
 THESIS_FIRST = "2026-11-13"  # the day THESIS.md was first published, the article's datePublished
 THESIS_LEDE = ("The verdict, the sums behind it and the evidence for and against, rewritten each night from the "
                "warehouse. Each claim links to its chart.")
-# An id the scripts would read as one of the site's pages (s-supply, a-burn, sources), which a heading must not take
-ROUTE_LIKE = re.compile(r"(?:[sa]-|(?:overview|sources|library|studio|studio-edit)$)")
+# An id the scripts would read as one of the site's pages (s-supply, sources), or as a question written as questions
+# were before (a-burn), which a heading must not take; nor may it take a question's own id (burn)
+ROUTE_LIKE = re.compile(r"(?:[sa]-|(?:overview|sources|library|chain|studio|studio-edit)$)")
+QUESTION = re.compile(r"\{id:'([a-z0-9-]+)',(?:isNew:true,)?subject:'([a-z]+)'")
 # A code span or a link, which the steps that add links leave alone
 CODE_OR_LINK = re.compile(r"(`[^`]*`|\[[^\]]*\]\([^)\s]*\))")
 
@@ -346,6 +349,8 @@ def heading_id(text: str, taken: set) -> str:
     base = re.sub(r"[^\w\- ]", "", text.lower()).strip().replace(" ", "-")
     if ROUTE_LIKE.match(base):
         raise SystemExit(f"the heading {text!r} would get the id {base!r}, which the site's scripts read as a page")
+    if base.split("--")[0] in question_ids():
+        raise SystemExit(f"the heading {text!r} would get the id {base!r}, which the site's scripts read as a question")
     hid, n = base, 0
     while hid in taken:
         n += 1
@@ -359,22 +364,28 @@ def outside_code_and_links(md: str, change: Callable[[str], str]) -> str:
     return "".join(part if CODE_OR_LINK.fullmatch(part) else change(part) for part in CODE_OR_LINK.split(md))
 
 
+@lru_cache(maxsize=1)
+def question_ids() -> Dict[str, str]:
+    """Each question in site/shared/app.js by its id, which is its address on its subject's page, and its subject."""
+    return dict(QUESTION.findall(APP.read_text()))
+
+
 def claim_places(app_js: str, claims_csv: str) -> Dict[str, Tuple[str, str]]:
     """Each claim's id, its words, and the place on the site that charts it, written from the site's top folder
-    (supply/#a-unlocks): CLAIM_AT in site/shared/app.js names the question, and the question's subject its page."""
+    (supply/#unlocks): CLAIM_AT in site/shared/app.js names the question, and the question's subject its page."""
     found = re.search(r"const CLAIM_AT=\{([^}]*)\}", app_js)
     if not found:
         raise SystemExit("site/shared/app.js should define CLAIM_AT, the question that charts each claim")
     at = dict(re.findall(r"(\w+):'([a-z0-9-]+)'", found.group(1)))
-    subject_of = dict(re.findall(r"\{id:'([a-z0-9-]+)',(?:isNew:true,)?subject:'([a-z]+)'", app_js))
+    subject_of = dict(QUESTION.findall(app_js))
     slug_of = {p.key: p.slug for p in PAGES}
     words = {row["claim_id"]: row["claim"] for row in csv.DictReader(io.StringIO(claims_csv))}
     places = {}
     for claim_id, target in at.items():
-        key = f"s-{subject_of.get(target[2:], '')}" if target.startswith("a-") else target
+        key = f"s-{subject_of[target]}" if target in subject_of else target
         if claim_id not in words or key not in slug_of:
             raise SystemExit(f"CLAIM_AT in site/shared/app.js sends {claim_id} to {target}, which is not a claim and a page")
-        places[claim_id] = (words[claim_id], f"{slug_of[key]}/" + (f"#{target}" if target.startswith("a-") else ""))
+        places[claim_id] = (words[claim_id], f"{slug_of[key]}/" + (f"#{target}" if target in subject_of else ""))
     return places
 
 

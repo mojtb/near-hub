@@ -45,6 +45,9 @@
     return () => ro.disconnect();
   };
 
+  /* Inside a shared picture (shared/share.js) a form takes the room the picture's frame leaves it; in the Fit shape it
+     keeps its own height, since the picture grows to hold it */
+  const picH = (host, h) => { const f = host.closest && host.closest('.shc-body,.shc-col>div'); return f && !f.closest('.f-fit:not(.fit-cap)') && f.clientHeight > 120 ? f.clientHeight - 2 : h; };
   /* Mount any ECharts option lazily and keep it sized */
   /* `after`, when given, runs once the chart is drawn and again after every resize and update, with the chart in hand:
      a form uses it to place labels from where its marks really landed. */
@@ -91,9 +94,11 @@
     const el = document.createElement('div');
     el.className = 'vz-tree';
     host.append(el);
-    const folded = foldTree(tree, { minLeaf, minGroup });
+    /* A picture is small, so a treemap folds more of its smallest boxes, and every box it keeps can carry its name */
+    const inPic = !!(host.closest && host.closest('.shc'));
+    const folded = foldTree(tree, { minLeaf: inPic ? Math.max(minLeaf || 0.012, 0.02) : minLeaf, minGroup });
     return responsive(el, (w) => {
-      const h = w < 640 ? phoneHeight : height;
+      const h = picH(host, w < 640 ? phoneHeight : height);
       el.style.height = h + 'px';
       /* Named boxes come first, whatever their size, so a catch-all never reads as the leader */
       const isRest = (n) => /^(Other|Others|The rest)$/.test(n.data.name);
@@ -300,7 +305,7 @@
         grid: { left: 4, right: turn ? 22 : 8, top: 28, bottom: 2, containLabel: true },
         tooltip: { ...tooltipBase(t), trigger: 'item', formatter: (p) => `${p.data.tip || p.name}<br><b>${fmtV(p.value)}</b>` },
         xAxis: { type: 'category', data: items.map((d) => d.label + (d.label2 ? (turn ? ' ' : '\n') + d.label2 : '')), axisLine: { lineStyle: { color: t.grid } }, axisTick: { show: false }, axisLabel: { ...axisText(t), interval: 0, hideOverlap: false, lineHeight: 14, rotate: turn, ...(turn ? { fontSize: 11.5, margin: 10 } : {}) } },
-        yAxis: { type: 'value', splitNumber: 4, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: t.grid } }, axisLabel: { ...axisText(t), formatter: (v) => fmtV(v, 0) } },
+        yAxis: { type: 'value', splitNumber: 4, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: t.grid } }, axisLabel: { ...axisText(t), formatter: (v) => fmtV(v, 0), hideOverlap: true } },
         series: [{
           type: 'bar', barCategoryGap: '26%', barMaxWidth: 54,
           data: items.map((d, i) => ({
@@ -321,6 +326,7 @@
   /* Side-by-side 100% columns with labels inside the segment when they fit */
   function stackColumns(el, columns, { height = 430 } = {}) {
     el.classList.add('vz-cols');
+    height = picH(el, height + 40) - 40;
     el.innerHTML = columns.map((c) => {
       const sum = d3.sum(c.segments, (s) => s.value);
       return `<figure class="vz-col"><figcaption>${c.title}</figcaption><div class="vz-stack" style="height:${height}px">${c.segments.map((s) => {
@@ -657,7 +663,7 @@
           },
         },
         xAxis: { type: 'category', data: flows.map((r) => r.d), axisLine: { lineStyle: { color: t.grid } }, axisTick: { show: false }, axisLabel: dateAxisLabel(t, flows.length, step, dayFmt) },
-        yAxis: { type: 'value', splitNumber: 4, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: t.grid } }, axisLabel: { ...axisText(t), formatter: (v) => fmt.usd(v, 0) } },
+        yAxis: { type: 'value', splitNumber: 4, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: t.grid } }, axisLabel: { ...axisText(t), formatter: (v) => fmt.usd(v, 0), hideOverlap: true } },
         series: [
           { type: 'bar', name: 'base', stack: 'w', silent: true, data: base, barCategoryGap: '20%', itemStyle: { color: 'transparent' }, emphasis: { disabled: true }, tooltip: { show: false } },
           bar('Inflow', pick((r) => r.flow > 0 && !est(r), (r) => r.flow), { color: gradient(ETF_HUE, rgba(ETF_HUE, 0.72)) }),
@@ -694,7 +700,7 @@
         grid: { left: 4, right: 16, top: 8, bottom: 2, containLabel: true },
         tooltip: { ...tooltipBase(t), trigger: 'axis', axisPointer: { type: 'shadow', shadowStyle: { color: rgba(t.strong, 0.06) } }, formatter: (ps) => `<div class="lcc-tip-head">${fmt.date(ps[0].axisValue)}</div><div class="lcc-tip-row"><span>${tipLabel}</span><b>${fmtTip(ps[0].value)}</b></div>` },
         xAxis: { type: 'category', position: 'bottom', data: rows.map((r) => r.d), axisLine: { onZero: false, lineStyle: { color: t.grid } }, axisTick: { show: false }, axisLabel: dateAxisLabel(t, rows.length, step, dayFmt) },
-        yAxis: { type: 'value', min: edge ? -edge : undefined, max: edge || undefined, interval, splitNumber: 4, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: t.grid } }, axisLabel: { ...axisText(t), formatter: fmtAxis } },
+        yAxis: { type: 'value', min: edge ? -edge : undefined, max: edge || undefined, interval, splitNumber: 4, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: t.grid } }, axisLabel: { ...axisText(t), formatter: fmtAxis, hideOverlap: true } },
         series: [{
           type: 'bar', barCategoryGap: '26%', emphasis: { disabled: true },
           data: rows.map((r) => ({ value: r.v, itemStyle: { color: r.v >= 0 ? pos : neg, borderRadius: r.v >= 0 ? [3, 3, 0, 0] : [0, 0, 3, 3] } })),
@@ -899,7 +905,7 @@
       grid: { left: 4, right: turn ? 22 : 8, top: 30, bottom: 2, containLabel: true },
       tooltip: { ...tooltipBase(t), trigger: 'item', formatter: (p) => `${rows[p.dataIndex].tip || rows[p.dataIndex].label}<br><b>${signed(rows[p.dataIndex])}</b>` },
       xAxis: { type: 'category', data: rows.map((d) => { const s = (narrow && d.short) || d.label; return turn ? s.replace(/\n/g, ' ') : s; }), axisLine: { lineStyle: { color: t.grid } }, axisTick: { show: false }, axisLabel: { ...axisText(t), interval: 0, hideOverlap: false, lineHeight: 14, rotate: turn, ...(narrow ? { fontSize: 11 } : {}), ...(turn ? { margin: 10 } : {}) } },
-      yAxis: { type: 'value', splitNumber: 4, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: t.grid } }, axisLabel: { ...axisText(t), formatter: (v) => fmtV(v, 0) } },
+      yAxis: { type: 'value', splitNumber: 4, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: t.grid } }, axisLabel: { ...axisText(t), formatter: (v) => fmtV(v, 0), hideOverlap: true } },
       series: [
         { type: 'bar', stack: 'w', silent: true, data: rows.map((d) => d.base), barCategoryGap: narrow ? '18%' : '30%', barMaxWidth: 88, itemStyle: { color: 'transparent' }, emphasis: { disabled: true }, tooltip: { show: false } },
         {
