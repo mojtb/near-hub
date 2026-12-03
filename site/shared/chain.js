@@ -12,8 +12,8 @@
    and keeps the last minutes of them, so the page opens full; it is the only reader however many people watch. The
    site's own server passes /api/chain/ to it. The page asks it once for everything, then holds one stream open for
    each new figure, and lets the stream go while the tab is hidden, paused or left alone:
-   - GET /api/chain/now: everything the page shows, with the last minutes of history, and `seq`, the number of the
-     last event it holds.
+   - GET /api/chain/now: everything the page shows, with the last minutes of history (each minute's ten biggest swaps
+     among them), and `seq`, the number of the last event it holds.
    - GET /api/chain/live?after=<seq>: Server-Sent Events after that number, then each new one as it happens (b blocks,
      t trades, k the 24-hour summary, s swaps, g signature requests, v views, x exchanges, p a ping every 15 s), or
      `reset` when the feed no longer holds what came after it; the page then asks for everything again.
@@ -53,8 +53,9 @@ const chnTk=a=>{const s=String(a.sym||'?').toUpperCase(),c=CHN_TK[s]||`hsl(${[..
 
 /* A note that follows the pointer inside its box, made like the site's chart notes (its ECharts tooltips): 20 px to the
    right of and below the pointer, or to its left, or above it, where the box has no room; kept inside the box, gliding
-   as the pointer moves */
-const chnTipIn=box=>{const el=document.createElement('div');el.className='chn-ctip';el.setAttribute('aria-hidden','true');box.append(el);
+   as the pointer moves. It goes first in its box, so the card's rule for its last parts (the line at its foot and the
+   part above it) still finds them. */
+const chnTipIn=box=>{const el=document.createElement('div');el.className='chn-ctip';el.setAttribute('aria-hidden','true');box.prepend(el);
   return{show(e,html){el.innerHTML=html;const c=box.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,cw=box.clientWidth,ch=box.clientHeight,px=e.clientX-c.left,py=e.clientY-c.top;
       let x=px+20+w+2>cw?px-w-20:px+20,y=py+20+h>ch?py-h-20:py+20;x=Math.round(Math.max(0,Math.min(x,cw-w)));y=Math.round(Math.max(0,Math.min(y,ch-h)));
       const first=!el.classList.contains('on');if(first)el.style.transition='none';el.style.transform=`translate3d(${x}px,${y}px,0)`;if(first){void el.offsetWidth;el.style.transition='';el.classList.add('on')}},
@@ -111,7 +112,7 @@ V.chain=function(){
       <dl class="chn-rows">${row('use','Capacity in use')}${row('miss','Chunks missed, last minute')}${bar('ep','Epoch')}${row('pv','Protocol version')}${row('gp','Gas price, a Tgas')}</dl>`,
       `${fk('usage',0)}${fv('usage')}${fk('usage',1)}`)}
     ${sec('int','NEAR Intents',['intents'],`<div class="chn-kpis k3">${kpi('ipm','Swapped, last full minute','big')}${kpi('swn','Swaps, last full minute')}${kpi('pool','Held in NEAR Intents')}</div>
-      <div class="chn-mins"><div class="chn-mb" id="chn-mb" aria-hidden="true">${'<b class="pad"><i></i></b>'.repeat(10)}</div><p><span id="chn-mb-l">Dollars swapped a minute</span><span>now</span></p></div>
+      <div class="chn-mins"><div class="chn-mb" id="chn-mb" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Dollars swapped a minute. Open the last full minute's biggest swaps">${'<b class="pad"><i></i></b>'.repeat(10)}</div><p><span id="chn-mb-l">Dollars swapped a minute</span><span>now</span></p></div>
       <ol class="chn-led" id="chn-led" role="log" aria-live="off" aria-label="Latest swaps of $5 or more, filled from its pool"><li class="chn-empty">Waiting for the next swap.</li></ol>`,
       `${fk('intents',0)}${fk('intents',1)}${fk('intents',2)}`)}
     ${sec('stk','Staking and security',['security'],`<div class="chn-kpis k3">${kpi('sk-s','NEAR staked','big')}${kpi('sk-h','Of the supply','',stk30!=null?`${fmt.pct(stk30,1)} on ${dm(stk30d)}`:'')}${kpi('sk-y','Staking pays, a year','',"before the pool's fee")}</div>
@@ -149,20 +150,27 @@ V.chain=function(){
   const newest=()=>S.blocks[S.blocks.length-1];
   const span=s=>s>=3600?`${Math.floor(s/3600)} h ${Math.round(s%3600/60)} min`:`${Math.max(1,Math.round(s/60))} min`;
 
-  /* ---- Two live strips drawn on canvas: blocks (a bar a block, as tall as its receipts, drifting left at one speed)
-     and signature requests (a mark each, at its own time over the last three minutes) ---- */
-  const CV=[...main.querySelectorAll('.chn-cv')].map(el=>({el,cv:el.querySelector('canvas'),W:0,H:0,ctx:null})),PU=CV[0],DO=CV[1];let col={},hover=null,raf=0,lastDraw=0;
-  const paint=()=>{const cs=getComputedStyle(PU.el),v=n=>cs.getPropertyValue(n).trim();col={mark:v('--chn-mark')||'243,247,245',line:v('--night-line'),hi:v('--chn-hi'),down:v('--down'),sig:v('--c-sig')}};
+  /* ---- Two live strips drawn on canvas: blocks (a bar a block, as tall as its receipts, drifting left at one speed,
+     in the card's colour and fading as it ages: the newest full, the oldest at a third; a block with a missed chunk in
+     the warning colour, the one pointed at a shade deeper, or lighter at night) and signature requests (a mark each, at
+     its own time over the last three minutes). Now is a dot at each strip's right edge, on its line, in the strip's
+     colour: while the page is live it sends out a ring every 2 s, like the page's state light (none when motion is
+     reduced); while the page is paused or left alone it is grey. ---- */
+  const CV=[...main.querySelectorAll('.chn-cv')].map(el=>({el,cv:el.querySelector('canvas'),W:0,H:0,ctx:null})),PU=CV[0],DO=CV[1],NOW=11;let col={},hover=null,raf=0,lastDraw=0;
+  const paint=()=>{const cs=getComputedStyle(PU.el),v=n=>cs.getPropertyValue(n).trim();col={bar:v('--sh')||'#7f62e0',hot:v('--chn-bar-hot')||v('--sh')||'#7f62e0',line:v('--night-line'),mute:v('--night-mute'),down:v('--down'),sig:v('--c-sig')}};
   const size=()=>CV.forEach(c=>{const dpr=Math.min(2,devicePixelRatio||1);c.W=c.el.clientWidth;c.H=c.el.clientHeight;c.cv.width=Math.round(c.W*dpr);c.cv.height=Math.round(c.H*dpr);c.ctx=c.cv.getContext('2d');c.ctx.setTransform(dpr,0,0,dpr,0,0)});
-  const clock=()=>(S.paused||S.idle?S.frozen:Date.now())-S.skew,bx=(t,now)=>PU.W-2-(now-t)/1000*CHN.PPS;
+  const clock=()=>(S.paused||S.idle?S.frozen:Date.now())-S.skew,bx=(t,now)=>PU.W-NOW-(now-t)/1000*CHN.PPS;
+  const nowDot=(ctx,W,mid,c)=>{const x=W-NOW,y=mid+.5,live=!stopped();ctx.fillStyle=live?c:col.mute;
+    if(live&&!calm){const q=Math.min(1,performance.now()%2000/1600);ctx.globalAlpha=.5*(1-q);ctx.beginPath();ctx.arc(x,y,3*(1+2.4*(1-(1-q)**3)),0,6.283);ctx.fill()}
+    ctx.globalAlpha=1;ctx.beginPath();ctx.arc(x,y,3,0,6.283);ctx.fill()};
   const drawPulse=()=>{const {ctx,W,H}=PU;if(!ctx)return;const now=clock(),mid=H/2;ctx.clearRect(0,0,W,H);ctx.fillStyle=col.line;ctx.fillRect(0,mid,W,1);
     for(let k=S.blocks.length-1;k>=0;k--){const b=S.blocks[k],x=bx(b.t,now);if(x<-4)break;if(x>W)continue;const hot=hover===b,h=Math.min(H-2,3+H/30*3.1*Math.sqrt(b.rc||0));
-      ctx.fillStyle=b.missed>0?col.down:`rgba(${col.mark},${hot?1:.82})`;ctx.beginPath();ctx.roundRect(x-1.6,mid-h/2,3.2,h,1.6);ctx.fill()}
-    ctx.fillStyle=col.hi;ctx.globalAlpha=.6;ctx.fillRect(W-1,2,1,H-4);ctx.globalAlpha=1};
+      ctx.fillStyle=b.missed>0?col.down:hot?col.hot:col.bar;ctx.globalAlpha=b.missed>0||hot?1:.34+.66*Math.min(1,Math.max(0,x/W))**1.15;ctx.beginPath();ctx.roundRect(x-1.6,mid-h/2,3.2,h,1.6);ctx.fill()}
+    nowDot(ctx,W,mid,col.bar)};
   const SIGWIN=180000;
   const drawDots=()=>{if(!DO)return;const {ctx,W,H}=DO;if(!ctx)return;const now=clock(),mid=H/2;ctx.clearRect(0,0,W,H);ctx.fillStyle=col.line;ctx.fillRect(0,mid,W,1);ctx.fillStyle=col.sig;
-    for(let k=S.signs.length-1;k>=0;k--){const s=S.signs[k],x=W-4-(now-s.t)/SIGWIN*(W-8);if(x<3)break;if(x>W)continue;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(x,mid+s.j,2.6,0,6.283);ctx.fill()}
-    ctx.globalAlpha=.6;ctx.fillStyle=col.hi;ctx.fillRect(W-1,2,1,H-4);ctx.globalAlpha=1};
+    for(let k=S.signs.length-1;k>=0;k--){const s=S.signs[k],x=W-NOW-(now-s.t)/SIGWIN*(W-NOW-4);if(x<3)break;if(x>W)continue;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(x,mid+s.j,2.6,0,6.283);ctx.fill()}
+    nowDot(ctx,W,mid,col.sig)};
   const draw=()=>{drawPulse();drawDots()};
   const frame=t=>{raf=requestAnimationFrame(frame);if(document.hidden||(calm&&t-lastDraw<5000)||(!calm&&t-lastDraw<33))return;lastDraw=t;draw()};
   const pick=e=>{const x=e.clientX-PU.el.getBoundingClientRect().left,now=clock();let best=null,bd=6;for(let k=S.blocks.length-1;k>=0;k--){const b=S.blocks[k],px=bx(b.t,now),d=Math.abs(px-x);if(d<bd){bd=d;best=b}if(px<x-8)break}
@@ -174,8 +182,11 @@ V.chain=function(){
      figures above the bars are the last full minute's, the bar that is lit; a minute after it is still filling. A
      minute not read in full (the page was paused, or the feed did not answer, for longer than its pages reach back)
      is a gap in `holes`: it gets no bar and no figure, and the minutes before it keep theirs. ---- */
-  const led=$i('chn-led'),mb=$i('chn-mb'),mins=new Map(),holes=new Set(),NMB=10;let rows=0,held=false,lastIn=0,minFirst=null,mbKs=[],mbDone=-Infinity,mbFull=-Infinity;
-  const addMin=s=>{const k=Math.floor(s.t/60000);if(minFirst==null||k<minFirst)return;const m=mins.get(k)||{usd:0,n:0,top:0};m.usd+=s.usd;m.n++;m.top=Math.max(m.top,s.usd);mins.set(k,m)};
+  const led=$i('chn-led'),mb=$i('chn-mb'),mins=new Map(),holes=new Set(),NMB=10,NBIG=10;let rows=0,held=false,lastIn=0,minFirst=null,mbKs=[],mbDone=-Infinity,mbFull=-Infinity;
+  /* Each minute keeps its ten biggest swaps, largest first, for its dialog (below). `seen` says they are its biggest: the
+     feed sent them with the minute, or the minute began after the page opened, so each of its swaps came by the stream. */
+  const keepBig=(m,s)=>{m.big.push(s);m.big.sort((x,y)=>y.usd-x.usd);if(m.big.length>NBIG)m.big.length=NBIG};
+  const addMin=s=>{const k=Math.floor(s.t/60000);if(minFirst==null||k<minFirst)return;const m=mins.get(k)||{usd:0,n:0,top:0,big:[],seen:true};m.usd+=s.usd;m.n++;m.top=Math.max(m.top,s.usd);keepBig(m,s);mins.set(k,m)};
   const hm=k=>new Date(k*60000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),usdS=v=>v<999.5?'$'+Math.round(v):fmt.usd(v,1);
   /* a bar's figure sits on top of it: level while the figures fit side by side, turned up the bar when they would touch */
   const fitMb=()=>{mb.classList.remove('turn');const sp=[...mb.querySelectorAll('span')],slot=mb.firstElementChild?mb.firstElementChild.offsetWidth:0;if(!sp.length||!slot)return;
@@ -183,18 +194,66 @@ V.chain=function(){
   /* Pointing at a bar, or anywhere in its column, tells its minute in a note made like the site's chart notes (its
      ECharts tooltips): the same colours, head and rows, the column shaded, the note kept inside the card, 20 px to
      the right of and below the pointer, or to its left, or above it, where there is no room, gliding as the pointer
-     moves, gone on a scroll. It keeps one width and the same four lines for every bar, so it does not jump about. */
+     moves, gone on a scroll. It keeps one width and the same five lines for every bar, so it does not jump about; the
+     last says that a click opens the minute's swaps (below). A touch screen has no note: a tap opens them at once. */
   const mtip=chnTipIn(mb.closest('.chn-sec'));
+  /* a swap's two marks, what was paid for what and between which chains, and its dollars, with `tail` under them: the
+     list of latest swaps and a minute's dialog show them alike */
+  const swBody=(s,tail='')=>`<span class="chn-two">${chnTk(s.a)}${chnTk(s.b)}</span><span class="chn-am"><b>${chnAmt(s.a.amt)} ${esc(s.a.sym)} <i aria-hidden="true">→</i><span class="sx-vh"> for </span> ${chnAmt(s.b.amt)} ${esc(s.b.sym)}</b><small>${esc([s.a.chainName,s.b.chainName].filter(Boolean).join(' to '))}</small></span><span class="chn-usd">${chnUsd(s.usd)}${tail}</span>`;
+  const hms=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   let tipEv=null;
   const tipHide=()=>{tipEv=null;mtip.hide();[...mb.children].forEach(c=>c.classList.remove('hov'))};
-  const mbTip=e=>{const n=mb.children.length,r=mb.getBoundingClientRect();if(!n||!r.width)return;const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left)/r.width*n))),k=mbKs[i-(n-mbKs.length)];
-    if(k==null){tipHide();return}[...mb.children].forEach((c,j)=>c.classList.toggle('hov',j===i));
+  /* the bar under the pointer: its place among the bars and its minute, or nothing over an empty place */
+  const mbAt=e=>{const n=mb.children.length,r=mb.getBoundingClientRect();if(!n||!r.width)return null;const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left)/r.width*n))),k=mbKs[i-(n-mbKs.length)];return k==null?null:{i,k}};
+  const mbTip=e=>{const at=mbAt(e);if(!at){tipHide();return}const {i,k}=at;[...mb.children].forEach((c,j)=>c.classList.toggle('hov',j===i));
     const m=mins.get(k)||{usd:0,n:0,top:0},gap=holes.has(k),v=x=>gap||(k>mbDone&&!m.n)?'–':x,st=gap?', not read in full':k===mbFull?', last full minute':k>mbDone?', still filling':'';
     const row=(dot,name,val)=>`<div class="lcc-tip-row"><i${dot?'':' class="nil"'}></i><span>${name}</span><b>${val}</b></div>`;
-    mtip.show(e,`<div class="lcc-tip-head">${hm(k)} to ${hm(k+1)}${st}</div>${row(1,'Swapped',v(chnUsd(m.usd)))}${row(0,'Swaps',v(fmt.int(m.n)))}${row(0,'Largest swap',v(m.n?chnUsd(m.top):'–'))}`);
+    mtip.show(e,`<div class="lcc-tip-head">${hm(k)} to ${hm(k+1)}${st}</div>${row(1,'Swapped',v(chnUsd(m.usd)))}${row(0,'Swaps',v(fmt.int(m.n)))}${row(0,'Largest swap',v(m.n?chnUsd(m.top):'–'))}<p class="chn-hint">Click for its biggest swaps</p>`);
     tipEv={clientX:e.clientX,clientY:e.clientY}};
-  mb.addEventListener('pointermove',mbTip);mb.addEventListener('pointerdown',mbTip);
-  mb.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')tipHide()});addEventListener('scroll',tipHide,{passive:true});
+  mb.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')mbTip(e)});
+  mb.addEventListener('pointerleave',tipHide);addEventListener('scroll',tipHide,{passive:true});
+  /* A click on a bar opens its minute in a dialog made like the site's share sheet, a native <dialog> over the dimmed
+     page that Esc or a click outside it closes: the minute's dollars, swaps and largest swap, then its ten biggest
+     swaps, largest first, in the rows of the list of latest swaps, each with its time under its dollars and a link to
+     its transaction (every swap, when there were ten or fewer). A minute whose swaps did not all reach the page gives
+     its totals alone. The arrows beside its title, or the keyboard's, step to the minute before or after, among the
+     bars; the minute still filling takes each new swap as it comes. The bars take the keyboard too: Enter opens the
+     last full minute. The dialog sits in the Intents card, so it has the card's colours. */
+  const I_PREV=svg('<path d="m14.5 6-6 6 6 6"/>',18),I_NEXT=svg('<path d="m9.5 6 6 6-6 6"/>',18),I_SHUT=svg('<path d="M6 6l12 12M18 6 6 18"/>',18);
+  const dlg=document.createElement('dialog');dlg.className='chn-dlg';dlg.setAttribute('aria-labelledby','chn-dlg-t');
+  dlg.innerHTML=`<div class="chn-dh"><div class="chn-dt"><b id="chn-dlg-t" aria-live="polite"></b><small id="chn-dlg-s"></small></div><div class="chn-dnav">`
+    +`<button type="button" data-go="-1" aria-label="The minute before" title="The minute before (←)">${I_PREV}</button><button type="button" data-go="1" aria-label="The minute after" title="The minute after (→)">${I_NEXT}</button>`
+    +`<button type="button" class="chn-dx" data-go="0" aria-label="Close" autofocus>${I_SHUT}</button></div></div><div class="chn-db" id="chn-dlg-b"></div>`;
+  mb.closest('.chn-sec').prepend(dlg);
+  let dlgK=null,dlgSig='',downOn=null;
+  const kpiD=(val,label,cls='')=>`<div class="chn-kpi${cls?' '+cls:''}"><b>${val}</b><span>${label}</span></div>`;
+  const dlgDraw=force=>{const k=dlgK;if(k==null)return;const prev=mbKs.filter(x=>x<k).pop(),next=mbKs.find(x=>x>k);
+    dlg.querySelector('[data-go="-1"]').setAttribute('aria-disabled',prev==null);dlg.querySelector('[data-go="1"]').setAttribute('aria-disabled',next==null);
+    /* a minute that has left the bars keeps what it showed */
+    if(!force&&!mbKs.includes(k))return;
+    const m=mins.get(k)||{usd:0,n:0,top:0,big:[],seen:false},gap=holes.has(k),filling=!gap&&k>mbDone,ago=mbKs[mbKs.length-1]-k-1;
+    const sig=[k,m.n,m.usd,gap,filling,k===mbFull,m.seen,ago].join('|');if(!force&&sig===dlgSig)return;dlgSig=sig;
+    $i('chn-dlg-t').innerHTML=`<i aria-hidden="true"></i>Swaps from ${hm(k)} to ${hm(k+1)}`;
+    $i('chn-dlg-s').textContent=`NEAR Intents, ${gap?'a minute not read in full':k===mbFull?'the last full minute':filling?'the minute still filling':`ended ${ago} ${ago===1?'minute':'minutes'} ago`}`;
+    const v=x=>gap||(filling&&!m.n)?'–':x,big=!gap&&m.seen&&m.big&&m.big.length?m.big:null;
+    const head=big?(m.n>big.length?`The ${big.length===10?'ten':big.length} biggest of ${fmt.int(m.n)}`:big.length>1?`All ${big.length}, the biggest first`:'The one swap')+(filling?', so far':''):'';
+    const note=gap?'Part of this minute was not read, so its swaps are not listed.':!m.n?(filling?'No swaps yet in this minute.':'No swaps in this minute.'):'Only this minute’s totals and its largest swap reached the page, not each swap.';
+    /* a row that has the focus keeps it when the list is drawn again */
+    const ae=document.activeElement,fi=ae&&ae.closest&&ae.closest('.chn-dl')?[...dlg.querySelectorAll('.chn-dl a')].indexOf(ae):-1;
+    $i('chn-dlg-b').innerHTML=`<div class="chn-kpis k3">${kpiD(v(chnUsd(m.usd)),'Swapped','big')}${kpiD(v(fmt.int(m.n)),'Swaps')}${kpiD(v(m.n?chnUsd(m.top):'–'),'Largest swap')}</div>`
+      +(big?`<p class="chn-dsub">${head}</p><ol class="chn-dl">${big.map(s=>`<li><a class="chn-sw" href="https://nearblocks.io/txns/${encodeURIComponent(s.tx)}" target="_blank" rel="noopener">${swBody(s,`<small>${hms(s.t)}</small>`)}</a></li>`).join('')}</ol>`:`<p class="chn-dnote">${note}</p>`);
+    if(fi>=0){const a=dlg.querySelectorAll('.chn-dl a')[fi];if(a)a.focus({preventScroll:true})}};
+  const openMin=k=>{if(k==null)return;tipHide();dlgK=k;dlgDraw(true);if(!dlg.open){dlg.showModal();$i('chn-dlg-b').scrollTop=0}};
+  const goMin=d=>{if(dlgK==null)return;const k=d<0?mbKs.filter(x=>x<dlgK).pop():mbKs.find(x=>x>dlgK);if(k!=null){dlgK=k;dlgDraw(true)}};
+  const newestFull=()=>mbFull>-Infinity?mbFull:mbKs[mbKs.length-1];
+  /* a click with no pointer behind it (detail 0: the keyboard or a screen reader) opens the last full minute */
+  mb.addEventListener('click',e=>{if(!e.detail){openMin(newestFull());return}const at=mbAt(e);if(at)openMin(at.k)});
+  mb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMin(newestFull())}});
+  dlg.addEventListener('pointerdown',e=>{downOn=e.target});
+  dlg.addEventListener('click',e=>{if(e.target===dlg){if(downOn===dlg)dlg.close();return}const b=e.target.closest('button[data-go]');if(!b)return;const d=+b.dataset.go;if(d)goMin(d);else dlg.close()});
+  dlg.addEventListener('close',()=>{dlgK=null;dlgSig=''});
+  const dlgKey=e=>{if(dlg.open&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();goMin(e.key==='ArrowLeft'?-1:1)}};
+  document.addEventListener('keydown',dlgKey);cleanup.push(()=>{document.removeEventListener('keydown',dlgKey);if(dlg.open)dlg.close()});
   const minutes=()=>{if(minFirst==null)return;const cur=Math.floor(clock()/60000),from=Math.max(minFirst,cur-NMB+1),ks=[];for(let k=from;k<=cur;k++)ks.push(k);
     for(const k of mins.keys())if(k<cur-NMB)mins.delete(k);for(const k of holes)if(k<cur-NMB)holes.delete(k);
     /* the last minute read to its end (a transfer from after it has been read), and the newest of those read in full */
@@ -204,9 +263,9 @@ V.chain=function(){
       return`<b class="${cl}" style="--f:${gap?0:(m.usd/mx).toFixed(4)}"><i></i>${!gap&&(m.usd||k<=done)?`<span>${usdS(m.usd)}</span>`:''}</b>`}).join('');
     fitMb();$i('chn-mb-l').textContent=`Dollars swapped a minute, since ${hm(ks[0])}`;
     const m=full>-Infinity?mins.get(full)||{usd:0,n:0}:null;setV('ipm',m?chnUsd(m.usd):'–',!m);setV('swn',m?fmt.int(m.n):'–',!m);
-    /* a note that is open follows the new bars */
-    if(tipEv)mbTip(tipEv)};
-  const swRow=(s,anim)=>`<li><a class="chn-sw${anim?' in':''}" href="https://nearblocks.io/txns/${encodeURIComponent(s.tx)}" target="_blank" rel="noopener"><span class="chn-two">${chnTk(s.a)}${chnTk(s.b)}</span><span class="chn-am"><b>${chnAmt(s.a.amt)} ${esc(s.a.sym)} <i aria-hidden="true">→</i><span class="sx-vh"> for </span> ${chnAmt(s.b.amt)} ${esc(s.b.sym)}</b><small>${esc([s.a.chainName,s.b.chainName].filter(Boolean).join(' to '))}</small></span><span class="chn-usd">${chnUsd(s.usd)}</span><span class="chn-age" data-t="${s.t}">${chnAge(Date.now()-S.skew-s.t)}</span></a></li>`;
+    /* a note or a dialog that is open follows the new bars */
+    if(tipEv)mbTip(tipEv);if(dlg.open)dlgDraw()};
+  const swRow=(s,anim)=>`<li><a class="chn-sw${anim?' in':''}" href="https://nearblocks.io/txns/${encodeURIComponent(s.tx)}" target="_blank" rel="noopener">${swBody(s)}<span class="chn-age" data-t="${s.t}">${chnAge(Date.now()-S.skew-s.t)}</span></a></li>`;
   const LEDN=()=>innerWidth<=720?4:5;
   const show=(s,anim)=>{if(!rows)led.innerHTML='';led.insertAdjacentHTML('afterbegin',swRow(s,anim));rows++;while(led.children.length>LEDN())led.lastElementChild.remove()};
   const pump=()=>{if(held||!S.queue.length)return;const t=performance.now();if(t-lastIn<900)return;lastIn=t;show(S.queue.shift(),!calm)};
@@ -397,7 +456,8 @@ V.chain=function(){
      and the latest swaps; each new swap then counts in its minute, and those of $5 or more join the list one at a time.
      A swap is known by its transaction and what was paid out, so none is listed twice across a pause. */
   const swIds=new Set(),swNew=s=>{const k=`${s.tx}|${s.b&&s.b.sym}|${s.b&&s.b.amt}`;if(swIds.has(k))return false;swIds.add(k);if(swIds.size>400)swIds.delete(swIds.values().next().value);return true};
-  const seedSw=w=>{mins.clear();holes.clear();(w.mins||[]).forEach(([k,usd,n,top])=>mins.set(+k,{usd:+usd,n:+n,top:+top}));(w.holes||[]).forEach(k=>holes.add(+k));
+  const seedSw=w=>{mins.clear();holes.clear();(w.mins||[]).forEach(([k,usd,n,top])=>mins.set(+k,{usd:+usd,n:+n,top:+top,big:[],seen:false}));
+    (w.best||[]).forEach(([k,l])=>{const m=mins.get(+k);if(m&&Array.isArray(l)){m.big=l.slice(0,NBIG);m.seen=true}});(w.holes||[]).forEach(k=>holes.add(+k));
     minFirst=w.first;S.swapEnd=w.end;const fresh=(w.list||[]).filter(s=>s.usd>=5&&swNew(s));
     if(!rows)fresh.slice(-LEDN()).forEach(s=>show(s,false));else fresh.slice(-5).forEach(s=>S.queue.push(s));minutes()};
   const onSwaps=d=>{if(minFirst==null&&d.first!=null)minFirst=d.first;(d.holes||[]).forEach(k=>holes.add(+k));if(d.end)S.swapEnd=Math.max(S.swapEnd||0,d.end);const out=d.list||[];out.forEach(addMin);
