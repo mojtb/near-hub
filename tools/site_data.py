@@ -352,43 +352,23 @@ dilution_now = one(f"select * from gold.fct_net_dilution_daily where date_day = 
 scenarios = table("select * from gold.fct_deflation_scenarios order by scenario_id, capture_case", 6)
 
 # ---- The home page's hero: the newest full day ------------------------------------------------------------------------
-# The rest of the page waits for the settled day; the hero reads the newest full day. New NEAR, gas burned, the price
-# and what the revenue wallets received are final once a day has ended: from 1 November to 2 December no later
-# night's read moved one. Two of the hero's figures rest on Intents fees, which can still be revised for a few nights:
-# NEAR's share of fees and the volume to break even. They read the newest days all the same, and `settled` tells the
-# page the last day whose fees are final, so it marks the figures that read days after it.
-HERO_DAY = one(f"""select max(date_day) d from gold.fct_net_dilution_daily
-                   where date_day <= {LAST} and minted_30d_usd is not null""")["d"]
-HERO_FEE_DAY = one(f"""select max(date_day) d from gold.fct_intents_daily where date_day <= {LAST}
-                       and volume_usd is not null and fees_usd is not null and revenue_usd is not null""")["d"]
+# The rest of the page waits for the settled day; the hero and the case under it read the newest full day, as
+# tools/horizon explains. Two of the hero's figures rest on Intents fees, which can still be revised for a few nights:
+# NEAR's share of fees and the volume to break even, with the years to it. They read the newest days all the same, and
+# `settled` tells the page the last day whose fees are final, so it marks the figures that read days after it.
+from tools.horizon import break_even_on, check_break_even, growth_on, horizon_on, newest_days  # noqa: E402
+
+NEWEST = newest_days(con)
+HERO_DAY, HERO_FEE_DAY = NEWEST["dilution"], NEWEST["fees"]
 hero_dilution = one(f"select * from gold.fct_net_dilution_daily where date_day = date '{HERO_DAY}'")
-
-
-def break_even(day):
-    """fct_deflation_scenarios' measured rows for the 30 days to any day, worked out the way that table does"""
-    end = f"date '{day}'"
-    return {r["scenario_id"]: r for r in table(f"""
-      with s as (select minted_30d_near / 30 as minted, burn_30d_near / 30 as burn,
-                        minted_30d_near * 365 / 30 / gross_inflation_rate as supply
-                 from gold.fct_net_dilution_daily where date_day = {end}),
-           i as (select avg(volume_usd) as vol, sum(fees_usd) / sum(volume_usd) as fee_rate,
-                        sum(revenue_usd) / sum(fees_usd) as capture
-                 from gold.fct_intents_daily where {window(end)}),
-           p as (select price_usd from gold.fct_market_daily where date_day = {end})
-      select r.scenario_id, {end} as as_of_date, p.price_usd,
-             (coalesce(r.annual_issuance_rate * s.supply / 365, s.minted) - s.burn) * p.price_usd
-               / (i.fee_rate * i.capture) / i.vol as breakeven_volume_multiple
-      from registry.issuance_scenarios r, s, i, p order by 1""", 9)}
-
-
 # On the settled day the same arithmetic must give the warehouse's own answer, or the hero and the Revenue page would
 # disagree about what one figure means
-for sid, mine in break_even(FEE_DAY).items():
-    theirs = next(r for r in scenarios if r["scenario_id"] == sid and r["capture_case"] == "measured")
-    if abs(mine["breakeven_volume_multiple"] / theirs["breakeven_volume_multiple"] - 1) > 1e-5:
-        sys.exit(f"The hero's break-even for {sid}: {mine['breakeven_volume_multiple']} on {FEE_DAY}, "
-                 f"but fct_deflation_scenarios has {theirs['breakeven_volume_multiple']}")
-
+check_break_even(con)
+hero_years = {r["scenario_id"]: r["years_to_breakeven"] for r in horizon_on(con, HERO_FEE_DAY) if r["pace"] == "measured"}
+hero_break_even = {sid: {"scenario_id": sid, "as_of_date": r["as_of_date"], "price_usd": r["price_usd"],
+                         "breakeven_volume_multiple": r["breakeven_volume_multiple"], "years_to_breakeven": hero_years[sid]}
+                   for (sid, case), r in break_even_on(con, HERO_FEE_DAY).items() if case == "measured"}
+hero_growth = growth_on(con, HERO_FEE_DAY)["growth_a_year"]
 
 # NEAR's share of the fees charged on Intents, over the last three calendar months the data covers in full and the
 # three before them: the quarters the Revenue page compares, except that a month counts once its last day is in,
@@ -413,28 +393,6 @@ for part in hero_share.values():
     if months["n"] == 3 and abs(months["rev"] / months["fees"] / part["share"] - 1) > 1e-9:
         sys.exit(f"The hero's share of fees from {part['m0']}: {part['share']}, "
                  f"but the monthly table gives {months['rev'] / months['fees']}")
-
-# The years to break even that the case under the hero states, on the same day as its multiples: Intents volume over
-# the 30 days to the newest fee day against the same 30 days a year earlier, as tools/horizon measures it on the
-# settled day. Volume is not provisional the way fees are; the years are, because the multiples are.
-from tools.horizon import horizon as horizon_on_settled, years_to  # noqa: E402
-
-
-def volume_growth(day):
-    return one(f"""
-      select sum(volume_usd) filter (where date_day > date '{day}' - 30 and date_day <= date '{day}')
-             / sum(volume_usd) filter (where date_day > date '{day}' - 395 and date_day <= date '{day}' - 365) - 1 as g
-      from gold.fct_intents_daily""")["g"]
-
-
-settled_rows = [r for r in horizon_on_settled(con) if r["pace"] == "measured"]
-if settled_rows and abs(volume_growth(FEE_DAY) - settled_rows[0]["growth_a_year"]) > 1e-12:
-    sys.exit(f"The hero's volume growth on {FEE_DAY}: {volume_growth(FEE_DAY)}, but tools/horizon has "
-             f"{settled_rows[0]['growth_a_year']}")
-hero_growth = volume_growth(HERO_FEE_DAY)
-hero_break_even = break_even(HERO_FEE_DAY)
-for r in hero_break_even.values():
-    r["years_to_breakeven"] = years_to(r["breakeven_volume_multiple"], hero_growth) if hero_growth is not None else None
 
 hero = {
     "day": clean(HERO_DAY),

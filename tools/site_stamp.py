@@ -63,7 +63,8 @@ def _md_bold_to_html(text: str) -> str:
 
 def build_noscript_summary(con: duckdb.DuckDBPyConnection) -> str:
     """Build deterministic semantic HTML inside <noscript> matching the live dashboard's thesis."""
-    v_html = _md_bold_to_html(verdict(con))
+    # The verdict on the newest day, as the home page's case reads it; the README keeps the settled day
+    v_html = _md_bold_to_html(verdict(con, newest=True))
     # The hero's own day: the newest full day, as tools/site_data picks it, since these figures are final once it ends
     d_day, minted_usd, rev_usd, offset_share = con.execute("""
         select date_day, minted_30d_usd, revenue_inflow_30d_usd, offset_share

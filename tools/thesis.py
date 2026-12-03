@@ -6,7 +6,8 @@ here (gold tables, and silver for the one line about nightly reads), so the file
 wording, edit this module. Running it twice in a row writes the same file.
 
 It also writes site/thesis/index.md, the text of the site's thesis page (nearhub.tech/thesis/, which tools/site_pages.py
-writes from it): the same case from the same figures, shorter, without the sections for readers of the repository.
+writes from it): the same case, shorter, without the sections for readers of the repository. THESIS.md reads the settled
+day; the page reads the newest day, as the home page does, and says when its multiples rest on fees still open to revision.
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ from pathlib import Path
 import duckdb
 
 from tools.horizon import offset_before, rating, recent_change
-from tools.horizon import horizon
+from tools.horizon import break_even_on, horizon, horizon_on, newest_days
 
 ROOT = Path(__file__).resolve().parents[1]
 WAREHOUSE = ROOT / "data" / "warehouse.duckdb"
@@ -122,11 +123,25 @@ dilution = one(f"select * from gold.fct_net_dilution_daily where date_day = date
 # The share of new NEAR has two parts, and only the burned part leaves supply: the revenue wallets hold what they
 # receive. So total supply grows by what is minted less what is burned, and net_inflation_rate is the growth of the
 # NEAR outside the wallets. The parts are printed in points so that they add up to the share as printed.
-received_share = dilution["revenue_inflow_30d_near"] / dilution["minted_30d_near"]
-burned_share = dilution["burn_30d_near"] / dilution["minted_30d_near"]
-supply_growth = dilution["gross_inflation_rate"] * (1 - burned_share)
-share_points = round(dilution["offset_share"] * 1000) / 10
-received_points = round(received_share * 1000) / 10
+# The site's thesis page works the same out on the newest day, so these are functions of a day's dilution row.
+
+
+def shares(d: dict) -> tuple:
+    """received_share, burned_share, supply_growth, share_points and received_points of one fct_net_dilution_daily row"""
+    received, burned = d["revenue_inflow_30d_near"] / d["minted_30d_near"], d["burn_30d_near"] / d["minted_30d_near"]
+    return received, burned, d["gross_inflation_rate"] * (1 - burned), round(d["offset_share"] * 1000) / 10, round(received * 1000) / 10
+
+
+def on_received(d: dict) -> tuple:
+    """The break-even multiple on the NEAR the wallets received at each day's price (NEAR created less burned, over NEAR
+    received) and the average price they received it at; both None when they received nothing"""
+    if not d["revenue_inflow_30d_near"]:
+        return None, None
+    return ((d["minted_30d_near"] - d["burn_30d_near"]) / d["revenue_inflow_30d_near"],
+            d["revenue_inflow_30d_usd"] / d["revenue_inflow_30d_near"])
+
+
+received_share, burned_share, supply_growth, share_points, received_points = shares(dilution)
 scenario = {r["scenario_id"]: r for r in rows("select * from gold.fct_deflation_scenarios where capture_case = 'measured'")}
 ramp = next(r for r in csv.DictReader((ROOT / "registry" / "issuance_scenarios.csv").open()) if r["scenario_id"] == "hsp029_end_state")
 CUT = trim(pct(float(ramp["annual_issuance_rate"])))
@@ -140,10 +155,7 @@ pace_now = {r["scenario_id"]: r for r in paces if r["pace"] == "measured"}
 growth = pace_now["current"]["growth_a_year"]
 # The break-even multiple on the NEAR the wallets received over the 30 days, at each day's price: NEAR created less
 # burned, over NEAR received. The Supply page computes the same (BILL.mult in site/index.html), so the two agree.
-received_multiple = ((dilution["minted_30d_near"] - dilution["burn_30d_near"]) / dilution["revenue_inflow_30d_near"]
-                     if dilution["revenue_inflow_30d_near"] else None)
-received_price = (dilution["revenue_inflow_30d_usd"] / dilution["revenue_inflow_30d_near"]
-                  if dilution["revenue_inflow_30d_near"] else None)
+received_multiple, received_price = on_received(dilution)
 month = one("""select month_start, confidential_volume_share, capture_rate from gold.fct_intents_unit_economics_monthly
                where is_month_complete order by month_start desc limit 1""")
 # NEAR's own monthly revenue series beside what the Intents contract paid its revenue wallets, counted on the day it
@@ -445,6 +457,21 @@ NEEDS = "The long case needs the fees NEAR's revenue wallets receive and the gas
 # What cuts against the measured pace and the measured share: the newest 30 days of volume against the 30 before, which
 # the home page's verdict also says, and the share of new NEAR offset over the 30 days before these (tools/horizon.py).
 vol_recent, share_before = recent_change(con), offset_before(con)
+
+
+def pace_words(growth: float | None, recent: float | None, y_now: float | None, y_cut: float | None) -> str:
+    """The verdict's sentence on the pace: the growth of volume over a year, the newest 30 days against the 30 before,
+    and the years to break even at that growth"""
+    if growth is None or growth <= 0:
+        return (f" Volume {'fell ' + pct(-growth, 0) if growth and growth < 0 else 'did not grow'} over the last year, "
+                "so at this pace the gap does not close.")
+    clause = ("" if recent is None else
+              f", {'though' if recent < 0 else 'and'} its newest 30 days are {pct(abs(recent), 0)} "
+              f"{'below' if recent < 0 else 'above'} the 30 before")
+    return (f" Volume grew {pct(growth, 0)} over the last year{clause}; at that pace, with the price and NEAR's share of "
+            f"fees unchanged, that is about {y_now:.1f} years away" + (f", or {y_cut:.1f} after the cut." if y_cut else "."))
+
+
 recent_clause = ("" if vol_recent is None or not growth or growth <= 0 else
                  f", {'though' if vol_recent < 0 else 'and'} its newest 30 days are {pct(abs(vol_recent), 0)} "
                  f"{'below' if vol_recent < 0 else 'above'} the 30 before")
@@ -480,12 +507,7 @@ else:
         match = (f"To match it, Intents volume has to be {m_now:.1f}× today's, " +
                  (f"or {m_cut:.1f}× {CUT_WHEN}." if m_cut > 1 else f"and {CUT_WHEN}, today's volume would be enough ({m_cut:.1f}×).")
                  + price_basis)
-        if growth is None or growth <= 0:
-            pace_line = (f" Volume {'fell ' + pct(-growth, 0) if growth and growth < 0 else 'did not grow'} over the last year, "
-                         "so at this pace the gap does not close.")
-        else:
-            pace_line = (f" Volume grew {pct(growth, 0)} over the last year{recent_clause}; at that pace, with the price and NEAR's share of "
-                         f"fees unchanged, that is about {y_now:.1f} years away" + (f", or {y_cut:.1f} after the cut." if y_cut else "."))
+        pace_line = pace_words(growth, vol_recent, y_now, y_cut)
     verdict = (f"**Not yet.{f' The rating is {rated}.' if rated else ''}** {NEEDS} Over the 30 days to {day(settled)} they offset "
                f"{pct(dilution['offset_share'])} of it{before_clause}. "
                f"{match}{pace_line} That is arithmetic, not a forecast: [How far away](#how-far-away) sets out the sums.")
@@ -515,20 +537,32 @@ treasury_line = (
     f"as new when it was created, so it is not in the {pct(dilution['offset_share'])}; the Supply page charts the payouts."
 ) if treasury["paid"] and treasury["paid"] >= 1e6 else None
 # The first objection of anyone who knows NEAR: new NEAR goes to stakers, so who is diluted?
-real = dilution["real_staking_yield_rate"]
-staking = (f"New NEAR is paid mostly to stakers: {pct(dilution['staked_share'], 0)} of supply is staked and earns "
-           f"{pct(dilution['nominal_staking_yield_rate'])} a year, {signed(real, 1).lstrip('+')} after dilution, so " +
-           ("the dilution falls on NEAR that is not staked." if real > 0 else
-            "even a staker is diluted, and NEAR that is not staked more so.")
-           if dilution["nominal_staking_yield_rate"] is not None and dilution["staked_share"] is not None else "")
+
+
+def staking_words(d: dict) -> str:
+    real = d["real_staking_yield_rate"]
+    return (f"New NEAR is paid mostly to stakers: {pct(d['staked_share'], 0)} of supply is staked and earns "
+            f"{pct(d['nominal_staking_yield_rate'])} a year, {signed(real, 1).lstrip('+')} after dilution, so " +
+            ("the dilution falls on NEAR that is not staked." if real > 0 else
+             "even a staker is diluted, and NEAR that is not staked more so.")
+            if d["nominal_staking_yield_rate"] is not None and d["staked_share"] is not None else "")
+
+
+staking = staking_words(dilution)
 
 # How far away: the years at each pace, and every scenario row
 PACE_NAMES = {"measured": "as measured"}
-horizon_rows = [
-    f"| {signed(r['growth_a_year'])}{', ' + PACE_NAMES[r['pace']] if r['pace'] in PACE_NAMES else ''}"
-    f"{' (doubling)' if r['growth_a_year'] == 1 else ''} | {years(r['years_to_breakeven'])} | "
-    f"{years(next(q for q in paces if q['pace'] == r['pace'] and q['scenario_id'] == 'hsp029_end_state')['years_to_breakeven'])} |"
-    for r in paces if r["scenario_id"] == "current"]
+
+
+def horizon_table(paces: list[dict]) -> list[str]:
+    return [
+        f"| {signed(r['growth_a_year'])}{', ' + PACE_NAMES[r['pace']] if r['pace'] in PACE_NAMES else ''}"
+        f"{' (doubling)' if r['growth_a_year'] == 1 else ''} | {years(r['years_to_breakeven'])} | "
+        f"{years(next(q for q in paces if q['pace'] == r['pace'] and q['scenario_id'] == 'hsp029_end_state')['years_to_breakeven'])} |"
+        for r in paces if r["scenario_id"] == "current"]
+
+
+horizon_rows = horizon_table(paces)
 CASES = ["measured", "at_50_pct", "at_70_pct", "at_100_pct"]
 scenario_rows = [
     f"| {pct(scenarios[('current', k)]['capture_rate']) + ', as measured' if k == 'measured' else trim(pct(scenarios[('current', k)]['capture_rate']))} | "
@@ -901,11 +935,35 @@ print(f"wrote THESIS.md: {len(claims)} claims, {tally['for']} for, {tally['again
 # readers of the repository (the sample prompt's hypothesis, Check it yourself, How each claim is measured) and the
 # history of the claim set stay in THESIS.md. tools/site_pages.py makes this text the page.
 PAGE = ROOT / "site" / "thesis" / "index.md"
+# The page reads the newest day, as the home page does (tools/horizon), where THESIS.md reads the settled day: the
+# 30-day figures to the newest full day, and the multiples and years to the newest day with fees, which a sentence
+# marks when that is past the settled day. The claims, which are tests, keep their own days.
+NEWEST = newest_days(con)
 
 
 def page() -> list[str]:
     """The thesis page's Markdown. Its opening line gives the days the data runs through, which the page prints under its
     title; the page shows the sections from The verdict on."""
+    # The figures THESIS.md reads on the settled day, on the newest day instead
+    upto = NEWEST["dilution"]
+    dilution = one(f"select * from gold.fct_net_dilution_daily where date_day = date '{upto}'")
+    received_share, burned_share, supply_growth, share_points, received_points = shares(dilution)
+    received_multiple, received_price = on_received(dilution)
+    scenarios = break_even_on(con, NEWEST["fees"])
+    scenario = {sid: r for (sid, case), r in scenarios.items() if case == "measured"}
+    m_now, m_cut = scenario["current"]["breakeven_volume_multiple"], scenario["hsp029_end_state"]["breakeven_volume_multiple"]
+    price_day, price_now = scenario["current"]["as_of_date"], scenario["current"]["price_usd"]
+    paces = horizon_on(con, NEWEST["fees"])
+    pace_now = {r["scenario_id"]: r for r in paces if r["pace"] == "measured"}
+    grown = pace_now["current"]
+    pace_line = ("" if m_now <= 1 else pace_words(grown["growth_a_year"], vol_recent, pace_now["current"]["years_to_breakeven"],
+                                                  pace_now["hsp029_end_state"]["years_to_breakeven"]))
+    horizon_rows = horizon_table(paces)
+    share_before = offset_before(con, upto)
+    rated = rating(dilution["offset_share"], m_now, direction_for, len(by_reading["direction"]))
+    staking = staking_words(dilution)
+    soft = (f" The multiples and years use fees from after {day(settled)}, which can still be revised."
+            if NEWEST["fees"] > settled else "")
     two_ways = (
         f"Of the {len(by_reading['state'])} that test where NEAR stands today, "
         f"{sum(1 for c in by_reading['state'] if c['stands'] == 'for')} support it; of the {len(by_reading['direction'])} "
@@ -919,7 +977,7 @@ def page() -> list[str]:
 
     # The verdict, with the price both multiples are counted at said once, under How far away
     if dilution["offset_share"] >= 1:
-        verdict = (f"**The gap has closed.** {NEEDS} Over the 30 days to {day(settled)} they came to "
+        verdict = (f"**The gap has closed.** {NEEDS} Over the 30 days to {day(upto)} they came to "
                    f"{pct(dilution['offset_share'])} of it, so they match it. Whether that lasts turns on the price, the fee "
                    "rate and NEAR's share of fees, which are not forecast here.")
     else:
@@ -933,9 +991,9 @@ def page() -> list[str]:
         before = ("" if share_before is None else
                   f", {'down from' if share_before > dilution['offset_share'] else 'up from'} {pct(share_before)} in the 30 "
                   "days before")
-        verdict = (f"**Not yet.{f' The rating is {rated}.' if rated else ''}** {NEEDS} Over the 30 days to {day(settled)} "
+        verdict = (f"**Not yet.{f' The rating is {rated}.' if rated else ''}** {NEEDS} Over the 30 days to {day(upto)} "
                    f"they offset {pct(dilution['offset_share'])} of it{before}. {match}{pace_line} That is arithmetic, not a "
-                   "forecast: [How far away](#how-far-away) sets out the sums.")
+                   f"forecast: [How far away](#how-far-away) sets out the sums.{soft}")
     why = (f"**Why {rated}.** The test that decides the case, whether revenue and burn match the new NEAR, fails, so the "
            f"evidence does not support buying on the case today. {direction_for} of the {len(by_reading['direction'])} tests "
            "of which way NEAR is moving support it, so it does not support selling either. This is the author's reading of "
@@ -970,7 +1028,7 @@ def page() -> list[str]:
           f"{scenarios[('hsp029_end_state', k)]['breakeven_volume_multiple']:.2f}× |" for k in CASES],
         "",
         f"{price_basis} Issuance is paid in NEAR and revenue is charged in dollars, so a higher price moves the break-even "
-        "further away and a lower one brings it closer.",
+        f"further away and a lower one brings it closer.{soft}",
         "",
     ]
 
@@ -1120,7 +1178,7 @@ def page() -> list[str]:
         *([why, ""] if why else []),
         "## The claim",
         "",
-        f"Over the 30 days to {day(settled)}, NEAR created {near(dilution['minted_30d_near'])}, which is "
+        f"Over the 30 days to {day(upto)}, NEAR created {near(dilution['minted_30d_near'])}, which is "
         f"{pct(dilution['gross_inflation_rate'], 2)} of supply a year. Gas burned and the NEAR its revenue wallets "
         f"received came to {pct(dilution['offset_share'])} of that: {received_points:.1f}% received and held by the "
         f"wallets, {share_points - received_points:.1f}% burned. **The long case is that this gap closes:** NEAR Intents "
