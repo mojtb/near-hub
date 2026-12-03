@@ -29,7 +29,7 @@ WAREHOUSE = ROOT / "data" / "warehouse.duckdb"
 PINNED = ROOT / "data" / "PINNED"
 # Each file the page loads from site/shared/, with the attribute that names it
 FILES = (("src", "catalog.js"), ("src", "data.js"), ("src", "charts.js"), ("src", "viz.js"), ("src", "app.js"),
-         ("href", "app.css"), ("href", "app-tail.css"))
+         ("src", "share.js"), ("href", "app.css"), ("href", "app-tail.css"))
 
 SUBJECT_SUMMARIES: Tuple[Tuple[str, str], ...] = (
     ("NEAR Intents", "Cross-chain swaps settled through NEAR: where the volume goes, who pays for it, and how much reaches NEAR's wallets."),
