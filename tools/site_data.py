@@ -351,6 +351,78 @@ dilution_now = one(f"select * from gold.fct_net_dilution_daily where date_day = 
 
 scenarios = table("select * from gold.fct_deflation_scenarios order by scenario_id, capture_case", 6)
 
+# ---- The home page's hero: the newest full day ------------------------------------------------------------------------
+# The rest of the page waits for the settled day; the hero reads the newest full day. New NEAR, gas burned, the price
+# and what the revenue wallets received are final once a day has ended: from 1 November to 2 December no later
+# night's read moved one. Two of the hero's figures rest on Intents fees, which can still be revised for a few nights:
+# NEAR's share of fees and the volume to break even. They read the newest days all the same, and `settled` tells the
+# page the last day whose fees are final, so it marks the figures that read days after it.
+HERO_DAY = one(f"""select max(date_day) d from gold.fct_net_dilution_daily
+                   where date_day <= {LAST} and minted_30d_usd is not null""")["d"]
+HERO_FEE_DAY = one(f"""select max(date_day) d from gold.fct_intents_daily where date_day <= {LAST}
+                       and volume_usd is not null and fees_usd is not null and revenue_usd is not null""")["d"]
+hero_dilution = one(f"select * from gold.fct_net_dilution_daily where date_day = date '{HERO_DAY}'")
+
+
+def break_even(day):
+    """fct_deflation_scenarios' measured rows for the 30 days to any day, worked out the way that table does"""
+    end = f"date '{day}'"
+    return {r["scenario_id"]: r for r in table(f"""
+      with s as (select minted_30d_near / 30 as minted, burn_30d_near / 30 as burn,
+                        minted_30d_near * 365 / 30 / gross_inflation_rate as supply
+                 from gold.fct_net_dilution_daily where date_day = {end}),
+           i as (select avg(volume_usd) as vol, sum(fees_usd) / sum(volume_usd) as fee_rate,
+                        sum(revenue_usd) / sum(fees_usd) as capture
+                 from gold.fct_intents_daily where {window(end)}),
+           p as (select price_usd from gold.fct_market_daily where date_day = {end})
+      select r.scenario_id, {end} as as_of_date, p.price_usd,
+             (coalesce(r.annual_issuance_rate * s.supply / 365, s.minted) - s.burn) * p.price_usd
+               / (i.fee_rate * i.capture) / i.vol as breakeven_volume_multiple
+      from registry.issuance_scenarios r, s, i, p order by 1""", 9)}
+
+
+# On the settled day the same arithmetic must give the warehouse's own answer, or the hero and the Revenue page would
+# disagree about what one figure means
+for sid, mine in break_even(FEE_DAY).items():
+    theirs = next(r for r in scenarios if r["scenario_id"] == sid and r["capture_case"] == "measured")
+    if abs(mine["breakeven_volume_multiple"] / theirs["breakeven_volume_multiple"] - 1) > 1e-5:
+        sys.exit(f"The hero's break-even for {sid}: {mine['breakeven_volume_multiple']} on {FEE_DAY}, "
+                 f"but fct_deflation_scenarios has {theirs['breakeven_volume_multiple']}")
+
+
+# NEAR's share of the fees charged on Intents, over the last three calendar months the data covers in full and the
+# three before them: the quarters the Revenue page compares, except that a month counts once its last day is in,
+# settled or not. `soft` counts the days whose fees can still be revised.
+def fee_share(first, last):
+    return one(f"""
+      select date '{first}' as m0, date '{last}' as m1, sum(revenue_usd) as rev, sum(fees_usd) as fees,
+             sum(revenue_usd) / sum(fees_usd) as share, count(*) filter (where is_fee_revenue_provisional) as soft
+      from gold.fct_intents_daily
+      where date_day >= date '{first}' and date_day < date '{last}' + interval 1 month""")
+
+
+HERO_MONTH = one(f"select cast(date_trunc('month', date '{HERO_FEE_DAY}' + interval 1 day) - interval 1 month as date) m")["m"]
+hero_months = [one(f"select cast(date '{HERO_MONTH}' - interval {k} month as date) m")["m"] for k in range(6)]
+hero_share = {"now": fee_share(hero_months[2], hero_months[0]), "then": fee_share(hero_months[5], hero_months[3])}
+# A quarter with no day still open is the Revenue page's own: its share must be the one the monthly table gives
+for part in hero_share.values():
+    if part["soft"]:
+        continue
+    months = one(f"""select count(*) n, sum(revenue_usd) rev, sum(fees_usd) fees from gold.fct_intents_unit_economics_monthly
+                     where is_month_complete and month_start between date '{part['m0']}' and date '{part['m1']}'""")
+    if months["n"] == 3 and abs(months["rev"] / months["fees"] / part["share"] - 1) > 1e-9:
+        sys.exit(f"The hero's share of fees from {part['m0']}: {part['share']}, "
+                 f"but the monthly table gives {months['rev'] / months['fees']}")
+
+hero = {
+    "day": clean(HERO_DAY),
+    "settled": clean(FEE_DAY),
+    # Nine decimals, as dilutionNow, so the parts the page works out from these rates add up to the headline
+    "dilution": {k: clean(v, 9) for k, v in hero_dilution.items()},
+    "breakEven": {sid: {k: clean(v, 9) for k, v in r.items()} for sid, r in break_even(HERO_FEE_DAY).items()},
+    "feeShare": {k: {f: clean(v, 9) for f, v in r.items()} for k, r in hero_share.items()},
+}
+
 unit_economics = table("""
   select month_start m, is_month_complete complete, days_counted n_days, volume_usd vol, fees_usd fees, revenue_usd rev,
          fee_rate, capture_rate capture, net_take_rate take, confidential_volume_share confidential,
@@ -2835,7 +2907,7 @@ data_tests = sum(1 for node in manifest["nodes"].values() if node["resource_type
 
 # ---- The days after the settled day ----------------------------------------------------------------------------------
 # Seven charts over time are drawn to the newest full day. Their days after the settled day are kept apart here, so
-# that no headline figure reads them. The page appends them to those charts, and where a figure can still be revised
+# that no headline figure but the hero's (above, which marks those it draws from fees) reads them. The page appends them to those charts, and where a figure can still be revised
 # (fees, multiples built on fees, other chains' DEX volume) the chart marks those days.
 AFTER = f"date_day > {FEES} and date_day <= {LAST}"
 soft = {
@@ -2930,6 +3002,7 @@ payload = {
     "more": more,
     "soft": soft,
     "thesis": thesis,
+    "hero": hero,
     "usage": usage,
     "developers": developers,
 }

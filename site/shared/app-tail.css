@@ -456,6 +456,9 @@
 .hfig .stat:hover::after,.hfig .stat:focus-visible::after{color:var(--mint);transform:translateX(3px) rotate(45deg)}
 .hfig .stat span{line-height:1.44}
 .hfig .stat span b.n,.hfig .stat:hover span b.n{font:inherit;font-weight:500;letter-spacing:0;color:rgba(243,247,245,.92);font-variant-numeric:tabular-nums}
+/* A hero figure that reads fees which can still be revised: dashed, as the charts draw such days, and said under the figures */
+.hfig .stat>b.soft{justify-self:start;text-decoration:underline dashed;text-decoration-thickness:1.5px;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent)}
+.hfig-soft{margin:0;padding:2px 0 11px;font-size:12px;line-height:1.4;color:var(--night-mute)}
 /* The bar under the sentence is one bar: the whole length is what was created, in the headline's orange and dimmed,
    and what was received is the lit length at its start, brightest at its tip. Nothing is drawn around the lit part;
    it throws a short shadow on the track instead, so the two colours never sit raw against each other. */

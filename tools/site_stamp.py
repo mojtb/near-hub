@@ -64,10 +64,13 @@ def _md_bold_to_html(text: str) -> str:
 def build_noscript_summary(con: duckdb.DuckDBPyConnection) -> str:
     """Build deterministic semantic HTML inside <noscript> matching the live dashboard's thesis."""
     v_html = _md_bold_to_html(verdict(con))
+    # The hero's own day: the newest full day, as tools/site_data picks it, since these figures are final once it ends
     d_day, minted_usd, rev_usd, offset_share = con.execute("""
         select date_day, minted_30d_usd, revenue_inflow_30d_usd, offset_share
         from gold.fct_net_dilution_daily
-        where date_day = (select max(date_day) from gold.fct_intents_daily where not is_fee_revenue_provisional)
+        where date_day = (select max(date_day) from gold.fct_net_dilution_daily
+                          where minted_30d_usd is not null
+                            and date_day <= (select max(date_day) from gold.fct_supply_daily))
     """).fetchone()
     tables_n, cols_n = con.execute(
         "select count(distinct table_name), count(*) from information_schema.columns where table_schema = 'gold'"
