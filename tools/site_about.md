@@ -18,7 +18,7 @@ A few figures are read by hand: the fund's flows as news reports give them, NEAR
 
 ## How often it updates
 
-Every night a GitHub Action takes a snapshot and rebuilds the warehouse, this site and the thesis, which go live only if their checks pass. The footer of each page gives the day its data runs through. The newest days of fee and revenue data are provisional, so the case reads them only to the last settled day.
+Every night a GitHub Action takes a snapshot and rebuilds the warehouse, this site and the thesis, which go live only if their checks pass. The footer of each page gives the day its data runs through. The newest days of fee and revenue data are provisional, so the case reads them only to the last settled day. The figures at the top of the home page read the newest day all the same, and the two that use those fees are marked.
 
 ## Check it yourself
 

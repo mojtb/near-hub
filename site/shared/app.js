@@ -4230,11 +4230,20 @@ const V={
   const next=planned.filter(a=>!HOME_HIDDEN.includes(a.subject));
   /* The case so far is the warehouse's scorecard (gold.fct_thesis_scorecard), drawn by czSection and wired by czWire */
   const caseHtml=czSection(csTested());
-  /* Value created and revenue received, from the days: new NEAR at each day's price, revenue to the last settled day */
-  const hIss=DN.minted_30d_usd,hRec=DN.revenue_inflow_30d_usd,hClosed=hRec>=hIss,hBar=Math.min(100,100*hRec/hIss).toFixed(1);
-  const sc0=scen('current','measured'),sc1=scen('hsp029_end_state','measured');
-  const HD=LC.daily,HI=LC.intentsDaily,hEnd=LC.windows.fees,hRev=new Map(HI.d.map((d,k)=>[d,HI.rev[k]]));
-  const hIssued=HD.d.map((d,k)=>HD.minted[k]!=null&&HD.price[k]!=null?HD.minted[k]*HD.price[k]:null),hKept=HD.d.map(d=>hRev.has(d)?hRev.get(d):null);
+  /* The hero reads the newest full day (LC.hero), where the rest of the page waits for the settled day: new NEAR at
+     each day's price and what the revenue wallets received are final once a day has ended. NEAR's share of fees and the
+     volume to break even rest on Intents fees, which can still be revised after the settled day, so a figure that reads
+     those days is drawn with a dashed underline and the panel says why. */
+  const HN=LC.hero,HX=HN.dilution,hDay=HN.day,hSettled=HN.settled;
+  const hIss=HX.minted_30d_usd,hRec=HX.revenue_inflow_30d_usd,hClosed=hRec>=hIss,hBar=Math.min(100,100*hRec/hIss).toFixed(1);
+  /* The offset's two parts in points, rounded so that they add up to the headline as shown, as SHARE does on the settled day */
+  const hT=Math.round(HX.offset_share*1000)/10,hR=Math.round(HX.revenue_inflow_30d_near/HX.minted_30d_near*1000)/10,hB=Math.round((hT-hR)*10)/10;
+  const hGrow=HX.gross_inflation_rate*(1-HX.burn_30d_near/HX.minted_30d_near),hMult=(HX.minted_30d_near-HX.burn_30d_near)/HX.revenue_inflow_30d_near;
+  const sc0=HN.breakEven.current,sc1=HN.breakEven.hsp029_end_state,hFS=HN.feeShare,hSoft={be:sc0.as_of_date>hSettled,fs:hFS.now.soft>0};
+  const softB=(on,v)=>on?`<b class="soft">${v}</b>`:`<b>${v}</b>`,softA=on=>on?' aria-describedby="hfig-soft"':'';
+  /* The chart's revenue is what the wallets received, the headline's measure, which runs to the newest day */
+  const HD=LC.daily,IN=LC.more.inflowNearDaily,hEnd=hDay,hRev=new Map(IN.d.map((d,k)=>[d,IN.usd[k]]));
+  const hIssued=HD.d.map((d,k)=>HD.minted[k]!=null&&HD.price[k]!=null?HD.minted[k]*HD.price[k]:null),hKept=HD.d.map(d=>d>hEnd?null:hRev.get(d)||0);
   let hStep='week',hFrom=null;
   /* Where the case stands on the scorecard, for the foot of the figures panel */
   const hTested=csTested(),hFor=hTested.filter(c=>c.stands==='for').length,hAgainst=hTested.filter(c=>c.stands==='against').length;
@@ -4244,23 +4253,24 @@ const V={
       <div>
         <p class="hero-kick"><b>The Long Case</b><span>An investment case for NEAR, tested claim by claim</span></p>
         <h1>NEAR created <span class="h-n h-iss">${fmt.usd(hIss)}</span> of new tokens in 30 days. <span class="h-b">Its revenue wallets received <span class="h-n h-kept">${fmt.usd(hRec)}</span>${hClosed?', more than that':''}.</span></h1>
-        <div class="gapbar"><div class="gb-track" role="img" aria-label="To one scale: ${fmt.usd(hRec)} received beside ${fmt.usd(hIss)} created in the 30 days to ${dm(DN.date_day)}"><i style="width:${hBar}%"></i></div><div class="gb-key" style="--k:${hBar}%" aria-hidden="true"><span class="k">Received</span><span class="g">${hClosed?'':'the gap'}</span></div></div>
-        <p class="lede">The 30 days to ${dm(DN.date_day)}: new NEAR at each day's price, beside what fees on <span class="tm" tabindex="0" data-tm="intents">NEAR Intents</span> sent to NEAR's <span class="tm" tabindex="0" data-tm="wallets">revenue wallets</span>. ${hClosed?'On these 30 days the gap is closed.':'The long case is that this gap closes. It has not closed yet.'} Below is the evidence, for and against.</p>
+        <div class="gapbar"><div class="gb-track" role="img" aria-label="To one scale: ${fmt.usd(hRec)} received beside ${fmt.usd(hIss)} created in the 30 days to ${dm(hDay)}"><i style="width:${hBar}%"></i></div><div class="gb-key" style="--k:${hBar}%" aria-hidden="true"><span class="k">Received</span><span class="g">${hClosed?'':'the gap'}</span></div></div>
+        <p class="lede">The 30 days to ${dm(hDay)}: new NEAR at each day's price, beside what fees on <span class="tm" tabindex="0" data-tm="intents">NEAR Intents</span> sent to NEAR's <span class="tm" tabindex="0" data-tm="wallets">revenue wallets</span>. ${hClosed?'On these 30 days the gap is closed.':'The long case is that this gap closes. It has not closed yet.'} Below is the evidence, for and against.</p>
         <div class="hero-cta"><button type="button" class="hbtn pri" data-go="case">Read the case${svg('<path d="M12 5v14M6 13l6 6 6-6"/>',17)}</button><a class="hbtn alt" href="docs/">Browse the data${ARROW}</a></div>
       </div>
       <aside class="hfig" aria-labelledby="hfig-h">
         <h2 class="hfig-h" id="hfig-h">Four figures the case turns on</h2>
         <div class="stats">
-          <a class="stat" href="#issuance-share"><b>${fmt.pct(DN.offset_share,1)}</b><span><strong>Issuance offset</strong>of the NEAR created in the 30 days to ${dm(DN.date_day)}: ${SHARE.R.toFixed(1)}% received by NEAR's wallets, ${SHARE.B.toFixed(1)}% burned, counted in NEAR</span></a>
-          <a class="stat" href="#burn"><b>${fmt.signedPct(DN.net_inflation_rate)}</b><span><strong>Net new supply</strong>a year: growth of the NEAR outside the revenue wallets, 30 days to ${dm(TH.settled)}; total supply grows ${fmt.pct(SHARE.total,2)}</span></a>
-          <a class="stat" href="#revenue-drivers"><b>${fmt.pct(QR.now.share,1)}</b><span><strong>NEAR's share of fees</strong>of the fees on Intents received by NEAR's wallets over ${qShort(QR.now)}, against ${fmt.pct(QR.then.share,1)} over ${qShort(QR.then)}</span></a>
-          <a class="stat" href="#net-issuance--scenarios"><b>${sc0.breakeven_volume_multiple.toFixed(1)}×</b><span><strong>Volume to break even</strong>${sc0.breakeven_volume_multiple<=1?"today's Intents volume already covers issuance":"today's Intents volume for the wallets to receive as much NEAR as is created"} at the ${dm(sc0.as_of_date)} price; ${BILL.mult.toFixed(1)}× on the NEAR the wallets received over the 30 days; ${sc1.breakeven_volume_multiple.toFixed(1)}× after the cut to ${fmt.pct(GOV.capEnd,1)}${GOV.cutLive?', where the ramp ends':', voted and not in force'}</span></a>
+          <a class="stat" href="#issuance-share"><b>${fmt.pct(HX.offset_share,1)}</b><span><strong>Issuance offset</strong>of the NEAR created in the 30 days to ${dm(hDay)}: ${hR.toFixed(1)}% received by NEAR's wallets, ${hB.toFixed(1)}% burned, counted in NEAR</span></a>
+          <a class="stat" href="#burn"><b>${fmt.signedPct(HX.net_inflation_rate)}</b><span><strong>Net new supply</strong>a year: growth of the NEAR outside the revenue wallets, 30 days to ${dm(hDay)}; total supply grows ${fmt.pct(hGrow,2)}</span></a>
+          <a class="stat" href="#revenue-drivers"${softA(hSoft.fs)}>${softB(hSoft.fs,fmt.pct(hFS.now.share,1))}<span><strong>NEAR's share of fees</strong>of the fees on Intents received by NEAR's wallets over ${qShort(hFS.now)}, against ${fmt.pct(hFS.then.share,1)} over ${qShort(hFS.then)}</span></a>
+          <a class="stat" href="#net-issuance--scenarios"${softA(hSoft.be)}>${softB(hSoft.be,sc0.breakeven_volume_multiple.toFixed(1)+'×')}<span><strong>Volume to break even</strong>${sc0.breakeven_volume_multiple<=1?"today's Intents volume already covers issuance":"today's Intents volume for the wallets to receive as much NEAR as is created"} at the ${dm(sc0.as_of_date)} price; ${hMult.toFixed(1)}× on the NEAR the wallets received over the 30 days; ${sc1.breakeven_volume_multiple.toFixed(1)}× after the cut to ${fmt.pct(GOV.capEnd,1)}${GOV.cutLive?', where the ramp ends':', voted and not in force'}</span></a>
         </div>
+        ${hSoft.be||hSoft.fs?`<p class="hfig-soft" id="hfig-soft">Figures with a dashed underline use fees from after ${dm(hSettled)}, which can still be revised.</p>`:''}
         <button type="button" class="hfig-sc" data-go="case"><span class="sc-bar" aria-hidden="true"><i class="sc-for" style="flex:${hFor}"></i><i class="sc-con" style="flex:${hAgainst}"></i></span><span class="sc-t">On the scorecard, <b>${hFor}</b> ${hFor===1?'result supports':'results support'} the long case and <b>${hAgainst}</b> ${hAgainst===1?'counts':'count'} against it</span>${svg('<path d="M12 5v14M6 13l6 6 6-6"/>',16)}</button>
       </aside>
     </div>
     <div class="hero-chart">
-      <div class="hc-top"><span class="hc-key"><span data-each="Value of NEAR created each "><i style="background:var(--h-iss)"></i>Value of NEAR created each week</span><span data-each="Revenue received each "><i style="background:var(--h-kept)"></i>Revenue received each week</span></span><span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 12px">${VZ.sources(['defillama','rpc','coinmetrics'])}<span class="seg" id="hg" role="group" aria-label="Time step"></span><span class="seg" id="hr" role="group" aria-label="Time range"></span></span></div>
+      <div class="hc-top"><span class="hc-key"><span data-each="Value of NEAR created each "><i style="background:var(--h-iss)"></i>Value of NEAR created each week</span><span data-each="Revenue received each "><i style="background:var(--h-kept)"></i>Revenue received each week</span></span><span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 12px">${VZ.sources(['fastnear','rpc','coinmetrics'])}<span class="seg" id="hg" role="group" aria-label="Time step"></span><span class="seg" id="hr" role="group" aria-label="Time range"></span></span></div>
       <div id="ov-main"></div>
     </div>
   </div></section>
