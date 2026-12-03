@@ -3457,6 +3457,8 @@ const GLYPH={
 const glyph=(form,size)=>svg(GLYPH[form]||GLYPH['Table'],size);
 const ARROW=svg('<path d="M5 12h14M13 6l6 6-6 6"/>',18);
 const ICON_SQL=svg('<ellipse cx="12" cy="5.5" rx="7" ry="2.6"/><path d="M5 5.5v13c0 1.45 3.13 2.6 7 2.6s7-1.15 7-2.6v-13"/><path d="M5 12c0 1.45 3.13 2.6 7 2.6s7-1.15 7-2.6"/>',15);
+/* Share: an arrow leaving its box. The button opens shared/share.js's sheet, which makes a picture of the chart */
+const ICON_SHARE=svg('<path d="M12 14.5V4"/><path d="m8 8 4-4 4 4"/><path d="M5 11.5v7A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-7"/>',15);
 const ICON_LINK=svg('<path d="M9.5 14.5l5-5"/><path d="M11 6.6l1.3-1.3a4.2 4.2 0 0 1 6 6l-1.3 1.3"/><path d="M13 17.4l-1.3 1.3a4.2 4.2 0 0 1-6-6l1.3-1.3"/>',15);
 const ICON_DONE=svg('<path d="M5 12.5l4.2 4.2L19 7"/>',15);
 const ICON_COPY=svg('<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/>',15);
@@ -3609,7 +3611,7 @@ const readHtml=(t,terms)=>{const seen=new Set();let inA=0;
 /* A reading with the sources and query of the chart above it. The key names the figure that its ids and buttons answer to. */
 function caption(a,key,c,{read,src,list}){
   return `<div class="cap"><p class="read" id="rd-${key}"${read?'':' hidden'}>${readHtml(read,true)}</p>
-    <div class="cap-meta"><span id="sr-${key}">${VZ.sources(src)}</span><span class="a-acts"><button class="icn icn-q" type="button" data-act="sql" data-id="${key}" aria-controls="qx-${key}" aria-expanded="false" aria-label="Show the query" data-tip="Show the query">${ICON_SQL}<span class="icn-w" aria-hidden="true">Query</span></button><button class="icn" type="button" data-act="link" data-a="${a.id}" data-c="${c?c.id:''}" aria-label="Copy a link to this chart" data-tip="Copy a link to this chart">${ICON_LINK}</button></span></div>
+    <div class="cap-meta"><span id="sr-${key}">${VZ.sources(src)}</span><span class="a-acts"><button class="icn icn-q" type="button" data-act="sql" data-id="${key}" aria-controls="qx-${key}" aria-expanded="false" aria-label="Show the query" data-tip="Show the query">${ICON_SQL}<span class="icn-w" aria-hidden="true">Query</span></button><button class="icn" type="button" data-act="share" data-a="${a.id}" data-c="${c?c.id:''}" aria-label="Share this chart as an image" data-tip="Share as an image">${ICON_SHARE}</button><button class="icn" type="button" data-act="link" data-a="${a.id}" data-c="${c?c.id:''}" aria-label="Copy a link to this chart" data-tip="Copy a link to this chart">${ICON_LINK}</button></span></div>
     <div class="qx" id="qx-${key}"><div class="qx-in"><div class="qx-box"><div class="qx-h"><b>Query</b><span class="qx-tabs">${sqlTabs(sqlOf(list))}</span><button class="icn" type="button" data-act="copysql" data-id="${key}" aria-label="Copy the query" data-tip="Copy the query">${ICON_COPY}</button></div><pre class="q-sql" id="sql-${key}">${sqlLines(sqlOf(list))}</pre></div></div></div></div>`;
 }
 /* i and n say where the chart stands among the question's charts; they are left out where charts sit side by side */

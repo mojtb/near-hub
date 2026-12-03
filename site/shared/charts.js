@@ -7,10 +7,49 @@
   const rgba = (c, a) => { const k = d3.color(c); if (!k) return c; k.opacity = a; return k.formatRgb(); };
   /* The width a label will take, measured the way the canvas will draw it */
   const textWidth = (() => { let c = null; return (text, font) => { c = c || document.createElement('canvas').getContext('2d'); c.font = font; return c.measureText(text).width; }; })();
-  /* The height of one row of mark names above a plot */
   /* True where the main pointer is a finger */
   const COARSE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+  /* The height of one row of mark names above a plot */
   const MARK_ROW = 17;
+  /* The room kept over the plot of a chart in a shared picture for its event marks (shared/share.js): one row of names,
+     or numbers with the short leaders that run down to their lines */
+  const PIC_STRIP = { name: 22, num: 32 };
+  /* Boxes of the given widths, kept in order, placed as near their anchors as they can be without touching and inside
+     [L, R]: neighbours that would touch move as one block, centred on their anchors. Null when they cannot all fit. Used
+     for the numbers of event marks, here and in a shared picture (shared/share.js). */
+  function spread(anchors, widths, gap, L, R) {
+    if (widths.reduce((s, w) => s + w, 0) + gap * (widths.length - 1) > R - L) return null;
+    const blocks = [], place = (b) => { b.left = Math.min(Math.max(b.sum / b.n, L), R - b.w); };
+    anchors.forEach((a, i) => {
+      const b = { first: i, last: i, w: widths[i], sum: a - widths[i] / 2, n: 1 };
+      place(b); blocks.push(b);
+      while (blocks.length > 1) {
+        const p = blocks[blocks.length - 2], c = blocks[blocks.length - 1];
+        if (p.left + p.w + gap <= c.left + 0.01) break;
+        p.sum += c.sum - c.n * (p.w + gap); p.n += c.n; p.w += gap + c.w; p.last = c.last;
+        blocks.pop(); place(p);
+      }
+    });
+    const lefts = [];
+    blocks.forEach((b) => { let x = b.left; for (let i = b.first; i <= b.last; i++) { lefts[i] = x; x += widths[i] + gap; } });
+    return lefts;
+  }
+  /* Names of event lines as the page sets them: each centred over its line, or ending (starting) at it near the chart's
+     right (left) edge, a row up when it would come within 6px of the name before it. items: { cx, label } in order of
+     x, in a chart W wide. Returns each name's row and alignment. A chart whose names do not all stand in row 0 numbers
+     its lines instead, here and in a shared picture (shared/share.js). */
+  function markRows(items, W, font) {
+    const ends = [];
+    return items.map(({ cx, label }) => {
+      const w = textWidth(label, `12px ${font}`) + 12;
+      let l = cx - w / 2, r = cx + w / 2, align = 'center', row = 0;
+      if (r > W - 2 && cx - w > 0) { align = 'right'; r = cx + 2; l = r - w; } else if (l < 2) { align = 'left'; l = cx - 2; r = l + w; }
+      while (row < 3 && ends[row] != null && l < ends[row] + 6) row++;
+      ends[row] = Math.max(ends[row] == null ? -Infinity : ends[row], r);
+      return { row, align };
+    });
+  }
+  const escHtml = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   /* A series colour pulled toward the text colour, so a name can wear its line's colour and still read as text */
   const tint = (c, ink, k = 0.4) => (d3.color(c) && d3.color(ink) ? d3.interpolateRgb(c, ink)(k) : ink);
 
@@ -142,7 +181,10 @@
     let o = opts;
     const legend = document.createElement('div'); legend.className = 'lcc-legend';
     const box = document.createElement('div'); box.className = 'lcc-box'; box.style.width = '100%';
-    host.append(legend, box);
+    /* The key to numbered event marks: its own row, just over the plot, so it stays where the legend is moved to a row of
+       its own with the chart's controls */
+    const evKeys = document.createElement('div'); evKeys.className = 'lcc-evkeys'; evKeys.hidden = true;
+    host.append(legend, evKeys, box);
     let ec = null;
     const ts = (d) => Date.parse(d + 'T00:00:00Z');
 
@@ -168,17 +210,19 @@
       if (next.sig !== bars.sig) { bars = next; ec.setOption({ xAxis: { axisLabel: barAxisLabel(bars) } }); }
     };
 
-    /* Event marks print their names above the plot. Two that fall close together would print on top of each other, and
-       one near an edge would run off the chart. So each name takes the first free row above the plot, and a name that
-       would cross an edge is set against its line instead of centred on it. Positions come from the drawn chart once
-       there is one, and from the box's width before that. */
-    let markSig = '';
+    /* Event marks print their names above the plot, each in one row beside its own line, and a name that would cross an
+       edge is set against its line instead of centred on it. Names that cannot all stand in that one row (two events
+       close together, or a narrow screen) would have to stack, and a stacked name is easily read against the wrong
+       line, so the lines are numbered instead: a number over each line, in date order, and the names in a key over the
+       chart. Positions come from the drawn chart once there is one, and from the box's width before that. */
+    let markSig = '', markPlan = null;
     /* Names at the line ends wait for the first draw to finish. While a line is still being drawn its name rides the
        line's tip, where the names cannot be kept apart; once the lines are whole the names appear in their places. */
     let namesOn = false;
     const planMarks = (isBar, t) => {
       const list = (o.marks || []).filter((m) => m.d >= o.x[0] && m.d <= o.x[o.x.length - 1])
-        .map((m) => ({ label: m.label, at: isBar ? o.x.reduce((best, d) => (d <= m.d ? d : best), o.x[0]) : ts(m.d), t: ts(m.d), row: 0, align: 'center' }));
+        .map((m) => ({ label: m.label, d: m.d, at: isBar ? o.x.reduce((best, d) => (d <= m.d ? d : best), o.x[0]) : ts(m.d), t: ts(m.d), row: 0, align: 'center' }))
+        .sort((a, b) => a.t - b.t);
       if (!list.length) return { list, rows: 0, sig: '' };
       const W = box.clientWidth || 640, left = 44, right = o.endLabels ? (o.compact ? 54 : 74) : 16;
       const x0 = ts(o.x[0]), x1 = ts(o.x[o.x.length - 1]);
@@ -187,14 +231,20 @@
         if (ec) { try { px = ec.convertToPixel({ xAxisIndex: 0 }, m.at); } catch (e) { px = NaN; } }
         return Number.isFinite(px) ? px : left + ((m.t - x0) / Math.max(1, x1 - x0)) * (W - left - right);
       };
-      const ends = [];
-      list.map((m) => ({ m, cx: where(m), w: textWidth(m.label, `12px ${t.font}`) + 12 })).filter((k) => k.cx > 0 && k.cx < W).sort((a, b) => a.cx - b.cx).forEach(({ m, cx, w }) => {
-        let l = cx - w / 2, r = cx + w / 2;
-        if (r > W - 2 && cx - w > 0) { m.align = 'right'; r = cx + 2; l = r - w; } else if (l < 2) { m.align = 'left'; l = cx - 2; r = l + w; }
-        while (m.row < 3 && ends[m.row] != null && l < ends[m.row] + 6) m.row++;
-        ends[m.row] = Math.max(ends[m.row] == null ? -Infinity : ends[m.row], r);
-      });
-      return { list, rows: Math.max(...list.map((m) => m.row)), sig: list.map((m) => m.row + m.align[0]).join('') };
+      /* Only lines inside the plot count: one just off its edge in a zoomed chart is not drawn */
+      let lo = 0, hi = W;
+      if (ec) { try { const r = ec.getModel().getComponent('grid', 0).coordinateSystem.getRect(); lo = r.x - 1; hi = r.x + r.width + 1; } catch (e) { lo = 0; hi = W; } }
+      const shown = list.map((m) => ({ m, cx: where(m), label: m.label })).filter((k) => k.cx >= lo && k.cx <= hi).sort((a, b) => a.cx - b.cx);
+      markRows(shown, W, t.font).forEach(({ row, align }, i) => Object.assign(shown[i].m, { row, align }));
+      /* In a shared picture the event lines stay but their names do not: shared/share.js sets them over the plot, in a
+         strip of room kept for them. Numbers need the taller strip: where the page would number them, or where the
+         picture has had to (class ev-num, set by share.js) */
+      if (box.closest && box.closest('.shc')) {
+        const picNum = list.some((m) => m.row > 0) || !!box.closest('.shc.ev-num');
+        return { list, rows: 0, sig: picNum ? 'pic-num' : 'pic', pic: true, picNum };
+      }
+      if (list.some((m) => m.row > 0)) return { list, rows: 0, sig: 'num', num: true };
+      return { list, rows: 0, sig: list.map((m) => m.align[0]).join('') };
     };
 
     /* What a screen reader, or an agent reading the page, is told about the chart: its form, how many points it holds,
@@ -237,12 +287,12 @@
       const colours = o.series.map((s) => resolve(host, s.color));
       const lastIdx = o.series.map((s) => { let i = s.values.length - 1; while (i > 0 && s.values[i] == null) i--; return i; });
       const plan = planMarks(isBar, t);
-      markSig = plan.sig;
+      markSig = plan.sig; markPlan = plan;
       const markLine = plan.list.length ? {
         silent: true, symbol: 'none', animation: false,
         lineStyle: { color: t.mark, width: 1, type: 'solid' },
         label: { position: 'end', color: t.strong, fontSize: 12, fontFamily: t.font, formatter: (p) => p.name, backgroundColor: t.surface, padding: [2, 5], borderRadius: 4 },
-        data: plan.list.map((m) => ({ name: m.label, xAxis: m.at, label: { distance: 5 + MARK_ROW * m.row, ...(m.align === 'center' ? {} : { align: m.align }) } })),
+        data: plan.list.map((m) => ({ name: m.label, xAxis: m.at, label: plan.pic || plan.num ? { show: false } : { distance: 5 + MARK_ROW * m.row, ...(m.align === 'center' ? {} : { align: m.align }) } })),
       } : undefined;
 
       /* Bars get gradient columns, with the latest one brightest; lines get a soft glow and a fading area */
@@ -300,7 +350,7 @@
 
       return {
         ...baseOption(t),
-        grid: { left: 4, right: o.endLabels ? (o.compact ? 54 : 74) : 16, top: plan.list.length ? 26 + MARK_ROW * plan.rows : 10, bottom: o.zoom ? 46 : 2, containLabel: true },
+        grid: { left: 4, right: o.endLabels ? (o.compact ? 54 : 74) : 16, top: plan.list.length ? (plan.pic ? PIC_STRIP[plan.picNum ? 'num' : 'name'] : plan.num ? 38 : 26 + MARK_ROW * plan.rows) : 10, bottom: o.zoom && !(box.closest && box.closest('.shc')) ? 46 : 2, containLabel: true },
         tooltip: {
           ...tooltipBase(t), trigger: 'axis',
           axisPointer: isBar ? { type: 'shadow', shadowStyle: { color: rgba(t.strong, 0.06) } } : { type: 'line', lineStyle: { color: t.mark, width: 1, type: [3, 3] } },
@@ -324,18 +374,19 @@
         yAxis: (() => {
           const left = {
             type: o.log ? 'log' : 'value', logBase: 10, min: o.yDomain ? o.yDomain[0] : o.floor, max: o.yDomain ? o.yDomain[1] : undefined, interval: o.yStep, splitNumber: o.compact ? 3 : 4,
-            axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: t.grid, width: 1 } }, axisLabel: { ...axisText(t), formatter: (v) => fmtY(v) },
+            axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: t.grid, width: 1 } }, axisLabel: { ...axisText(t), formatter: (v) => fmtY(v), hideOverlap: true },
           };
+          /* hideOverlap: a plot left short (a long finding in a shared picture) drops the labels that would touch */
           const second = isBar && o.series.find((s) => s.axis === 'right');
           if (!second) return left;
           /* The second axis has no grid lines of its own, and starts at zero as the bars do */
-          return [left, { type: 'value', position: 'right', min: 0, splitNumber: o.compact ? 3 : 4, axisLine: { show: false }, axisTick: { show: false }, splitLine: { show: false }, axisLabel: { ...axisText(t), formatter: (v) => (second.yFmt || second.fmt || fmtY)(v) } }];
+          return [left, { type: 'value', position: 'right', min: 0, splitNumber: o.compact ? 3 : 4, axisLine: { show: false }, axisTick: { show: false }, splitLine: { show: false }, axisLabel: { ...axisText(t), formatter: (v) => (second.yFmt || second.fmt || fmtY)(v), hideOverlap: true } }];
         })(),
         dataZoom: o.zoom ? [
           /* Zoom takes the wheel only with Ctrl held, which is also how a trackpad pinch arrives. Under a finger a drag
              moves the chart without stopping the page, so a swipe that starts on the plot still scrolls. */
           { type: 'inside', zoomOnMouseWheel: 'ctrl', moveOnMouseWheel: false, moveOnMouseMove: true, preventDefaultMouseMove: !COARSE, ...minZoom },
-          { type: 'slider', ...minZoom, height: 24, bottom: 4, borderColor: 'transparent', backgroundColor: rgba(t.strong, 0.04), fillerColor: rgba(colours[0], 0.14), handleStyle: { color: t.surface, borderColor: t.mark }, moveHandleSize: 0, showDetail: false, dataBackground: { lineStyle: { color: rgba(colours[0], 0.5), width: 1 }, areaStyle: { color: rgba(colours[0], 0.14) } }, selectedDataBackground: { lineStyle: { color: colours[0], width: 1 }, areaStyle: { color: rgba(colours[0], 0.3) } }, labelFormatter: '' },
+          { type: 'slider', show: !(box.closest && box.closest('.shc')), ...minZoom, height: 24, bottom: 4, borderColor: 'transparent', backgroundColor: rgba(t.strong, 0.04), fillerColor: rgba(colours[0], 0.14), handleStyle: { color: t.surface, borderColor: t.mark }, moveHandleSize: 0, showDetail: false, dataBackground: { lineStyle: { color: rgba(colours[0], 0.5), width: 1 }, areaStyle: { color: rgba(colours[0], 0.14) } }, selectedDataBackground: { lineStyle: { color: colours[0], width: 1 }, areaStyle: { color: rgba(colours[0], 0.3) } }, labelFormatter: '' },
         ] : [],
         aria: { enabled: true, label: { description: o.alt || (() => { try { return describe(); } catch (e) { return undefined; } })() } },
         series,
@@ -345,6 +396,77 @@
     const paintLegend = () => {
       legend.innerHTML = o.series.length > 1 && !o.noLegend ? o.series.map((s) => `<span class="lcc-key"><i style="background:${resolve(host, s.color)}"></i>${s.name}</span>`).join('') : '';
       legend.hidden = !legend.innerHTML;
+    };
+    /* The marks numbered over the plot that are in view, each with its number and name */
+    const paintKey = (shown) => {
+      evKeys.innerHTML = shown.map((m) => `<span class="lcc-ev" data-n="${m.n}"><b>${m.n}</b>${escHtml(m.label)}</span>`).join('');
+      evKeys.hidden = !shown.length;
+    };
+    /* A number pointed at, or its name in the key, shows the mark's day and name in a tip under the number. On a phone a
+       tap shows it; a tap elsewhere or a scroll puts it away. */
+    let evTip = null, badgeAt = new Map();
+    const hideEv = () => { if (evTip) evTip.hidden = true; };
+    const showEv = (b) => {
+      if (!b) return hideEv();
+      if (!evTip) { evTip = document.createElement('div'); evTip.className = 'lcc-evtip'; evTip.setAttribute('role', 'tooltip'); box.append(evTip); }
+      evTip.innerHTML = `<div class="lcc-evtip-day">${fmt.date(b.m.d)}</div><div class="lcc-evtip-row"><b>${b.m.n}</b><span>${escHtml(b.m.label)}</span></div>`;
+      evTip.hidden = false;
+      const w = evTip.offsetWidth;
+      evTip.style.left = Math.round(Math.min(Math.max(b.cx - w / 2, 2), Math.max(2, box.clientWidth - w - 2))) + 'px';
+      evTip.style.top = Math.round(b.cy + 14) + 'px';
+      addEventListener('scroll', hideEv, { passive: true, once: true });
+    };
+    evKeys.addEventListener('mouseover', (e) => { const s = e.target.closest && e.target.closest('.lcc-ev'); showEv(s && badgeAt.get(+s.dataset.n)); });
+    evKeys.addEventListener('mouseleave', hideEv);
+    /* Numbered marks: each number in a row of its own above the plot, joined by a fine line to the top of its line.
+       Numbers that would touch move apart, kept in order, and their joins slant to their lines. They are drawn on the
+       chart's own canvas, in a group of their own that is emptied and filled again whenever the marks move (a zoom, a
+       resize, a new time step, a new theme), so nothing of an earlier drawing is carried into the next. Only the marks in
+       view are numbered on the plot and named in the key. */
+    let evGroup = null, keyed = '';
+    const paintBadges = () => {
+      if (!ec || ec.isDisposed()) return;
+      const shown = [], kids = [], G = echarts.graphic;
+      hideEv(); badgeAt = new Map();
+      if (markPlan && markPlan.num) {
+        const t = theme(host);
+        let rect = null;
+        try { rect = ec.getModel().getComponent('grid', 0).coordinateSystem.getRect(); } catch (e) { rect = null; }
+        if (rect) {
+          const vis = [];
+          markPlan.list.forEach((m, i) => {
+            let x = NaN;
+            try { x = ec.convertToPixel({ xAxisIndex: 0 }, m.at); } catch (e) { x = NaN; }
+            if (Number.isFinite(x) && x >= rect.x - 1 && x <= rect.x + rect.width + 1) vis.push({ n: i + 1, x, label: m.label, d: m.d });
+          });
+          const B = 16, top = Math.max(0, rect.y - 34);
+          let lefts = vis.length ? spread(vis.map((m) => m.x), vis.map(() => B), 4, Math.max(0, rect.x - 6), Math.min(box.clientWidth - 2, rect.x + rect.width + 8)) : null;
+          /* More numbers than the width can hold apart: each stands over its own line, touching its neighbours */
+          if (!lefts && vis.length) lefts = vis.map((m) => Math.min(Math.max(m.x - B / 2, 0), box.clientWidth - B));
+          if (lefts) vis.forEach((m, i) => {
+            const cx = lefts[i] + B / 2, cy = top + B / 2, at = { m, cx, cy };
+            badgeAt.set(m.n, at);
+            /* what the pointer finds: a ring a little wider than the number, drawn clear */
+            const hit = new G.Circle({ z: 43, cursor: 'default', shape: { cx, cy, r: 11 }, style: { fill: 'rgba(0,0,0,0)' } });
+            hit.on('mouseover', () => showEv(at)); hit.on('mouseout', hideEv); hit.on('click', () => showEv(at));
+            kids.push(
+              new G.Polyline({ z: 40, silent: true, shape: { points: [[cx, top + B + 1], [m.x, rect.y]] }, style: { stroke: t.mark, lineWidth: 1, fill: null } }),
+              new G.Circle({ z: 41, silent: true, shape: { cx, cy, r: B / 2 - 0.5 }, style: { fill: t.surface, stroke: t.mark, lineWidth: 1 } }),
+              new G.Text({ z: 42, silent: true, x: cx, y: cy, style: { text: String(m.n), fill: t.strong, font: `700 10px ${t.font}`, align: 'center', verticalAlign: 'middle' } }),
+              hit);
+            shown.push(m);
+          });
+        }
+      }
+      if (kids.length || evGroup) {
+        const zr = ec.getZr();
+        if (!evGroup) evGroup = new G.Group();
+        if (!evGroup.__zr) zr.add(evGroup);
+        evGroup.removeAll();
+        kids.forEach((k) => evGroup.add(k));
+      }
+      const sig = shown.map((m) => m.n).join(',');
+      if (sig !== keyed) { keyed = sig; paintKey(shown); }
     };
     /* Tokens only resolve once the host is in the page, so the legend paints again on the next frame */
     paintLegend();
@@ -366,16 +488,21 @@
       ec.on('datazoom', () => { replan(); syncBars(); });
       const showNames = () => {
         ec.off('finished', showNames);
-        namesOn = true;
+        namesOn = true; box.dataset.drawn = '1';
         if (o.endLabels && o.type !== 'bar' && o.type !== 'stack') ec.setOption({ series: o.series.map(() => ({ endLabel: { show: true } })) });
       };
       ec.on('finished', showNames);
+      /* Drawn without animation (reduced motion), the chart finishes inside its first setOption, before it listens */
+      if (ec.getZr().animation.isFinished()) showNames();
     };
     /* The names of the marks are placed again whenever the marks have moved: after the first draw, a zoom or a resize */
     const replan = () => {
-      if (!ec || !(o.marks || []).length) return;
+      if (!ec || !(o.marks || []).length) { if (keyed || evGroup) { markPlan = null; paintBadges(); } return; }
       if (planMarks(o.type === 'bar' || o.type === 'stack', theme(host)).sig !== markSig) ec.setOption(build(), { replaceMerge: ['series'] });
+      paintBadges();
     };
+    /* shared/share.js asks for a new plan when a picture numbers marks the page would have named */
+    box.lccReplan = replan;
     const cancel = whenDrawable(host, mount);
     const ro = new ResizeObserver(() => { if (ec) { ec.resize(); replan(); syncBars(); } });
     ro.observe(box);
@@ -458,10 +585,10 @@
 
   /* Base styles every chart host needs */
   const base = document.createElement('style');
-  base.textContent = `.lcc-box,.vz-ec{position:relative;isolation:isolate}.lcc-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;font-size:13px;color:var(--chart-strong)}.lcc-key{display:inline-flex;align-items:center;gap:6px}.lcc-key i{width:10px;height:10px;border-radius:3px;display:block}
+  base.textContent = `.lcc-box,.vz-ec{position:relative;isolation:isolate}.lcc-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;font-size:13px;color:var(--chart-strong)}.lcc-key{display:inline-flex;align-items:center;gap:6px}.lcc-key i{width:10px;height:10px;border-radius:3px;display:block}.lcc-evkeys{display:flex;flex-wrap:wrap;gap:5px 16px;margin:0 0 6px;font-size:13px;line-height:1.3;color:var(--chart-strong)}.lcc-evkeys[hidden]{display:none}.lcc-ev{display:inline-flex;align-items:center;gap:6px}.lcc-evtip{position:absolute;z-index:12;pointer-events:none;padding:8px 11px;border-radius:10px;background:var(--tip-bg);color:var(--tip-ink);box-shadow:0 12px 34px rgba(0,0,0,.28);font-size:12.5px;line-height:1.3;white-space:nowrap}.lcc-evtip[hidden]{display:none}.lcc-evtip-day{font-weight:600;margin-bottom:4px}.lcc-evtip-row{display:flex;align-items:center;gap:7px;opacity:.86}.lcc-evtip-row b{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px currentColor inset;font-size:10px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.lcc-ev b{flex:none;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px var(--chart-mark) inset;background:var(--chart-surface);font-size:10px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--chart-strong)}
   .lcc-tip-head{opacity:.68;margin-bottom:5px;font-size:11.5px}.lcc-tip-row{display:flex;align-items:center;gap:7px;padding:1.5px 0;min-width:150px}.lcc-tip-row i{width:8px;height:8px;border-radius:50%;flex:none}.lcc-tip-row span{flex:1;min-width:0}.lcc-tip-row b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.lcc-tip-total{border-top:1px solid rgba(128,128,128,.3);margin-top:4px;padding-top:5px}
   .lcc-rank{display:grid;gap:3px}.lcc-rbar{display:grid;gap:12px;align-items:center;padding:5px 0}.lcc-rl{font-size:13.5px;overflow-wrap:anywhere;line-height:1.25;color:var(--chart-strong)}.lcc-rl.on{font-weight:650}.lcc-rt{display:flex;align-items:center;gap:9px;min-width:0}.lcc-rt i{display:block;height:14px;border-radius:0 4px 4px 0}.lcc-rt b{font-weight:600;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--chart-strong)}`;
   document.head.append(base);
 
-  window.LCC = { fmt, model, baseline, timeChart, spark, miniBars, ring, hbars, weeklyOf, priceAt, issuanceValue, rangeFrom, reviewBar, reduce, whenVisible, whenDrawable, echartsArrived, theme, tooltipBase, trackTip, baseOption, axisText, gradient, rgba, resolve, textWidth };
+  window.LCC = { fmt, model, baseline, timeChart, spread, markRows, spark, miniBars, ring, hbars, weeklyOf, priceAt, issuanceValue, rangeFrom, reviewBar, reduce, whenVisible, whenDrawable, echartsArrived, theme, tooltipBase, trackTip, baseOption, axisText, gradient, rgba, resolve, textWidth };
 })();
