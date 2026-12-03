@@ -32,6 +32,15 @@ settled as (
     group by 1
 ),
 
+-- The newest full day as of each day, as fct_thesis_scorecard takes it for the offsets test.
+full_day as (
+    select s.d, max(n.date_day) as fd
+    from spine s
+    join {{ ref('fct_net_dilution_daily') }} n on n.date_day <= s.d and n.minted_30d_usd is not null
+        and n.date_day <= (select max(date_day) from {{ ref('fct_supply_daily') }})
+    group by 1
+),
+
 -- Complete months of Intents, newest first, as of each day.
 months as (
     select s.d, m.month_start, m.volume_usd, m.fees_usd, m.revenue_usd,
@@ -114,9 +123,9 @@ offset_90d as (
         k.k < 3 as is_newest,
         count(*) as n_readings,
         sum(n.burn_30d_near + n.revenue_inflow_30d_near) / sum(n.minted_30d_near) as offset_share
-    from settled st
+    from full_day st
     cross join (select unnest(range(0, 6)) as k) k
-    join {{ ref('fct_net_dilution_daily') }} n on n.date_day = st.sd - cast(k.k * 30 as integer)
+    join {{ ref('fct_net_dilution_daily') }} n on n.date_day = st.fd - cast(k.k * 30 as integer)
     group by 1, 2
 ),
 
@@ -354,10 +363,10 @@ measured as (
     from etf_day x join {{ ref('fct_etf_absorption_daily') }} e on e.date_day = x.ed
 
     union all
-    select a.d, 'offsets_are_rising', a.offset_share - b.offset_share, st.sd, false
+    select a.d, 'offsets_are_rising', a.offset_share - b.offset_share, st.fd, false
     from offset_90d a
     join offset_90d b on b.d = a.d and a.is_newest and not b.is_newest
-    join settled st on st.d = a.d
+    join full_day st on st.d = a.d
     where a.n_readings = 3 and b.n_readings = 3
 
     union all

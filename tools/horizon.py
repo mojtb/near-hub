@@ -1,10 +1,11 @@
 """The time horizon behind the break-even multiple: how long Intents volume would take to reach it.
 
-One query, read by `tools/thesis.py` and exported by `tools/site_data.py`, so THESIS.md and the dashboard print the same
-years from the same rows. It is arithmetic on measured figures and not a forecast: the break-even multiples in
-`gold.fct_deflation_scenarios` (at the measured share of fees, today and at the end of HSP-029's ramp), and the growth of
-Intents volume over the 30 days to the settled day against the same 30 days a year earlier (`gold.fct_intents_daily`).
-The price, the fee rate and NEAR's share of fees are held as measured on the settled day.
+HORIZON_SQL is read by `tools/thesis.py` for THESIS.md, on the settled day. It is arithmetic on measured figures and not a
+forecast: the break-even multiples in `gold.fct_deflation_scenarios` (at the measured share of fees, today and at the end
+of HSP-029's ramp), and the growth of Intents volume over the 30 days to the settled day against the same 30 days a year
+earlier (`gold.fct_intents_daily`). The price, the fee rate and NEAR's share of fees are held as measured on that day.
+The site's pages read the same arithmetic on the newest day instead (break_even_sql, horizon_sql, below), and the build
+stops if that arithmetic, run on the settled day, does not give the warehouse's own answer.
 """
 from __future__ import annotations
 
@@ -96,11 +97,11 @@ def offset_before(con, day=None) -> float | None:
 
 
 # ---- The newest day ---------------------------------------------------------------------------------------------------
-# The home page's hero, the case under it, the site's thesis page and the page's summary for search engines read the
-# newest day the data holds instead of the settled day; THESIS.md and the README keep the settled day. New NEAR, gas
-# burned, the price and what the revenue wallets received are final once a day has ended, so the 30-day dilution
-# figures read the newest full day. The break-even multiples and the years to them rest on Intents fees, which can still
-# be revised for a few nights: they read the newest day with fees, and a reader is told when that is past the settled day.
+# Every page of the site reads the newest day the data holds; THESIS.md and the README keep the settled day. New NEAR,
+# gas burned, the price and what the revenue wallets received are final once a day has ended (no nightly snapshot has
+# ever changed one after its first reading), so the 30-day dilution figures read the newest full day. The break-even
+# multiples and the years to them rest on Intents fees, which can still be revised for a few nights: they read the
+# newest day with fees, and a page marks them when that is past the settled day.
 
 def newest_days(con) -> dict:
     """`dilution`: the newest full day with a 30-day dollar figure; `fees`: the newest day with fees, settled or not;
@@ -113,41 +114,120 @@ def newest_days(con) -> dict:
                (select max(date_day) from gold.fct_intents_daily where not is_fee_revenue_provisional)""").fetchone()))
 
 
+# gold.fct_deflation_scenarios, worked out the same way for the 30 days to any day. The site prints these queries
+# under its charts, so they are written to be read: the parts of the break-even arithmetic, then the select.
+_BREAK_EVEN_PARTS = """supply as (
+    select minted_30d_near / 30 as minted_near_per_day, burn_30d_near / 30 as burn_near_per_day,
+           minted_30d_near * 365 / 30 / gross_inflation_rate as mean_supply_near
+    from gold.fct_net_dilution_daily
+    where date_day = date '{day}'
+),
+intents as (
+    select avg(volume_usd) as volume_usd_per_day, sum(fees_usd) / sum(volume_usd) as fee_rate,
+           sum(revenue_usd) / sum(fees_usd) as capture_rate
+    from gold.fct_intents_daily
+    where date_day > date '{day}' - 30 and date_day <= date '{day}'
+),
+price as (
+    select price_usd from gold.fct_market_daily where date_day = date '{day}'
+),
+capture_cases as (
+    select * from (values ('measured', cast(null as double)), ('at_50_pct', 0.5), ('at_70_pct', 0.7),
+                          ('at_100_pct', 1.0)) t(capture_case, capture_rate)
+),
+grid as (
+    select r.scenario_id, c.capture_case,
+           coalesce(r.annual_issuance_rate * s.mean_supply_near / 365, s.minted_near_per_day) as issuance_near_per_day,
+           s.burn_near_per_day, s.mean_supply_near, p.price_usd, i.fee_rate,
+           coalesce(c.capture_rate, i.capture_rate) as capture_rate, i.volume_usd_per_day
+    from supply s, registry.issuance_scenarios r, capture_cases c, intents i, price p
+)"""
+_BREAK_EVEN_SELECT = """select date '{day}' as as_of_date, scenario_id, capture_case, issuance_near_per_day, burn_near_per_day,
+       price_usd, fee_rate, capture_rate, volume_usd_per_day,
+       (issuance_near_per_day - burn_near_per_day) * price_usd / (fee_rate * capture_rate) as breakeven_volume_usd_per_day,
+       (issuance_near_per_day - burn_near_per_day) * price_usd / (fee_rate * capture_rate) / volume_usd_per_day
+           as breakeven_volume_multiple,
+       (issuance_near_per_day - burn_near_per_day - volume_usd_per_day * fee_rate * capture_rate / price_usd) * 365
+           / mean_supply_near as net_inflation_rate_at_current_volume
+from grid"""
+
+
+def break_even_sql(day, where: str = "") -> str:
+    """The query behind break_even_on: every column of gold.fct_deflation_scenarios, for the 30 days to `day`. `where`
+    narrows the rows, as in "scenario_id = 'current' and capture_case = 'measured'"."""
+    return (f"-- The Intents volume at which NEAR's wallets would receive as much NEAR as is created net of burn, by\n"
+            f"-- issuance rate and share of fees, over the 30 days to {day}, worked out as gold.fct_deflation_scenarios\n"
+            f"-- works it out on the settled day\n"
+            f"with {_BREAK_EVEN_PARTS.format(day=day)}\n{_BREAK_EVEN_SELECT.format(day=day)}"
+            f"{chr(10) + 'where ' + where if where else ''}\norder by scenario_id, capture_case;")
+
+
 def break_even_on(con, day) -> dict:
-    """gold.fct_deflation_scenarios for the 30 days to any day, worked out the way that table does, keyed by
-    (scenario_id, capture_case). On the settled day it must equal the table, which `check_break_even` tests."""
-    end = f"date '{day}'"
-    cur = con.execute(f"""
-        with s as (select minted_30d_near / 30 as minted, burn_30d_near / 30 as burn,
-                          minted_30d_near * 365 / 30 / gross_inflation_rate as supply
-                   from gold.fct_net_dilution_daily where date_day = {end}),
-             i as (select avg(volume_usd) as vol, sum(fees_usd) / sum(volume_usd) as fee_rate,
-                          sum(revenue_usd) / sum(fees_usd) as capture
-                   from gold.fct_intents_daily where date_day > {end} - 30 and date_day <= {end}),
-             p as (select price_usd from gold.fct_market_daily where date_day = {end}),
-             c as (select * from (values ('measured', cast(null as double)), ('at_50_pct', 0.5), ('at_70_pct', 0.7),
-                                         ('at_100_pct', 1.0)) t(capture_case, capture_rate)),
-             g as (select r.scenario_id, c.capture_case, coalesce(r.annual_issuance_rate * s.supply / 365, s.minted) as iss,
-                          s.burn, s.supply, p.price_usd, i.fee_rate, coalesce(c.capture_rate, i.capture) as capture_rate, i.vol
-                   from registry.issuance_scenarios r, s, i, p, c)
-        select {end} as as_of_date, scenario_id, capture_case, price_usd, fee_rate, capture_rate, vol as volume_usd_per_day,
-               (iss - burn) * price_usd / (fee_rate * capture_rate) / vol as breakeven_volume_multiple,
-               (iss - burn - vol * fee_rate * capture_rate / price_usd) * 365 / supply as net_inflation_rate_at_current_volume
-        from g order by scenario_id, capture_case""")
+    """gold.fct_deflation_scenarios for the 30 days to any day, keyed by (scenario_id, capture_case). On the settled
+    day it must equal the table, which `check_break_even` tests."""
+    cur = con.execute(break_even_sql(day).rstrip(";"))
     names = [d[0] for d in cur.description]
     return {(r["scenario_id"], r["capture_case"]): r for r in (dict(zip(names, row)) for row in cur.fetchall())}
 
 
+def horizon_sql(day) -> str:
+    """HORIZON_SQL for the 30 days to any day: the break-even multiple worked out for that day, at the measured share of
+    fees, and the growth of Intents volume over those 30 days against the same 30 days a year earlier."""
+    return (f"-- Years for Intents volume to reach the break-even multiple, at the growth measured over the last year and at\n"
+            f"-- three round rates, over the 30 days to {day}. The price, the fee rate and NEAR's share of fees are held as\n"
+            f"-- measured, so this is arithmetic and not a forecast.\n"
+            f"with {_BREAK_EVEN_PARTS.format(day=day)},\n"
+            f"breakeven as (\n    " + _BREAK_EVEN_SELECT.format(day=day).replace("\n", "\n    ")
+            + f"\n    where capture_case = 'measured'\n),\n"
+            f"volume as (\n"
+            f"    select sum(volume_usd) filter (where date_day > date '{day}' - 30 and date_day <= date '{day}') as volume_30d_usd,\n"
+            f"           sum(volume_usd) filter (where date_day > date '{day}' - 395 and date_day <= date '{day}' - 365)\n"
+            f"               as volume_30d_year_earlier_usd\n"
+            f"    from gold.fct_intents_daily\n"
+            f"),\n"
+            f"pace as (\n"
+            f"    select 1 as pace_order, 'measured' as pace, volume_30d_usd / volume_30d_year_earlier_usd - 1 as growth_a_year from volume\n"
+            f"    union all select 2, 'plus_25_pct', 0.25\n"
+            f"    union all select 3, 'plus_50_pct', 0.50\n"
+            f"    union all select 4, 'plus_100_pct', 1.00\n"
+            f")\n"
+            f"select pace.pace, pace.growth_a_year, breakeven.scenario_id, breakeven.breakeven_volume_multiple,\n"
+            f"       case when breakeven.breakeven_volume_multiple <= 1 then 0\n"
+            f"            when pace.growth_a_year > 0 then ln(breakeven.breakeven_volume_multiple) / ln(1 + pace.growth_a_year)\n"
+            f"       end as years_to_breakeven,\n"
+            f"       volume.volume_30d_usd, volume.volume_30d_year_earlier_usd, breakeven.as_of_date\n"
+            f"from pace cross join breakeven cross join volume\n"
+            f"order by pace.pace_order, breakeven.scenario_id;")
+
+
+def horizon_on(con, day) -> list[dict]:
+    """The rows of HORIZON_SQL for the 30 days to any day: each pace and scenario, at the measured share of fees."""
+    cur = con.execute(horizon_sql(day).rstrip(";"))
+    names = [d[0] for d in cur.description]
+    return [dict(zip(names, row)) for row in cur.fetchall()]
+
+
 def check_break_even(con) -> None:
-    """Stop if break_even_on, on the settled day, differs from gold.fct_deflation_scenarios."""
+    """Stop if the newest-day arithmetic, run on the settled day, differs from the warehouse: every column of
+    gold.fct_deflation_scenarios against break_even_on, and HORIZON_SQL's rows against horizon_on."""
     settled = newest_days(con)["settled"]
     mine = break_even_on(con, settled)
-    for scenario_id, case, multiple in con.execute(
-            "select scenario_id, capture_case, breakeven_volume_multiple from gold.fct_deflation_scenarios").fetchall():
-        got = mine[(scenario_id, case)]["breakeven_volume_multiple"]
-        if abs(got / multiple - 1) > 1e-9:
-            raise SystemExit(f"Break-even for {scenario_id}, {case} on {settled}: {got} worked out here, "
-                             f"{multiple} in gold.fct_deflation_scenarios")
+    cur = con.execute("select * from gold.fct_deflation_scenarios")
+    names = [d[0] for d in cur.description]
+    for row in (dict(zip(names, r)) for r in cur.fetchall()):
+        got = mine[(row["scenario_id"], row["capture_case"])]
+        for k, v in row.items():
+            if isinstance(v, float) and abs(got[k] - v) > 1e-9 * max(1.0, abs(v)):
+                raise SystemExit(f"Break-even {k} for {row['scenario_id']}, {row['capture_case']} on {settled}: "
+                                 f"{got[k]} worked out here, {v} in gold.fct_deflation_scenarios")
+    ours = {(r["pace"], r["scenario_id"]): r for r in horizon_on(con, settled)}
+    for row in horizon(con):
+        got = ours[(row["pace"], row["scenario_id"])]
+        for k in ("growth_a_year", "breakeven_volume_multiple", "years_to_breakeven"):
+            a, b = got[k], row[k]
+            if (a is None) != (b is None) or (a is not None and abs(a - b) > 1e-9 * max(1.0, abs(b))):
+                raise SystemExit(f"Years to break even, {k} for {row['pace']}, {row['scenario_id']} on {settled}: "
+                                 f"{a} worked out here, {b} from HORIZON_SQL")
 
 
 def growth_on(con, day) -> dict:
@@ -159,21 +239,6 @@ def growth_on(con, day) -> dict:
         from gold.fct_intents_daily""").fetchone()
     return {"as_of_date": day, "volume_30d_usd": a, "volume_30d_year_earlier_usd": b,
             "growth_a_year": a / b - 1 if a is not None and b else None}
-
-
-def horizon_on(con, day) -> list[dict]:
-    """The rows of HORIZON_SQL for the 30 days to any day: each pace and scenario, at the measured share of fees."""
-    grown, scen = growth_on(con, day), break_even_on(con, day)
-    paces = [("measured", grown["growth_a_year"]), ("plus_25_pct", 0.25), ("plus_50_pct", 0.50), ("plus_100_pct", 1.00)]
-    out = []
-    for pace, rate in paces:
-        for scenario_id in sorted({k[0] for k in scen}):
-            multiple = scen[(scenario_id, "measured")]["breakeven_volume_multiple"]
-            out.append({"pace": pace, "growth_a_year": rate, "scenario_id": scenario_id, "breakeven_volume_multiple": multiple,
-                        "years_to_breakeven": None if rate is None else years_to(multiple, rate),
-                        "volume_30d_usd": grown["volume_30d_usd"],
-                        "volume_30d_year_earlier_usd": grown["volume_30d_year_earlier_usd"], "as_of_date": day})
-    return out
 
 
 def rating(offset_share: float, multiple_now: float, direction_for: int, direction_tests: int) -> str | None:

@@ -267,7 +267,7 @@ it can be inspected, and is not shown.
 | [`data/gold/`](data/gold) | The finished tables as Parquet and CSV, with their fingerprints and catalog |
 | [`data/state/`](data/state) | Where the long history jobs resume from |
 | [`data/PINNED`](data/PINNED) | The snapshot date `main` is built at |
-| [`registry/`](registry) | Reviewed CSVs: wallets, tokens, peers, events, the claims and their bars, each source's terms. `claims.csv.ots` is an [OpenTimestamps](https://opentimestamps.org) proof of the claims file as it has stood since its change of 14 November, so a later change to a bar can be seen: `ots verify registry/claims.csv.ots`. The tag `submission-2026-11-14` holds the file as it was before that change |
+| [`registry/`](registry) | Reviewed CSVs: wallets, tokens, peers, events, the claims and their bars, each source's terms. `claims.csv.ots` is an [OpenTimestamps](https://opentimestamps.org) proof of the claims file as it has stood since its change of 3 December, so a later change to a bar can be seen: `ots verify registry/claims.csv.ots`. The tag `submission-2026-11-14` holds the file as it was before its changes of 14 November |
 | [`ingest/`](ingest) | One fetcher per source, run by `make ingest`; the BigQuery queries are in [`ingest/sql/bigquery/`](ingest/sql/bigquery) |
 | [`warehouse/`](warehouse) | The dbt models: silver types each response, gold holds the tables a reader should use, and the data tests |
 | [`tools/`](tools) | The build steps: export, verify, catalog, thesis, the site's data and the table guide |

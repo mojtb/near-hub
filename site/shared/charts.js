@@ -83,9 +83,9 @@
     month: (s) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }),
   };
 
-  /* The issuance model used on every page. It starts from the warehouse's own break-even scenario
-     (gold.fct_deflation_scenarios: current issuance at the measured capture rate), so it opens on the same
-     figures as the scorecard. Everything is measured over the 30 days to the newest day whose fees are settled. */
+  /* The issuance model used on every page. It starts from the break-even scenario for current issuance at the
+     measured capture rate, worked out as gold.fct_deflation_scenarios works it out (tools/horizon.break_even_sql) but
+     over the 30 days to the newest day with fees, so it opens on the figures the Supply page prints. */
   const LC = window.LC;
   const S0 = LC.thesis.scenarios.find((r) => r.scenario_id === 'current' && r.capture_case === 'measured');
   const DN0 = LC.thesis.dilutionNow;
