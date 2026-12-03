@@ -6,7 +6,7 @@
  },
  "dim_claim": {
   "columns": 11,
-  "hash": "c2c94bd8827db2ea5b725f278813befd",
+  "hash": "8cc55984756ad6ec006c3bb7e1583fd1",
   "rows": 24
  },
  "dim_date": {
@@ -411,12 +411,12 @@
  },
  "fct_thesis_scorecard": {
   "columns": 8,
-  "hash": "060486a97d561e5378d108bd6a1b2f2c",
+  "hash": "c45408691f76251f391f4a8eb9e12384",
   "rows": 24
  },
  "fct_thesis_scorecard_daily": {
   "columns": 7,
-  "hash": "ce8d459af28f1e5a026c09c4b10f2215",
+  "hash": "d0b64d183ca98b9aa3da01dc216b3d57",
   "rows": 13319
  },
  "fct_token_holders": {

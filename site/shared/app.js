@@ -2,12 +2,15 @@ const {fmt,model,baseline,timeChart,spark,miniBars,ring,hbars}=LCC;
 const $=s=>document.querySelector(s);
 const W=LC.weekly,IW=LC.intentsWeekly,D=LC.daily,R=LC.reconCounts;
 const m0=model(),m16=model({rate:.016});
-/* The thesis models, read by the home page: the claim scorecard, the 30-day dilution figures on the newest settled
-   day, the break-even scenarios and Intents revenue by month */
+/* The thesis models: the claim scorecard, the 30-day dilution figures on the newest full day, the break-even
+   scenarios on the newest day with fees and Intents revenue by month */
 const TH=LC.thesis,DN=TH.dilutionNow;
-/* The home page's hero and the case under it read the newest full day instead (LC.hero). Among their figures, those
-   worked out from Intents fees read days that can still be revised once they run past the settled day, and are marked. */
+/* The home page's hero and the case under it read the same days, from LC.hero. Among their figures, those worked out
+   from Intents fees read days that can still be revised once they run past the settled day, and are marked. */
 const HERO=LC.hero,heroSoft=d=>d>HERO.settled,heroSoftNote=()=>`Figures with a dashed underline use fees from after ${dm(HERO.settled)}, which can still be revised.`;
+/* The same mark on every other page: a figure worked out from fees after the settled day carries SOFT, a word joiner
+   in front of it, and softMark (by figHtml, below) draws it with the dashed underline */
+const SOFT='\u2060',FEE_SOFT=LC.windows.feesTo>LC.windows.fees,softIf=(on,v)=>on?SOFT+v:v;
 /* The issuance rate HSP-029 would ramp to, as the proposal states it: every page prints it from here */
 const CAP16=fmt.pct(LC.more.governance.cap.target,1);
 const scen=(s,c)=>TH.scenarios.find(r=>r.scenario_id===s&&r.capture_case===c);
@@ -162,22 +165,26 @@ const nearP=peers.find(p=>p.chain_id==='near');
 const keepNow=LC.intents30.rev/LC.intents30.fees,keepAll=LC.intentsAll.rev/LC.intentsAll.fees;
 const hsp=LC.gov.find(g=>g.proposal_id===29);
 const realProposals=LC.gov.filter(g=>g.voters>0&&!/test/i.test(g.title));
-/* Cut-off days come from the data. Most series run to the last full day. Intents fees and revenue stop two days
-   earlier, because those days can still be revised, and the Intents mix uses the window of the last Dune reading. */
+/* Cut-off days come from the data. Most series run to the last full day. Intents fees are final some days earlier,
+   on the settled day (LC.windows.fees): a figure that reads fees after it can still be revised, so it is marked (SOFT).
+   N30 is the window of the 30-day figures that are final once a day has ended, FN30 that of the fee figures, and F30,
+   the settled window, that of the Market page's multiples. The Intents mix uses the window of the last Dune reading. */
 const dm=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
 const since=d=>new Date(Date.parse(d+'T00:00:00Z')-30*864e5).toISOString().slice(0,10);
 const sqlWin=d=>`date_day > date '${since(d)}' and date_day <= date '${d}'`;
-const F30=`the 30 days to ${dm(LC.windows.fees)}`,U30=`the 30 days to ${dm(LC.windows.dune)}`;
+const F30=`the 30 days to ${dm(LC.windows.fees)}`,U30=`the 30 days to ${dm(LC.windows.dune)}`,N30=`the 30 days to ${dm(DN.date_day)}`,FN30=`the 30 days to ${dm(LC.windows.feesTo)}`;
 /* What can still be checked from outside: the public count's share of the dashboard's last week, and the wallets' gap to reported revenue */
 const pubWeek=scope('public','volume_7d')/scope('all','volume_7d'),walletGap=+((LC.recon.find(r=>r.check_id==='intents_revenue_all_time_defillama_vs_wallets')||{}).diff_pct)/100;
 const outsideNote=`NEAR's dashboard still splits confidential volume by chain and asset; who swapped and along which route can no longer be seen from outside. The table below lists what can still be checked.`;
 /* The day settlement turned confidential: the first day more than four-fifths of volume was. Then the fee per
-   $10,000 over the settled days from it, and over the 30 days before it. */
-const SW=(()=>{const D=LC.intentsDaily,last=LC.windows.fees,part=i=>D.vol[i]>0&&D.pub[i]!=null?1-Math.min(D.pub[i],D.vol[i])/D.vol[i]:null;
+   $10,000 over the days from it to the newest day with fees, and over the 30 days before it. Fees after the settled
+   day come from LC.soft, and the figure that reads them is marked (`fig`). */
+const SW=(()=>{const D=LC.intentsDaily,S=(LC.soft||{}).fees||{d:[]},last=LC.windows.feesTo,part=i=>D.vol[i]>0&&D.pub[i]!=null?1-Math.min(D.pub[i],D.vol[i])/D.vol[i]:null;
+  const fee=D.d.map((d,i)=>{const k=S.d.indexOf(d);return D.fees[i]!=null?D.fees[i]:k<0?null:S.fee[k]});
   const at=D.d.findIndex((d,i)=>part(i)>=0.8),end=D.d.filter(d=>d<=last).length;if(at<0||at>=end)return null;
-  const rate=(a,b)=>{let f=0,v=0;for(let i=a;i<b;i++)if(D.fees[i]!=null){f+=D.fees[i];v+=D.vol[i]||0}return v?f/v*1e4:null};
-  const after=rate(at,end),before=rate(Math.max(0,at-30),at);
-  return{day:D.d[at],after,before,n:end-at,held:after>=0.9*before}})();
+  const rate=(a,b)=>{let f=0,v=0;for(let i=a;i<b;i++)if(fee[i]!=null){f+=fee[i];v+=D.vol[i]||0}return v?f/v*1e4:null};
+  const after=rate(at,end),before=rate(Math.max(0,at-30),at),through=D.d[end-1];
+  return{day:D.d[at],after,before,n:end-at,held:after>=0.9*before,through,fig:softIf(through>LC.windows.fees,`$${after.toFixed(2)}`)}})();
 /* The last 120 settled days of fees and volume, for the fee per $10,000 across that day */
 const FE=(()=>{const D=LC.intentsDaily,to=D.d.filter(d=>d<=LC.windows.fees).length,from=Math.max(D.pub.findIndex(v=>v!=null),to-120,0);
   return{d:D.d.slice(from,to),fee:D.fees.slice(from,to),vol:D.vol.slice(from,to)}})();
@@ -230,8 +237,8 @@ const TRIP=(()=>{const N=['none','one','two','three','four','five','six'],near=(
     text:`What NEAR's wallets received of all fees over the last three complete months, against ${fmt.pct(QR.then.share,1)} over the three before. Falling back under that would mean a shrinking part of what Intents charges reaches the wallets.`});
   if(one.value!=null){const st=one.value>=one.threshold?'against':near(one.value,one.threshold)?'close':'holds';rows.push({id:'fees_depend_on_one_partner',what:"One partner's share of 1Click's fees",to:'who-pays',st,fig:fmt.pct(one.value,1),
     text:`${chName(CH.top)}'s share of 1Click's app fees over the last three complete months. More than ${one.threshold===0.5?'half':fmt.pct(one.threshold,0)} counts as dependence on one partner${st==='against'?', so this already stands against the case. If that partner moved its flow, most of the fees would go with it':''}.`})}
-  if(SW)rows.push({id:'fee_per_10k_since_the_switch',what:'The fee since confidential routes took over',to:'how-confidential',st:!SW.held?'crossed':SW.n<30?'early':'holds',fig:`$${SW.after.toFixed(2)}`,
-    text:`Fee per $10,000 swapped over the ${SW.n} settled days from ${fmt.date(SW.day)}, against $${SW.before.toFixed(2)} over the 30 days before. Under nine-tenths of the earlier figure would mean confidential volume pays less${SW.n<30?`; ${SW.n} days are too few to settle it`:''}.`});
+  if(SW)rows.push({id:'fee_per_10k_since_the_switch',what:'The fee since confidential routes took over',to:'how-confidential',st:!SW.held?'crossed':SW.n<30?'early':'holds',fig:SW.fig,
+    text:`Fee per $10,000 swapped over the ${SW.n} days from ${fmt.date(SW.day)}, against $${SW.before.toFixed(2)} over the 30 days before. Under nine-tenths of the earlier figure would mean confidential volume pays less${SW.n<30?`; ${SW.n} days are too few to settle it`:''}.`});
   if(OCQ)rows.push({id:'oneclick_volume_three_months_on_three',what:'The volume that pays, through 1Click',to:'which-volume-pays',st:OCQ.chg<=0?'crossed':near(OCQ.now,OCQ.then)?'close':'holds',fig:`${OCQ.chg>=0?'+':'−'}${fmt.pct(Math.abs(OCQ.chg),1)}`,
     text:`1Click volume over the last three complete months against the three before.${OCQ.chg>0&&OCQ.carried?` ${monthName(OCQ.top.m)} made most of the rise, at ${fmt.usd(OCQ.top.vol,2)}${OCQ.top!==OCQ.last?`; ${monthName(OCQ.last.m)} was ${fmt.usd(OCQ.last.vol,2)}`:''}.`:''} A fall here would cut fees even if total volume grew, because 1Click is where most fees are charged.`});
   if(zec.value!=null)rows.push({id:'zcash_is_on_a_fifth_of_volume',what:"Zcash's part of 1Click volume",to:'where-swaps-go',st:zec.value>=zec.threshold?'against':near(zec.value,zec.threshold)?'close':'holds',fig:fmt.pct(zec.value,1),
@@ -243,8 +250,8 @@ const TRIP=(()=>{const N=['none','one','two','three','four','five','six'],near=(
   const list=parts.length>1?`${parts.slice(0,-1).join(', ')} and ${parts[parts.length-1]}`:parts[0]||'',head=N[c.holds][0].toUpperCase()+N[c.holds].slice(1);
   return{rows,c,f:`${head} of ${N[rows.length]} tests ${c.holds===1?'holds':'hold'} with room${list?`; ${list}`:''}`,
     STAMP:{holds:['holds','Holds'],close:['notyet','Close'],early:['pending','Early'],against:['risk','Against'],crossed:['risk','Crossed']}}})();
-const tripRead=`Each row is something this page's reading rests on, the figure it stands at today and what would change it. Four are claims from the scorecard and keep its bars; two are measured here: 1Click's volume over three months against the three before, and the fee since confidential routes took over. A row is close when its figure is within 15% of its bar, and early when fewer than 30 settled days stand behind it.`;
-const tripQuery=`-- Four tests are scorecard claims and keep its bars; two are measured here\nselect claim_id as test, value, threshold as bar\nfrom gold.fct_thesis_scorecard\nwhere claim_id in ('volume_stayed_above_2bn_a_month', 'capture_is_rising',\n                   'fees_depend_on_one_partner', 'zcash_is_on_a_fifth_of_volume')${OCQ?`\nunion all\nselect 'oneclick_volume_three_months_on_three',\n       sum(volume_usd) filter (where date_day >= date '${OCQ.mid}') / sum(volume_usd) filter (where date_day < date '${OCQ.mid}') - 1,\n       0\nfrom gold.fct_intents_1click_daily\nwhere date_day between date '${OCQ.from}' and date '${OCQ.to}'`:''}${SW?`\nunion all\nselect 'fee_per_10k_since_the_switch',\n       10000 * sum(fees_usd) filter (where date_day >= date '${SW.day}') / sum(volume_usd) filter (where date_day >= date '${SW.day}'),\n       9000 * sum(fees_usd) filter (where date_day < date '${SW.day}') / sum(volume_usd) filter (where date_day < date '${SW.day}')\nfrom gold.fct_intents_daily\nwhere not is_fee_revenue_provisional\n  and date_day >= date '${SW.day}' - interval 30 day`:''}\norder by 1;`;
+const tripRead=`Each row is something this page's reading rests on, the figure it stands at today and what would change it. Four are claims from the scorecard and keep its bars; two are measured here: 1Click's volume over three months against the three before, and the fee since confidential routes took over. A row is close when its figure is within 15% of its bar, and early when fewer than 30 days stand behind it.`;
+const tripQuery=`-- Four tests are scorecard claims and keep its bars; two are measured here\nselect claim_id as test, value, threshold as bar\nfrom gold.fct_thesis_scorecard\nwhere claim_id in ('volume_stayed_above_2bn_a_month', 'capture_is_rising',\n                   'fees_depend_on_one_partner', 'zcash_is_on_a_fifth_of_volume')${OCQ?`\nunion all\nselect 'oneclick_volume_three_months_on_three',\n       sum(volume_usd) filter (where date_day >= date '${OCQ.mid}') / sum(volume_usd) filter (where date_day < date '${OCQ.mid}') - 1,\n       0\nfrom gold.fct_intents_1click_daily\nwhere date_day between date '${OCQ.from}' and date '${OCQ.to}'`:''}${SW?`\nunion all\nselect 'fee_per_10k_since_the_switch',\n       10000 * sum(fees_usd) filter (where date_day >= date '${SW.day}') / sum(volume_usd) filter (where date_day >= date '${SW.day}'),\n       9000 * sum(fees_usd) filter (where date_day < date '${SW.day}') / sum(volume_usd) filter (where date_day < date '${SW.day}')\nfrom gold.fct_intents_daily\nwhere date_day >= date '${SW.day}' - interval 30 day\n  and date_day <= date '${SW.through}'`:''}\norder by 1;`;
 const tripView=el=>{el.innerHTML=`<div class="tw"><table class="t chk trip"><thead><tr><th>What the reading rests on</th><th>Today</th><th>What would change it</th></tr></thead><tbody>${TRIP.rows.map(r=>`<tr><td><a href="#${r.to}">${r.what}</a></td><td><b class="fig">${r.fig}</b><span class="stamp ${TRIP.STAMP[r.st][0]}">${TRIP.STAMP[r.st][1]}</span></td><td>${r.text}</td></tr>`).join('')}</tbody></table></div>`};
 const numWord=n=>['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][n]||String(n);
 const lastMonth=(()=>{const e=new Date(LC.asOf+'T00:00:00Z'),next=new Date(+e+864e5),end=next.getUTCDate()===1?e:new Date(Date.UTC(e.getUTCFullYear(),e.getUTCMonth(),0));return{start:end.toISOString().slice(0,8)+'01',end:end.toISOString().slice(0,10),name:end.toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'})}})();
@@ -333,12 +340,12 @@ const DEVS=(()=>{
 const walletChk=chk('intents_revenue_all_time_defillama_vs_wallets'),walletAll=walletChk.value_b,pageAll=chk('intents_revenue_all_time_defillama_vs_page_monthly').value_b;
 const circShare=LC.latest.circulating/LC.latest.supply,capBasis=`NEAR's market cap counts ${fmt.pct(circShare,1)} of supply, because it treats the Foundation's liquid NEAR as circulating, while the other chains use their own reported supply. So multiples of market cap are not like for like.`;
 document.querySelectorAll('[data-asof]').forEach(e=>{e.textContent=fmt.date(LC.asOf)});
-/* The 30 days to the settled day on one ruler, each day at its own price: what NEAR's wallets received, every fee
+/* The 30 days to the newest full day on one ruler, each day at its own price: what NEAR's wallets received, every fee
    charged on Intents, and what the NEAR minted cost, as it was and at 1.6% a year. The multiples are the NEAR minted
    less the NEAR burned over the NEAR the wallets received; `be` is the price at which the same dollars would buy it all. */
 const BILL=(()=>{const k16=.016/DN.gross_inflation_rate,need=DN.minted_30d_near-DN.burn_30d_near,need16=DN.minted_30d_near*k16-DN.burn_30d_near,rec=DN.revenue_inflow_30d_usd,recN=DN.revenue_inflow_30d_near;
   return{rec,fees:LC.intents30.fees,iss:DN.minted_30d_usd,iss16:DN.minted_30d_usd*k16,mult:need/recN,mult16:need16/recN,avg:DN.minted_30d_usd/DN.minted_30d_near,close:scen('current','measured').price_usd,model:scen('current','measured').breakeven_volume_multiple,model16:scen('hsp029_end_state','measured').breakeven_volume_multiple,be:rec/need,be16:rec/need16}})();
-/* The share of new NEAR on the newest settled day. `R` and `B` are its two parts in points, printed so that they add
+/* The share of new NEAR on the newest full day. `R` and `B` are its two parts in points, printed so that they add
    up to the headline as shown. `peak` is its highest reading since the last NEAR bought with USDC left the 30-day
    window, with the change in the dollars received between that day and now. `q` and `qBefore` are the scorecard's
    measure: the mean of three 30-day readings, the newest 90 days and the 90 before. `total` is how fast total supply
@@ -385,15 +392,15 @@ const HELD=(()=>{const W=LC.more.walletDaily,N=LC.more.inflowNearDaily,E=LC.more
 /* What reaches the token: dollars the Intents contract paid NEAR's wallets, counted on the day they arrived, beside
    the gas burned at each day's price. `months` are the complete months (the first holds the days from the first
    payment); `q` and `qBefore` are the newest three complete months of receipts and the three before; `d30` is the 30
-   days to the settled day. */
+   days to the newest full day. */
 const REACH=(()=>{const R=LC.more.receivedDaily,D=LC.daily,at=new Map(D.d.map((d,i)=>[d,i])),rec=R.d.map((_,i)=>d3.sum(Object.values(R.by),v=>v[i]||0)),
     burn=R.d.map(d=>{const i=at.get(d);return i==null||D.burn[i]==null||D.price[i]==null?0:D.burn[i]*D.price[i]}),
     roll=v=>{const m=new Map();R.d.forEach((d,i)=>{const k=d.slice(0,8)+'01';if(k<=lastMonth.start)m.set(k,(m.get(k)||0)+v[i])});return m},
     recM=roll(rec),burnM=roll(burn),months=[...recM.keys()].sort(),n=months.length,sum3=i=>d3.sum(months.slice(i-3,i),m=>recM.get(m)),last=months[n-1],
-    to=LC.windows.fees,from=new Date(+new Date(to+'T00:00:00Z')-29*864e5).toISOString().slice(0,10),d30=d3.sum(R.d,(d,i)=>d>=from&&d<=to?rec[i]:0),
+    to=DN.date_day,from=new Date(+new Date(to+'T00:00:00Z')-29*864e5).toISOString().slice(0,10),d30=d3.sum(R.d,(d,i)=>d>=from&&d<=to?rec[i]:0),
     q=sum3(n),qBefore=sum3(n-3),paid=rec.filter(v=>v>0).length;
   return{d:R.d,rec,burn,months,recM,lastRec:recM.get(last),lastBurn:burnM.get(last),share:recM.get(last)/(recM.get(last)+burnM.get(last)),q,qBefore,d30,
-    read:`Each bar is what the Intents contract paid NEAR's three revenue wallets, in dollars on the day it arrived, with the gas burned that day on top. The last three full months brought ${fmt.usd(q,2)}, ${q>=qBefore?`${(q/qBefore).toFixed(1)} times`:`${fmt.pct(1-q/qBefore,0)} less than`} the three before, and ${F30} brought ${fmt.usd(d30,2)}. Gas burned was ${fmt.pct(burnM.get(last)/(recM.get(last)+burnM.get(last)),0)} of what reached the token in ${lastMonth.name}${recM.get(last)>4*burnM.get(last)?', so nearly all of it depends on one product':''}. What share of all fees the wallets receive is on <a href="#revenue-drivers">Intents</a>.`}})();
+    read:`Each bar is what the Intents contract paid NEAR's three revenue wallets, in dollars on the day it arrived, with the gas burned that day on top. The last three full months brought ${fmt.usd(q,2)}, ${q>=qBefore?`${(q/qBefore).toFixed(1)} times`:`${fmt.pct(1-q/qBefore,0)} less than`} the three before, and ${N30} brought ${fmt.usd(d30,2)}. Gas burned was ${fmt.pct(burnM.get(last)/(recM.get(last)+burnM.get(last)),0)} of what reached the token in ${lastMonth.name}${recM.get(last)>4*burnM.get(last)?', so nearly all of it depends on one product':''}. What share of all fees the wallets receive is on <a href="#revenue-drivers">Intents</a>.`}})();
 const monthRev=REACH.months.map(m=>[m,REACH.recM.get(m)]);
 /* Month by month from the first full month of payments: what each wallet received, the 1Click fee lines naming it,
    and the part of the receipts a fee line matches (never more than the wallet received). `allNear` is the first full
@@ -546,13 +553,14 @@ const grained=(build,{steps=['day','week','month'],start='week'}={})=>{
   return view;
 };
 /* THE HORIZON. Years for Intents volume to reach the break-even multiple at the growth measured over the last year and
-   at three round rates, today and after the cut: the rows of tools/horizon.py, the ones THESIS.md prints. The verdict on
-   the home page and a view of Supply's break-even question read it. `key` and `read` are worked out when first read,
+   at three round rates, today and after the cut: the rows of tools/horizon.py on the newest day with fees (THESIS.md
+   prints them on the settled day), marked while that day runs past the settled day. A view of Supply's break-even
+   question reads it. `key` and `read` are worked out when first read,
    after the governance figures exist. Null when the rows are missing, and then neither shows. */
 const HZ=(()=>{const h=LC.more.horizon;if(!h||!h.rows||!h.rows.length)return null;
   const at=(p,s)=>h.rows.find(r=>r.pace===p&&r.scenario_id===s),m0=at('measured','current'),m1=at('measured','hsp029_end_state');if(!m0||m0.growth_a_year==null)return null;
-  const g=m0.growth_a_year,PACE=['measured','plus_25_pct','plus_50_pct','plus_100_pct'],x=r=>r.breakeven_volume_multiple.toFixed(1)+'×';
-  const yrs=r=>!r?'–':r.breakeven_volume_multiple<=1?'Already':r.years_to_breakeven==null?'Not reached':r.years_to_breakeven.toFixed(1);
+  const g=m0.growth_a_year,PACE=['measured','plus_25_pct','plus_50_pct','plus_100_pct'],hs=m0.as_of_date>LC.windows.fees,x=r=>softIf(hs,r.breakeven_volume_multiple.toFixed(1)+'×');
+  const yrs=r=>!r?'–':r.breakeven_volume_multiple<=1?'Already':r.years_to_breakeven==null?'Not reached':softIf(hs,r.years_to_breakeven.toFixed(1));
   const pace=r=>r.pace==='measured'?`${r.growth_a_year<0?'−':''}${fmt.pct(Math.abs(r.growth_a_year),0)}, as measured`:fmt.pct(r.growth_a_year,0);
   return{sql:h.sql,rows:h.rows,at,growth:g,m0,m1,
     get key(){return m0.breakeven_volume_multiple<=1?"Today's volume already breaks even":g<=0?'Volume is not growing, so at the measured pace it does not break even'
@@ -563,8 +571,8 @@ const HZ=(()=>{const h=LC.more.horizon;if(!h||!h.rows||!h.rows.length)return nul
 /* ============================================================================================
    THE SUPPLY PAGE'S FIGURES. Every number its headlines, cards, gauges and readings print is worked
    out here from the exported series, so they agree with each other and with the charts. The 30-day
-   figures are held at the settled day (`set`), because the NEAR the revenue wallets received can
-   still change on the five newest days; levels and the 12-month figures run to the newest day (`day`).
+   figures read the newest full day (`set`) and the break-even figures the newest day with fees
+   (`sDay`), marked while it runs past the settled day; levels and 12-month figures read `day`.
    ============================================================================================ */
 const SUP=(()=>{
   const D=LC.daily,n=D.d.length-1,M=LC.more,day=D.d[n],set=DN.date_day,sN=D.d.indexOf(set),yr=day.slice(0,4);
@@ -595,7 +603,7 @@ const SUP=(()=>{
   const supSet=D.supply[sN],inNear=lev?{cut:lev.cut*supSet,next:(DN.gross_inflation_rate-.016)*supSet,wallets:DN.revenue_inflow_30d_near*365/30,burn:DN.burn_30d_near*365/30}:null;
   const cutMark=cutDay?[{d:cutDay,label:'Issuance halved'}]:[],unlockMark=unlockEvent?[{d:unlockEvent.event_date,label:'Genesis unlocks end'}]:[],hspMark=hsp&&hspPassed&&hsp.voting_end_date?[{d:hsp.voting_end_date,label:'HSP-029 passes'}]:[];
 
-  /* WHAT COMES BACK. The 30 days to the settled day: the gas fee and its burned part, what the wallets received, and
+  /* WHAT COMES BACK. The 30 days to `set`: the gas fee and its burned part, what the wallets received, and
      the treasury's part, each against the NEAR minted. Then the wallets' share of minted NEAR by month this year. */
   const gas30=sum(D.gas,sN-29,sN),gasPart=gas30/DN.minted_30d_near,burnPart=DN.burn_30d_near/DN.minted_30d_near,recvPart=DN.revenue_inflow_30d_near/DN.minted_30d_near,trs30=sum(D.treasury,sN-29,sN),grew=DN.minted_30d_near-DN.burn_30d_near;
   const IN=M.inflowNearDaily,inAt=new Map(IN.d.map((d,i)=>[d,IN.near[i]||0])),flows=D.d.map((d,i)=>({d,m:D.minted[i]||0,r:inAt.get(d)||0})),part=v=>d3.sum(v,q=>q.r)/d3.sum(v,q=>q.m),span=(a,b)=>part(flows.filter(q=>q.d>=a&&q.d<=b));
@@ -615,7 +623,7 @@ const SUP=(()=>{
     marks:LC.events.filter(e=>/treasury\.near pays out/i.test(e.title)).map(e=>({d:e.event_date,label:`${fmt.compact(d3.sum(outs.filter(r=>r.d===e.event_date),r=>r.near),1)} paid out`}))};
   const paidFrom=D.minted.findIndex(v=>v>0);
 
-  /* STAKING. Three yearly rates on the settled day, the two tokens' share of stake, and stake by month in three parts. */
+  /* STAKING. Three yearly rates on `set`, the two tokens' share of stake, and stake by month in three parts. */
   const Y=M.yieldDaily,yN=Y.d.length-1,SF=M.stakingFacts,liq=Y.liquid[yN],both=Y.d[Y.tokens.findIndex(v=>v===2)],liqFrom=Y.d[Y.liquid.findIndex(v=>v!=null)];
   const st={liq,before:DN.nominal_staking_yield_rate,iss:DN.gross_inflation_rate,ahead:p1(liq)-p1(DN.gross_inflation_rate),loss:SHARE.total/(1+SHARE.total),before16:y16,liq16:liq*.016/DN.gross_inflation_rate,year:SF.year_growth,part:SF.share_of_stake,still:SF.linear_still_days,etf:SF.etf_rate,both,liqFrom};
   const SM=M.stakeMonths,smAll=SM.m.map((_,i)=>(SM.etf[i]||0)+(SM.cnear[i]||0)+(SM.other[i]||0)),smFull=periodEnd.month(lastOf(SM.m))<=day,smN=SM.m.length-(smFull?1:2),cnI=SM.cnear.findIndex(v=>v>0),pools=M.supplyMap.cnear_pools;
@@ -627,21 +635,21 @@ const SUP=(()=>{
   const P=M.supplyMap,F=M.foundationReading,VAL=LC.validators,staked=VAL.total_stake_near,rest=P.supply-staked-P.exchanges-P.intents-P.bridges-P.rhea-P.revenue-P.treasury,STAKE='#5f7a8a',WNEAR='#3f6fe8';
   const map=[['Not labelled by any public source',rest,'#8b918f'],['Staked: everything else',staked-P.lst-P.etf-P.cnear,STAKE],['Exchange wallets, at most',P.exchanges,'#d97f2e'],[`Staked: ${word(lstTokens.length)} liquid staking tokens`,P.lst,STAKE],[`Staked: ${word(pools)} pools named cnear`,P.cnear,STAKE],['Inside NEAR Intents (wNEAR)',P.intents,WNEAR],['Staked: Bitwise ETF',P.etf,STAKE],['Bridged to other chains (wNEAR)',P.bridges,WNEAR],['Rhea pools and lending (wNEAR)',P.rhea,WNEAR],['Revenue wallets',P.revenue,'#00a874'],['treasury.near',P.treasury,'#00a874']].map(([label,value,color])=>({label,value,color})).sort((a,b)=>b.value-a.value);
 
-  const s16=scen('hsp029_end_state','measured').breakeven_volume_multiple,s0=scen('current','measured').breakeven_volume_multiple,sDay=scen('current','measured').as_of_date,sShare=scen('current','measured').capture_rate,hspLine=hspPassed?'has passed its vote and has no start date':'is still at a vote';
+  const s16=scen('hsp029_end_state','measured').breakeven_volume_multiple,s0=scen('current','measured').breakeven_volume_multiple,sDay=scen('current','measured').as_of_date,sShare=scen('current','measured').capture_rate,sSoft=sDay>LC.windows.fees,x0=softIf(sSoft,s0.toFixed(1)),x16=softIf(sSoft,s16.toFixed(1)),hspLine=hspPassed?'has passed its vote and has no start date':'is still at a vote';
   return{day,set,now,ago,g1x,g1y,months,dMint,dUnl,b0,barsFrom,ISS,lev,cutMark,unlockMark,hspMark,burnMarks,trs30,grew,gas30,tre,TR,paidFrom,Y,st,SM,stk,lk,lk2,never,neverFrom,lkFrom,P,map,rest,times,times16,
    f:{
     curve:`${fmt.compact(now.all,1)} NEAR was created or unlocked in the 12 months to ${dm(day)}, against ${fmt.compact(ago.all,1)} the year before${now.all<ago.all?': lockups ran out and issuance was halved':''}`,
     treasury:`Stakers are paid ${fmt.pct(1-tre.share30,0)} of new NEAR and treasury.near the rest. In ${lastPay.slice(0,4)} the treasury paid out ${fmt.compact(paid,1)} NEAR${tre.left<1e3?`, all it had received since ${tre.first.slice(0,4)}`:''}`,
     stake:`Staking pays ${fmt.pct(st.before,1)} a year before the pool's fee and issuance adds ${fmt.pct(st.iss,1)} to supply: ${liq>st.iss?'stakers gain share, NEAR that is not staked loses it':'after fees, stakers no longer gain share'}`,
     burn:`Of ${fmt.compact(DN.minted_30d_near,2)} NEAR created in the 30 days to ${dm(set)}, gas burned ${fmt.compact(DN.burn_30d_near,0)} and NEAR's revenue wallets received ${fmt.compact(DN.revenue_inflow_30d_near,0)}. That NEAR is held, not burned, so supply still grew ${fmt.pct(SHARE.total,2)} a year`,
-    match:`At the ${dm(sDay)} price the wallets would receive as much NEAR as is created at ${s0.toFixed(1)} times today's Intents volume, or ${s16.toFixed(1)} times at ${CAP16}.${lev?` The ${cutDay.slice(0,4)} cut did ${fmt.pct(lev.part,0)} of the slowdown so far`:''}`,
+    match:`At the ${dm(sDay)} price the wallets would receive as much NEAR as is created at ${x0} times today's Intents volume, or ${x16} times at ${CAP16}.${lev?` The ${cutDay.slice(0,4)} cut did ${fmt.pct(lev.part,0)} of the slowdown so far`:''}`,
     locked:`${fmt.compact(lk,1)} NEAR is still locked, against ${fmt.compact(lk2,1)} two years ago. ${fmt.pct(VAL.staking_ratio,0)} of supply is staked, and ${fmt.pct(rest/P.supply,0)} is in accounts no public source labels`},
    ans:{
     curve:[fmt.compact(now.all,1),`NEAR created or unlocked in the 12 months to ${dm(day)}; ${fmt.compact(ago.all,1)} in the 12 months before`],
     treasury:[fmt.compact(paid,1),`NEAR paid out by treasury.near on ${tre.when}, ${fmt.pct(tre.ofSupply,1)} of supply`],
     stake:[fmt.pct(liq,1),`a year: what liquid staking paid (stNEAR and rNEAR, 90 days to ${dm(set)}); ${fmt.pct(st.before,1)} before the pool's fee`],
     burn:[fmt.signedPct(DN.net_inflation_rate),`a year: new NEAR left outside the revenue wallets, 30 days to ${dm(set)}; supply itself grew ${fmt.pct(SHARE.total,2)}`],
-    match:[`${s0.toFixed(1)}×`,`today's Intents volume for the wallets to receive as much NEAR as is created, at the ${dm(sDay)} price; ${s16.toFixed(1)}× at ${CAP16}`],
+    match:[`${x0}×`,`today's Intents volume for the wallets to receive as much NEAR as is created, at the ${dm(sDay)} price; ${x16}× at ${CAP16}`],
     locked:[fmt.compact(lk,1),`NEAR still locked by a schedule, ${fmt.pct(lk/D.supply[n],2)} of supply; ${fmt.compact(lk2,1)} two years ago`]},
    key:{
     newNear:`${fmt.compact(now.all,1)} in 12 months, ${fmt.compact(ago.all,1)} the year before`,
@@ -654,8 +662,8 @@ const SUP=(()=>{
     went:`${fmt.compact(grew,2)} added to supply, ${fmt.compact(DN.net_issuance_30d_near,2)} left outside the wallets`,
     burnWeeks:`${fmt.pct(burnPart,1)} of new NEAR burned, at least`,
     levers:lev?`${fmt.pct(lev.part,0)} of the fall came from the cut`:'',
-    model:`${fmt.signedPct(model().netRate)} at the ${dm(set)} close`,
-    scenarios:`${s0.toFixed(1)}× today, ${s16.toFixed(1)}× at ${CAP16}`,
+    model:`${softIf(sSoft,fmt.signedPct(model().netRate))} at the ${dm(sDay)} close`,
+    scenarios:`${x0}× today, ${x16}× at ${CAP16}`,
     locked:`${fmt.compact(lk,1)} locked, ${fmt.compact(never,1)} never moved`,
     map:`${fmt.pct(rest/P.supply,0)} not labelled`},
    read:{
@@ -668,9 +676,9 @@ const SUP=(()=>{
     stake:`Each bar is the mean of a month's daily stake, in three parts: the Bitwise fund's wallets, read on chain; the ${word(pools)} pools named cnear${stk.cnFrom?`, which first appear in ${fmt.month(stk.cnFrom)}`:''}; and everything else. Who runs the cnear pools is not known. The newest epoch counts ${fmt.compact(staked,1)} NEAR staked, ${fmt.pct(VAL.staking_ratio,0)} of supply. Whether the stake stayed when pay was halved is on <a href="#stake-stays">Security</a>.${stk.full?'':' The last bar is a part month.'}`,
     went:`The 30 days to ${dm(set)}. Only burn leaves supply: of ${fmt.compact(DN.minted_30d_near,2)} NEAR created, ${fmt.compact(DN.burn_30d_near,1)} was burned as gas, so supply grew by ${fmt.compact(grew,2)}, ${fmt.pct(SHARE.total,2)} a year. The revenue wallets received ${fmt.compact(DN.revenue_inflow_30d_near,1)} NEAR and hold it, which leaves ${fmt.compact(DN.net_issuance_30d_near,2)} of new NEAR outside them, ${fmt.pct(DN.net_inflation_rate,2)} a year. How that share has moved is on <a href="#issuance-share">Revenue</a>.`,
     burnWeeks:`Gas paid in each period: the NEAR that certainly burned, and the rest of the fee. Over the 30 days to ${dm(set)} the burned part was ${fmt.pct(burnPart,1)} of the NEAR created.${fall!=null?` Burn fell ${fmt.pct(fall,0)} when two batch streams stopped on ${fmt.date(streams.event_date)}.`:''}${reb?` It went from ${fmt.int(reb.before)} NEAR a day over the 30 days before the rebate ended to ${fmt.int(reb.after)} a day since: before, at least ${fmt.pct(reb.sure,0)} of each fee burned, and now all of it does.`:''}`,
-    levers:lev?`New NEAR a year, after burn and what the wallets receive, fell from ${fmt.pct(lev.a,2)} before the ${monthName(cutDay)} ${cutDay.slice(0,4)} cut to ${fmt.pct(lev.b,2)} now; the cut did ${(lev.cut*100).toFixed(2)} of the ${((lev.a-lev.b)*100).toFixed(2)} points. The cut to ${CAP16} would remove ${fmt.compact(inNear.next,1)} NEAR a year more; it is ${hspPassed?'voted, with no start date':'still at a vote'}. The multiple moves with NEAR's price: at each day's price over these 30 days it was ${times.toFixed(1)}×, not ${s0.toFixed(1)}×. The NEAR received is held, not burned, so total supply still grows.`:'',
-    model:`Every input opens at its measured value for the 30 days to ${dm(set)}, with revenue turned into NEAR at the ${dm(sDay)} close, ${fmt.usd(baseline.price,2)}. The figure is NEAR created, less NEAR burned and NEAR the wallets would receive, as a yearly rate: ${fmt.signedPct(model().netRate)} at today's volume, and zero at ${m0.breakEven.toFixed(1)} times it. At zero the NEAR outside the wallets stops growing; supply still grows, because only burn leaves it.`,
-    scenarios:`Each bar is the Intents volume at which the wallets would receive as much NEAR as is created net of burn, as a multiple of the last 30 days' volume. All are priced at the ${dm(sDay)} close, ${fmt.usd(baseline.price,2)}: ${s0.toFixed(1)}× today and ${s16.toFixed(1)}× at ${CAP16}, with the ${fmt.pct(sShare,1)} of fees the wallets received over those 30 days. The scorecard's bar is ${SCC('a_doubling_of_volume_reaches_deflation_after_the_cut').threshold}× at ${CAP16}${SCR('a_doubling_of_volume_reaches_deflation_after_the_cut').status==='fails'?', so this counts against the case':', and this is inside it'}. At 1× or under, today's volume would be enough.`,
+    levers:lev?`New NEAR a year, after burn and what the wallets receive, fell from ${fmt.pct(lev.a,2)} before the ${monthName(cutDay)} ${cutDay.slice(0,4)} cut to ${fmt.pct(lev.b,2)} now; the cut did ${(lev.cut*100).toFixed(2)} of the ${((lev.a-lev.b)*100).toFixed(2)} points. The cut to ${CAP16} would remove ${fmt.compact(inNear.next,1)} NEAR a year more; it is ${hspPassed?'voted, with no start date':'still at a vote'}. The multiple moves with NEAR's price: at each day's price over these 30 days it was ${times.toFixed(1)}×, not ${x0}×. The NEAR received is held, not burned, so total supply still grows.`:'',
+    model:`Every input opens at its measured value for the 30 days to ${dm(set)}, with revenue turned into NEAR at the ${dm(sDay)} close, ${fmt.usd(baseline.price,2)}. The figure is NEAR created, less NEAR burned and NEAR the wallets would receive, as a yearly rate: ${softIf(sSoft,fmt.signedPct(model().netRate))} at today's volume, and zero at ${softIf(sSoft,m0.breakEven.toFixed(1))} times it. At zero the NEAR outside the wallets stops growing; supply still grows, because only burn leaves it.`,
+    scenarios:`Each bar is the Intents volume at which the wallets would receive as much NEAR as is created net of burn, as a multiple of the last 30 days' volume. All are priced at the ${dm(sDay)} close, ${fmt.usd(baseline.price,2)}: ${x0}× today and ${x16}× at ${CAP16}, with the ${softIf(sSoft,fmt.pct(sShare,1))} of fees the wallets received over those 30 days. The scorecard's bar is ${SCC('a_doubling_of_volume_reaches_deflation_after_the_cut').threshold}× at ${CAP16}${SCR('a_doubling_of_volume_reaches_deflation_after_the_cut').status==='fails'?', so this counts against the case':', and this is inside it'}. At 1× or under, today's volume would be enough.`,
     locked:`NEAR still locked at the end of each day: what the lockup contracts' schedules still hold, read on chain, plus two Foundation lockup accounts. It was ${fmt.compact(lk2,1)} two years ago and is ${fmt.compact(lk,1)} on ${dm(day)}, ${fmt.pct(lk/D.supply[n],2)} of supply, ${lk/D.supply[n]<=bar?'under':'over'} the scorecard's bar of ${fmt.pct(bar,0)}.${never?` The second line is NEAR in lockups whose owners never switched transfers on: ${fmt.compact(never,2)}, unchanged since ${fmt.date(neverFrom)}. NEAR's rule for circulating supply counts it as unlocked; counted as locked, the share would be ${fmt.pct((lk+never)/D.supply[n],2)}${(lk+never)/D.supply[n]>bar?', over the bar':''}.`:''} Unlocked is not the same as sold.`,
     map:`The ${fmt.compact(P.supply,2)} NEAR of supply on ${dm(day)}, in parts that add up to the total. Staked is the newest epoch's count, ${fmt.compact(staked,1)}, ${fmt.pct(VAL.staking_ratio,0)} of supply. Exchange wallets are an upper bound: every asset in labelled exchange wallets on NEAR, at NEAR's price. The row with no label holds ordinary holders, stake in pools outside the validator set${never?`, the ${fmt.compact(never,1)} NEAR in lockups never switched on`:''} and the Foundation, whose last published holding is ${fmt.compact(F.near,0)} NEAR, on ${fmt.date(F.d)}. Nothing newer is public, so how much of supply is free to trade is not known.`},
    view:{
@@ -1113,7 +1121,7 @@ const NRR=(()=>{
   /* ---- Question 4: what a share earns in NEAR, and what holding it costs ---- */
   const rates=[['Staking on the network',F.stake_rate,GREY,'staking_on_the_network'],['The fund before expenses, by Bitwise',F.gross_rate,HUE,'fund_before_expenses'],["The fund's wallets, measured on chain",F.chain_rate,HUE,'fund_wallets_on_chain'],["A share after the fund's expenses, by Bitwise",F.net_rate,HUE,'share_after_expenses'],["A share's NEAR, measured",F.share_rate,HUE,'share_measured'],['Issuance',F.supply_growth,MINT,'issuance']].filter(r=>r[1]!=null);
   const pts=v=>(100*v).toFixed(2);
-  /* Staking directly, less issuance: after a pool's fee (what the liquid staking tokens paid) and before it, on the settled day as the Supply page prints them */
+  /* Staking directly, less issuance: after a pool's fee (what the liquid staking tokens paid) and before it, on the newest day, as the Supply page prints them */
   const liqNow=lastOf(MO.yieldDaily.liquid.filter(v=>v!=null)),stakeLo=liqNow-DN.gross_inflation_rate,stakeHi=DN.real_staking_yield_rate,pt1=v=>(100*v).toFixed(1),overIss=F.net_rate-F.supply_growth;
   N.f.yield=`A share earns ${p2(F.net_rate)} a year in NEAR after the fund's expenses, ${fmt.pct(F.net_rate/F.gross_rate,0)} of the ${p2(F.gross_rate)} the fund earns. That is ${pts(Math.abs(overIss))} points a year ${overIss>=0?'above':'below'} issuance (${p2(F.supply_growth)}), against ${pt1(stakeLo)} to ${pt1(stakeHi)} points for staking directly, depending on the pool's fee.`;
   N.ans.yield=[p2(F.net_rate),`a year in NEAR reaches a share; staking pays ${p2(F.stake_rate)}`];
@@ -1567,8 +1575,8 @@ order by 1;`;
    scenarios and the protocol config), so they agree with each other and with the charts. A vote's
    figures are the contract's, as last read (`read`). What a vote decides is read by hand from its
    own text and kept in the warehouse's registry. "In force" is said only of what the protocol
-   config shows, never of a vote's status. Issuance figures stop on the settled day (`set`), as the
-   scenarios do; veNEAR runs to its newest reading.
+   config shows, never of a vote's status. Issuance figures stop on the day the scenarios
+   read (`set`); veNEAR runs to its newest reading.
    ============================================================================================ */
 const GOV=(()=>{
   const X=LC.more.governance,V=X.votes,F=X.filings,VE=X.venearDaily,RISE=X.rise,CAP=X.cap,D=LC.daily,VDY=LC.validatorsDaily,HUE='#d9584a',GREY='#8b918f',MINT='#d97f2e';
@@ -1623,8 +1631,8 @@ const GOV=(()=>{
   G.key.minted=`${k1(mintNow)} a day now`;G.key.year=`${k1(mintNow*365)} a year now, ${k1(mintEnd*365)} at ${p1(capEnd)}`;
   G.read.minted=`NEAR created a day. The 2025 cut took it from ${k1(before)} to ${k1(after)}; the dashed line, ${k1(mintEnd)}, is ${cutName}${cutLive?', whose ramp has begun':', voted with no date'}. Removing the gas rebate changes what is burned, at most ${fmt.int(rebDay)} NEAR a day, not what is created. What the cut would do to break-even is on <a href="#net-issuance">Supply</a>.`;
   G.read.year=`NEAR created in a year at three levels: the 30 days before the 2025 cut, the 30 days to ${dm(set)}, and at ${p1(capEnd)}. The first two are measured and the dashed bar is a scenario. The 2025 cut removed ${k1(off2025)} NEAR a year and is in force. ${cap(cutName)} would remove ${k1(offCut)} more, ${Math.round(offCut/(rebDay*365))} times the most the rebate's removal can burn${cutLive?'; its ramp has begun':', and it is still a vote'}.`;
-  G.sqlFor.minted=(g,x,to)=>{const e=periodEnd[g](lastOf(x));return `-- ${g==='day'?'NEAR created each day':`NEAR created a day, as the mean of each ${g}'s days`}, beside what the chain would create at ${p1(capEnd)} a year:\n-- a scenario${cutLive?'':' with no date, because the ramp has not begun'}\nselect ${g==='day'?'date_day':`date_trunc('${g}', date_day)`} as ${g},\n       avg(minted_near) as created_a_day,\n       (select issuance_near_per_day from gold.fct_deflation_scenarios\n        where scenario_id = 'hsp029_end_state' and capture_case = 'measured') as at_the_end_of_the_ramp\nfrom gold.fct_supply_daily\nwhere date_day between date '${x[0]}' and date '${to&&to<e?to:e}'\ngroup by 1\norder by 1;`};
-  G.sql.year=`-- NEAR created in a year at three levels: the 30 days before the first halved reward of 2025, the 30 days to the\n-- settled day, and the end of HSP-029's ramp, which is a scenario\nselect 'before_the_2025_cut' as level, avg(minted_near) * 365 as near_a_year\nfrom gold.fct_supply_daily where date_day between date '${b0}' and date '${b1}'\nunion all\nselect 'now', issuance_near_per_day * 365 from gold.fct_deflation_scenarios\nwhere scenario_id = 'current' and capture_case = 'measured'\nunion all\nselect 'at_the_end_of_the_ramp', issuance_near_per_day * 365 from gold.fct_deflation_scenarios\nwhere scenario_id = 'hsp029_end_state' and capture_case = 'measured'\norder by 2 desc;`;
+  G.sqlFor.minted=(g,x,to)=>{const e=periodEnd[g](lastOf(x));return `-- ${g==='day'?'NEAR created each day':`NEAR created a day, as the mean of each ${g}'s days`}, beside what the chain would create at ${p1(capEnd)} a year:\n-- a scenario${cutLive?'':' with no date, because the ramp has not begun'}\nselect ${g==='day'?'date_day':`date_trunc('${g}', date_day)`} as ${g},\n       avg(minted_near) as created_a_day,\n       (select r.annual_issuance_rate * d.minted_30d_near / 30 / d.gross_inflation_rate\n        from gold.fct_net_dilution_daily d, registry.issuance_scenarios r\n        where d.date_day = date '${set}' and r.scenario_id = 'hsp029_end_state') as at_the_end_of_the_ramp\nfrom gold.fct_supply_daily\nwhere date_day between date '${x[0]}' and date '${to&&to<e?to:e}'\ngroup by 1\norder by 1;`};
+  G.sql.year=`-- NEAR created in a year at three levels: the 30 days before the first halved reward of 2025, the 30 days to\n-- ${set}, and the end of HSP-029's ramp, which is a scenario on the same supply\nselect 'before_the_2025_cut' as level, avg(minted_near) * 365 as near_a_year\nfrom gold.fct_supply_daily where date_day between date '${b0}' and date '${b1}'\nunion all\nselect 'now', minted_30d_near / 30 * 365 from gold.fct_net_dilution_daily\nwhere date_day = date '${set}'\nunion all\nselect 'at_the_end_of_the_ramp', r.annual_issuance_rate * d.minted_30d_near * 365 / 30 / d.gross_inflation_rate\nfrom gold.fct_net_dilution_daily d, registry.issuance_scenarios r\nwhere d.date_day = date '${set}' and r.scenario_id = 'hsp029_end_state'\norder by 2 desc;`;
   G.rows.year=()=>({cols:['level','near_a_year'],rows:levels.map(l=>[l[0],l[3]])});
   G.view.year=el=>VZ.targetBars(el,levels.map(l=>({label:l[1],label2:l[2],value:l[3],dashed:l[4],show:true,tip:l[5]})),{fmtV:(v,d)=>fmt.compact(v,d===0?0:1),hue:MINT,height:320,emphasis:1});
 
@@ -1841,8 +1849,8 @@ const SEC=(()=>{
 /* NEAR the treasury paid out in the newest 12 months, in payouts of 1M NEAR or more: the Supply card says so */
 const TRS_PAID=d3.sum((LC.more.treasuryOut||[]).filter(r=>r.near>=1e6&&r.d>new Date(Date.parse(LC.asOf)-365*864e5).toISOString().slice(0,10)),r=>r.near);
 const SUBJECTS=[
- {id:'intents',short:'Intents',name:'NEAR Intents',big:true,hue:'#3f6fe8',blurb:'Cross-chain swaps settled through NEAR: where the volume goes, who pays for it and how much reaches NEAR\'s wallets.',val:fmt.usd(LC.vol30,2),lab:`Volume, 30 days to ${dm(LC.asOf)}`,read:`1Click carried ${fmt.pct(lastOf(PAY.vol),0)} of ${monthName(lastOf(PAY.m))}'s volume and ${fmt.pct(lastOf(PAY.fee),0)} of its fees, and NEAR's wallets received ${fmt.pct(QR.now.share,1)} of all fees over the last three months.`,viz:(el,h)=>miniTree(el,VZ.chainTree(),h||136),kp:[['Volume, 30 days',fmt.usd(LC.vol30,2)],[`Fees, ${F30.slice(4)}`,fmt.usd(LC.intents30.fees)],['Volume, all time',fmt.usd(LC.intentsAll.volLast)],[LC.intentsAll.swapsThrough===LC.asOf?'Swaps, all time':`Swaps, all time to ${dm(LC.intentsAll.swapsThrough)}`,fmt.compact(LC.intentsAll.swapsAll)]]},
- {id:'revenue',short:'Revenue',name:'Revenue',hue:'#00a874',blurb:`What reaches NEAR's wallets from those fees, checked against wallet transfers, and what it would take to pay for issuance.`,val:fmt.usd(REACH.d30),lab:`Received, ${F30.slice(4)}`,read:`${fmt.pct(DN.offset_share,1)} of new NEAR is received or burned.`,viz:el=>miniBars(el,monthRev.map(m=>m[1]),{color:'#00a874',height:72,count:14}),kp:[['Received, 30 days',fmt.usd(REACH.d30)],['New NEAR received or burned',fmt.pct(DN.offset_share,1)],['NEAR held',fmt.compact(HELD.now,2)],...(CHECK.open?[["On NEAR's page, not received",fmt.usd(CHECK.gap,2)]]:[])]},
+ {id:'intents',short:'Intents',name:'NEAR Intents',big:true,hue:'#3f6fe8',blurb:'Cross-chain swaps settled through NEAR: where the volume goes, who pays for it and how much reaches NEAR\'s wallets.',val:fmt.usd(LC.vol30,2),lab:`Volume, 30 days to ${dm(LC.asOf)}`,read:`1Click carried ${fmt.pct(lastOf(PAY.vol),0)} of ${monthName(lastOf(PAY.m))}'s volume and ${fmt.pct(lastOf(PAY.fee),0)} of its fees, and NEAR's wallets received ${fmt.pct(QR.now.share,1)} of all fees over the last three months.`,viz:(el,h)=>miniTree(el,VZ.chainTree(),h||136),kp:[['Volume, 30 days',fmt.usd(LC.vol30,2)],[`Fees, ${FN30.slice(4)}`,softIf(FEE_SOFT,fmt.usd(LC.intents30.fees))],['Volume, all time',fmt.usd(LC.intentsAll.volLast)],[LC.intentsAll.swapsThrough===LC.asOf?'Swaps, all time':`Swaps, all time to ${dm(LC.intentsAll.swapsThrough)}`,fmt.compact(LC.intentsAll.swapsAll)]]},
+ {id:'revenue',short:'Revenue',name:'Revenue',hue:'#00a874',blurb:`What reaches NEAR's wallets from those fees, checked against wallet transfers, and what it would take to pay for issuance.`,val:fmt.usd(REACH.d30),lab:`Received, ${N30.slice(4)}`,read:`${fmt.pct(DN.offset_share,1)} of new NEAR is received or burned.`,viz:el=>miniBars(el,monthRev.map(m=>m[1]),{color:'#00a874',height:72,count:14}),kp:[['Received, 30 days',fmt.usd(REACH.d30)],['New NEAR received or burned',fmt.pct(DN.offset_share,1)],['NEAR held',fmt.compact(HELD.now,2)],...(CHECK.open?[["On NEAR's page, not received",fmt.usd(CHECK.gap,2)]]:[])]},
  {id:'supply',short:'Supply',name:'Supply and issuance',hue:'#d97f2e',blurb:'How much new NEAR appears each year, who is paid it, what comes back, and where the supply sits.',val:fmt.signedPct(SHARE.total,2),lab:`Supply growth a year, 30 days to ${dm(DN.date_day)}`,read:`${fmt.compact(SUP.now.all,1)} NEAR was created or unlocked in 12 months, against ${fmt.compact(SUP.ago.all,1)} the year before.${TRS_PAID>0?` The treasury also paid out ${fmt.compact(TRS_PAID,1)} NEAR in those 12 months; that NEAR was counted when it was created.`:''}`,viz:(el,h)=>miniBars(el,SUP.months.map(m=>m[1]),{color:'#d97f2e',height:h||72,count:SUP.months.length}),kp:[['Total supply',fmt.compact(LC.latest.supply,2)],[`Added, 30 days to ${dm(DN.date_day)}`,fmt.compact(SUP.grew,2)],['Received and held',fmt.compact(DN.revenue_inflow_30d_near,0)],['Burned, at least',fmt.compact(DN.burn_30d_near,1)],['To treasury',fmt.compact(SUP.trs30,0)],['Staked, newest epoch',fmt.pct(lastOf(LC.validatorsDaily.staked),0)]]},
  {id:'governance',short:'Governance',name:'Governance',hue:GOV.HUE,blurb:GOV.blurb,val:GOV.tileVal,lab:GOV.tileLab,read:GOV.tile,viz:el=>miniBars(el,GOV.V.map(v=>v.voters),{color:GOV.HUE,height:72,count:20}),kp:GOV.kp,limits:GOV.limits},
  {id:'etf',short:'ETF',name:'Bitwise NEAR ETF',big:true,hue:VZ.ETF_HUE,blurb:NRR.blurb,val:NRR.r30!=null?NRR.x2(NRR.r30):fmt.usd(ETF.cum),lab:NRR.r30!=null?`NEAR taken in over NEAR created, 30 days to ${dm(NRR.to30)}`:'Net inflow since launch',read:NRR.tile,viz:(el,h)=>VZ.miniWaterfall(el,{height:h||118}),kp:NRR.kp,limits:NRR.limits},
@@ -2398,8 +2406,8 @@ left join lines l on l.month = p.month and l.account_id = p.account_id
 group by 1
 order by 1;`,view:chart(()=>({type:'stack',x:LINES.months,series:[{name:'Matched to a 1Click fee',values:LINES.matched,color:'#00a874'},{name:'No matching fee',values:LINES.unmatched,color:'#8b918f'}],yFmt:v=>fmt.usd(v,0),tipFmt:fmt.usd,tipDate:fmt.month,height:300}))},
  {id:'wallet-use',isNew:true,subject:'revenue',form:'Stacked bars',q:'Where does the NEAR go?',f:`The revenue wallets hold ${fmt.compact(HELD.now,2)} NEAR; ${fmt.pct(HELD.gone,1)} of what they received has left, and ${HELD.none}`,ans:[fmt.compact(HELD.now,2),`NEAR held on ${dm(HELD.date)}; ${fmt.pct(HELD.gone,1)} has left, ${HELD.none}`],src:['fastnear'],read:HELD.read,table:'gold.fct_wallet_balance_daily, gold.fct_revenue_inflows_daily',sql:`select date_trunc('week', date_day) as week, account_id,\n       last(balance_near order by date_day) as balance_near\nfrom gold.fct_wallet_balance_daily\nwhere account_id in (select distinct account_id from gold.fct_revenue_inflows_daily)\n  and date_day >= date '${WH.d[0]}' and date_day < date '${lastOf(WH.d)}' + interval 7 day\ngroup by 1, 2\norder by 1, 2;`,view:chart(()=>({type:'stack',x:WH.d,series:WALLETS.filter(([a])=>WH.accounts[a]).map(([a,name,color])=>({name,values:WH.accounts[a].map(v=>v||0),color})),yFmt:v=>fmt.compact(v,0),tipFmt:v=>fmt.compact(v,2)+' NEAR',tipDate:wk,height:320}))},
- {id:'issuance-share',isNew:true,subject:'revenue',form:'Stacked bars',q:IDX.record?'How much new NEAR does it pay for, and why did a record month pay for less?':'How much new NEAR does it pay for, and why does the share fall when the price rises?',f:`${fmt.pct(DN.offset_share,1)} of the NEAR created in ${F30} was received by NEAR's wallets or burned${SHARE.peakDay===DN.date_day?', the most since NEAR began to arrive every day':`, down from ${fmt.pct(SHARE.peak,1)} on ${dm(SHARE.peakDay)}`}`,ans:[fmt.pct(DN.offset_share,1),`of the NEAR created in ${F30.slice(4)}: ${SHARE.R.toFixed(1)}% received by NEAR's wallets, ${SHARE.B.toFixed(1)}% burned`],src:['fastnear','nearblocks','rpc'],read:SHARE.read,table:'gold.fct_net_dilution_daily',sql:`select date_day,\n       revenue_inflow_30d_near / minted_30d_near as received_share,\n       burn_30d_near / minted_30d_near as burned_share\nfrom gold.fct_net_dilution_daily\nwhere date_day between date '${DL.d[offFrom]}' and date '${DN.date_day}'\norder by 1;`,view:chart(()=>({type:'stack',x:DL.d.slice(offFrom),series:[{name:"Received by NEAR's wallets",values:DL.recv.slice(offFrom),color:'#00a874'},{name:'Burned',values:DL.burnt.slice(offFrom),color:'#3f6fe8'}],marks:SHARE.marks,yFmt:v=>fmt.pct(v,0),tipFmt:v=>fmt.pct(v,1),height:300}))},
- {id:'the-bill',subject:'revenue',form:'Ranked bars',q:'What would it take to cover issuance?',f:`NEAR's wallets received ${fmt.usd(BILL.rec)} in ${F30}; the NEAR created in those days cost ${fmt.usd(BILL.iss)}`,read:`All bars cover ${F30}. The new NEAR cost ${fmt.usd(BILL.iss)}, or ${fmt.usd(BILL.iss16)} at the ${CAP16} issuance HSP-029 proposes; NEAR's wallets received ${fmt.usd(BILL.rec)}; every fee charged on Intents, partners' included, came to ${fmt.usd(BILL.fees)}, ${fmt.pct(BILL.fees/BILL.iss,0)} of the cost${BILL.fees<BILL.iss?", so even receiving every fee would not pay for issuance at today's volume":''}. The volume needed is on <a href="#net-issuance">Supply</a>. Put as a price, today's revenue would cover issuance with NEAR at $${BILL.be.toFixed(2)}.`,table:'gold.fct_net_dilution_daily, gold.fct_intents_daily',sql:`select revenue_inflow_30d_usd, minted_30d_usd\nfrom gold.fct_net_dilution_daily\nwhere date_day = date '${DN.date_day}';`,view:el=>{hbars(el,[{label:"Received by NEAR's wallets",value:BILL.rec,color:'#00a874'},{label:'All fees charged on Intents',value:BILL.fees,color:'#8b918f'},{label:`New NEAR at ${CAP16} issuance`,value:BILL.iss16,color:'#ff9b54'},{label:'New NEAR created',value:BILL.iss,color:'#ff9b54'}],{fmtV:v=>fmt.usd(v),labelWidth:200});el.classList.add('rk-stack')}},
+ {id:'issuance-share',isNew:true,subject:'revenue',form:'Stacked bars',q:IDX.record?'How much new NEAR does it pay for, and why did a record month pay for less?':'How much new NEAR does it pay for, and why does the share fall when the price rises?',f:`${fmt.pct(DN.offset_share,1)} of the NEAR created in ${N30} was received by NEAR's wallets or burned${SHARE.peakDay===DN.date_day?', the most since NEAR began to arrive every day':`, down from ${fmt.pct(SHARE.peak,1)} on ${dm(SHARE.peakDay)}`}`,ans:[fmt.pct(DN.offset_share,1),`of the NEAR created in ${N30.slice(4)}: ${SHARE.R.toFixed(1)}% received by NEAR's wallets, ${SHARE.B.toFixed(1)}% burned`],src:['fastnear','nearblocks','rpc'],read:SHARE.read,table:'gold.fct_net_dilution_daily',sql:`select date_day,\n       revenue_inflow_30d_near / minted_30d_near as received_share,\n       burn_30d_near / minted_30d_near as burned_share\nfrom gold.fct_net_dilution_daily\nwhere date_day between date '${DL.d[offFrom]}' and date '${DN.date_day}'\norder by 1;`,view:chart(()=>({type:'stack',x:DL.d.slice(offFrom),series:[{name:"Received by NEAR's wallets",values:DL.recv.slice(offFrom),color:'#00a874'},{name:'Burned',values:DL.burnt.slice(offFrom),color:'#3f6fe8'}],marks:SHARE.marks,yFmt:v=>fmt.pct(v,0),tipFmt:v=>fmt.pct(v,1),height:300}))},
+ {id:'the-bill',subject:'revenue',form:'Ranked bars',q:'What would it take to cover issuance?',f:`NEAR's wallets received ${fmt.usd(BILL.rec)} in ${N30}; the NEAR created in those days cost ${fmt.usd(BILL.iss)}`,read:`All bars cover ${N30}${LC.windows.feesTo===DN.date_day?'':`, and the fees ${FN30}`}. The new NEAR cost ${fmt.usd(BILL.iss)}, or ${fmt.usd(BILL.iss16)} at the ${CAP16} issuance HSP-029 proposes; NEAR's wallets received ${fmt.usd(BILL.rec)}; every fee charged on Intents, partners' included, came to ${softIf(FEE_SOFT,fmt.usd(BILL.fees))}, ${softIf(FEE_SOFT,fmt.pct(BILL.fees/BILL.iss,0))} of the cost${BILL.fees<BILL.iss?", so even receiving every fee would not pay for issuance at today's volume":''}. The volume needed is on <a href="#net-issuance">Supply</a>. Put as a price, today's revenue would cover issuance with NEAR at $${BILL.be.toFixed(2)}.`,table:'gold.fct_net_dilution_daily, gold.fct_intents_daily',sql:`select revenue_inflow_30d_usd, minted_30d_usd\nfrom gold.fct_net_dilution_daily\nwhere date_day = date '${DN.date_day}';`,view:el=>{hbars(el,[{label:"Received by NEAR's wallets",value:BILL.rec,color:'#00a874'},{label:'All fees charged on Intents',value:BILL.fees,color:'#8b918f'},{label:`New NEAR at ${CAP16} issuance`,value:BILL.iss16,color:'#ff9b54'},{label:'New NEAR created',value:BILL.iss,color:'#ff9b54'}],{fmtV:v=>fmt.usd(v),labelWidth:200});el.classList.add('rk-stack')}},
  {id:'revenue-tripwires',isNew:true,subject:'revenue',form:'Table',q:'What would change this reading?',f:RTRIP.f,ans:[`${RTRIP.ok} of ${RTRIP.barred}`,`tests with a bar hold${RTRIP.bad?`; ${RTRIP.words[RTRIP.bad]} already ${RTRIP.bad===1?'stands':'stand'} against the case`:''}`],src:['revenue','fastnear','explorer','nearblocks','rpc'],read:RTRIP.read,table:'gold.fct_thesis_scorecard, gold.fct_net_dilution_daily, gold.fct_revenue_page_monthly, gold.fct_wallet_transfers, gold.fct_intents_1click_fee_recipient_daily, gold.fct_intents_daily',sql:RTRIP.sql,exact:()=>({cols:['test','today','status','what_would_change_it'],rows:RTRIP.rows.map(r=>[r.id,r.fig,RTRIP.STAMP[r.st][1].toLowerCase(),r.text])}),view:el=>{el.innerHTML=`<div class="tw"><table class="t chk trip"><thead><tr><th>What the reading rests on</th><th>Today</th><th>What would change it</th></tr></thead><tbody>${RTRIP.rows.map(r=>`<tr><td><a href="#${r.to}">${r.what}</a></td><td><b class="fig">${r.fig}</b><span class="stamp ${RTRIP.STAMP[r.st][0]}">${RTRIP.STAMP[r.st][1]}</span></td><td>${r.text}</td></tr>`).join('')}</tbody></table></div>`}},
  /* Supply */
  {id:'supply-curve',subject:'supply',form:'Stacked bars',q:'How much new NEAR is there each year, and why did it fall?',f:SUP.f.curve,ans:SUP.ans.curve,src:['nearblocks','rpc'],read:SUP.read.newNear,table:'gold.fct_circulating_supply_daily, gold.fct_supply_daily',sql:'',view:null},
@@ -2448,7 +2456,7 @@ order by 1;`,view:chart(()=>({type:'stack',x:LINES.months,series:[{name:'Matched
  {id:'etf-tripwires',subject:'etf',form:'Table',q:'What would change this reading?',f:NRR.f.trip,ans:NRR.ans.trip,src:['bitwise','rpc','nearblocks'],read:NRR.read.trip,table:'gold.fct_etf_absorption_daily, gold.fct_thesis_scorecard, gold.fct_etf_nrr_daily, gold.dq_reconciliation, gold.fct_net_dilution_daily',sql:NRR.sql.trip,exact:NRR.rows.trip,view:NRR.view.trip},
  /* Governance */
  {id:'proposals',subject:'governance',form:'Table',q:'What has House of Stake decided, and what has reached the chain?',f:GOV.f.decided,ans:GOV.ans.decided,src:['hos','rpc','registry'],read:GOV.read.decided,table:'gold.fct_governance_decisions',sql:GOV.sql.decided,exact:GOV.rows.decided,view:GOV.view.decided},
- {id:'decision-size',subject:'governance',form:'Line chart',q:'How much do these decisions change the NEAR created each day?',f:GOV.f.size,ans:GOV.ans.size,src:['nearblocks','rpc','registry'],read:GOV.read.minted,table:'gold.fct_supply_daily, gold.fct_deflation_scenarios',sql:'',view:null},
+ {id:'decision-size',subject:'governance',form:'Line chart',q:'How much do these decisions change the NEAR created each day?',f:GOV.f.size,ans:GOV.ans.size,src:['nearblocks','rpc','registry'],read:GOV.read.minted,table:'gold.fct_supply_daily, gold.fct_net_dilution_daily',sql:'',view:null},
  {id:'vote-to-chain',subject:'governance',form:'Table',q:`How long does a vote take to reach the chain, and when could ${fmt.pct(GOV.capEnd,1)} arrive?`,f:GOV.f.time,ans:GOV.ans.time,src:['hos','rpc','gov','fastnear','registry'],read:GOV.read.dates,table:'gold.fct_governance_decisions, gold.fct_governance_threads, gold.fct_wallet_transfers, gold.fct_governance_proposals',sql:GOV.sql.dates,view:GOV.view.dates},
  {id:'who-decides',subject:'governance',form:'Bars with targets',q:'Who decides?',f:GOV.f.who,ans:GOV.ans.who,src:['hos','rpc'],read:GOV.read.accounts,table:'gold.fct_governance_decisions',sql:GOV.sql.accounts,view:GOV.view.accounts},
  {id:'voting-power',subject:'governance',form:'Line chart',q:'What stands behind the votes, and is it growing?',f:GOV.f.power,ans:GOV.ans.power,src:['rpc','hos'],read:GOV.read.venear,table:'gold.fct_venear_snapshot',sql:'',view:null},
@@ -2535,8 +2543,8 @@ const MANY_CHARTS=(()=>{
      table:'gold.fct_intents_daily, gold.fct_peer_daily',sql:`with i as (\n  select date_trunc('month', date_day) as month, sum(volume_usd) as intents_usd\n  from gold.fct_intents_daily group by 1\n), p as (\n  select date_trunc('month', date_day) as month, sum(dex_volume_usd) as peers_dex_usd\n  from gold.fct_peer_daily where chain_id <> 'near' group by 1\n)\nselect month,\n       100 * intents_usd / first(intents_usd) over (order by month) as intents_index,\n       100 * peers_dex_usd / first(peers_dex_usd) over (order by month) as peers_index\nfrom i join p using (month)\nwhere month between date '${MS.m[msY]}' and date '${MS.m[msN]}'\norder by 1;`,src:['revenue','defillama'],
      view:chart(()=>({type:'line',x:MS.m.slice(msY),series:[{name:'Intents volume',values:MS.intents.slice(msY).map(v=>v/MS.intents[msY]*100),color:'--chart-2',label:'Intents'},{name:"Six chains' DEX volume",values:MS.peers.slice(msY).map(v=>v/MS.peers[msY]*100),color:'--chart-3',label:'Six chains'}],endLabels:true,yFmt:v=>v.toFixed(0),tipFmt:v=>v.toFixed(0),tipDate:fmt.month,height:280}))}]},
    'how-confidential':{layout:'stack',first:{id:'split',label:'Public and confidential',key:`${fmt.pct(ueNow.confidential,0)} confidential in ${monthName(ueNow.m)}${ueCur.complete?'':`, ${fmt.pct(ueCur.confidential,0)} so far in ${monthName(ueCur.m)}`}`},more:[
-    {id:'fee',label:'Fee charged across the switch',key:SW?`$${SW.after.toFixed(2)} per $10,000 from the switch, $${SW.before.toFixed(2)} before`:'Fee per $10,000 swapped',form:'Line chart',
-     read:`Fees over volume across all routes, per $10,000 swapped.${SW?` The mark is ${fmt.date(SW.day)}, the first day more than four-fifths of volume settled confidentially. Over the ${SW.n} settled days from then the fee was $${SW.after.toFixed(2)}, against $${SW.before.toFixed(2)} over the 30 days before, so what is charged has ${SW.held?'held through the switch so far':'fallen since the switch'}.`:''} Fees and volume are NEAR's own figures; what its wallets receive can be read on chain.`,
+    {id:'fee',label:'Fee charged across the switch',key:SW?`${SW.fig} per $10,000 from the switch, $${SW.before.toFixed(2)} before`:'Fee per $10,000 swapped',form:'Line chart',
+     read:`Fees over volume across all routes, per $10,000 swapped.${SW?` The mark is ${fmt.date(SW.day)}, the first day more than four-fifths of volume settled confidentially. Over the ${SW.n} days from then the fee was ${SW.fig}, against $${SW.before.toFixed(2)} over the 30 days before, so what is charged has ${SW.held?'held through the switch so far':'fallen since the switch'}.`:''} Fees and volume are NEAR's own figures; what its wallets receive can be read on chain.`,
      table:'gold.fct_intents_daily',sql:`select date_day,\n       10000 * fees_usd / volume_usd as fee_per_10k_usd\nfrom gold.fct_intents_daily\nwhere not is_fee_revenue_provisional and date_day >= date '${FE.d[0]}'\norder by 1;`,src:['revenue'],
      view:chart(()=>({type:'line',x:FE.d,series:[{name:'Fee per $10,000 swapped',values:FE.d.map((_,i)=>fePer([i])),color:'#00a874'}],marks:feMarks,yFmt:v=>'$'+v.toFixed(0),tipFmt:v=>'$'+v.toFixed(2),height:280}))},
     {id:'checks',label:'What can still be checked from outside',key:`Revenue on chain, within ${fmt.pct(walletGap,1)}`,form:'Table',
@@ -2628,7 +2636,7 @@ select 'near_series_against_receipts', b.usd, p.usd, 1 - p.usd / b.usd
 from (select sum(revenue_usd) as usd from gold.fct_revenue_page_monthly where month_start >= date '${CHECK.from}') b,
      (select sum(usd) as usd from paid where month >= date '${CHECK.from}') p`:''};`,
      exact:()=>({cols:['check_name','first_figure','second_figure','apart','agrees','what_it_shows'],rows:CHECKS.map(r=>[r.id,r.a,r.b,r.apart,r.ok,r.note])}),view:checksView}]},
-   'issuance-share':{layout:'stack',first:{id:'share',label:'Received and burned, as shares of the NEAR created',key:`${fmt.pct(DN.offset_share,1)} in ${F30}`},more:[
+   'issuance-share':{layout:'stack',first:{id:'share',label:'Received and burned, as shares of the NEAR created',key:`${fmt.pct(DN.offset_share,1)} in ${N30}`},more:[
     {id:'index',label:IDX.record?'Why a record month paid for less':'Dollars, price and NEAR received',key:`${fmt.month(IDX.months[0])} = 100. ${monthName(IDX.last)}: dollars ${Math.round(IDX.usd[IDX.n])}, price ${Math.round(IDX.price[IDX.n])}, NEAR ${Math.round(IDX.near[IDX.n])}`,form:'Line chart',
      read:IDX.read,table:'gold.fct_wallet_transfers, gold.fct_revenue_inflows_daily, gold.fct_market_daily',src:['fastnear','coinmetrics'],
      sql:`-- By month: the dollars NEAR's wallets received, NEAR's average price and the NEAR they received,
@@ -2669,10 +2677,10 @@ order by 1;`,
    'net-issuance':{first:{id:'levers',label:'What slowed it',key:SUP.key.levers},more:[
     {id:'model',label:'The model',key:SUP.key.model,form:'Interactive model',read:SUP.read.model,table:'gold.fct_deflation_scenarios',sql:'',src:['nearblocks','rpc','defillama','coinmetrics'],view:modelView},
     {id:'scenarios',label:'Break-even by scenario',key:SUP.key.scenarios,form:'Ranked bars',read:SUP.read.scenarios,
-     table:'gold.fct_deflation_scenarios',sql:'-- The break-even volume, as a multiple of the last 30 days\' volume, for each issuance rate and share of fees\nselect scenario_id, capture_case as fee_share_case, capture_rate as share_of_fees, breakeven_volume_multiple\nfrom gold.fct_deflation_scenarios\norder by scenario_id, capture_rate;',src:['nearblocks','rpc','revenue','defillama','coinmetrics'],
-     exact:()=>({cols:['scenario_id','fee_share_case','share_of_fees','breakeven_volume_multiple'],rows:scenRows.map(s=>[s.scenario_id,s.capture_case,s.capture_rate,s.breakeven_volume_multiple])}),
+     table:'gold.fct_net_dilution_daily, gold.fct_intents_daily, gold.fct_market_daily',sql:TH.scenariosSql,src:['nearblocks','rpc','revenue','defillama','coinmetrics'],
+     exact:()=>({cols:Object.keys(TH.scenarios[0]),rows:TH.scenarios.map(s=>Object.values(s))}),
      view:el=>hbars(el,scenRows.map(s=>({label:`${s.scenario_id==='current'?'Today':'At 1.6%'}: ${fmt.pct(s.capture_rate,s.capture_case==='measured'?1:0)} of fees${s.capture_case==='measured'?', as now':''}`,value:s.breakeven_volume_multiple,color:s.scenario_id==='current'?'#d97f2e':'#00a874'})),{fmtV:v=>v.toFixed(2)+'×',labelWidth:230})},
-    ...(HZ?[{id:'horizon',label:'Years to break even',key:HZ.key,form:'Table',read:HZ.read,table:'gold.fct_deflation_scenarios, gold.fct_intents_daily',sql:HZ.sql,src:['nearblocks','rpc','revenue','defillama','coinmetrics'],exact:HZ.exact,view:HZ.view}]:[])]},
+    ...(HZ?[{id:'horizon',label:'Years to break even',key:HZ.key,form:'Table',read:HZ.read,table:'gold.fct_net_dilution_daily, gold.fct_intents_daily, gold.fct_market_daily',sql:HZ.sql,src:['nearblocks','rpc','revenue','defillama','coinmetrics'],exact:HZ.exact,view:HZ.view}]:[])]},
    'unlocks':{layout:'stack',first:{id:'locked',label:'Still locked',key:SUP.key.locked},more:[
     {id:'map',label:'Where the supply sits',key:SUP.key.map,form:'Ranked bars',read:SUP.read.map,table:'gold.fct_supply_daily',sql:'',src:['rpc','nearblocks','defillama','fastnear'],view:SUP.view.map}]},
    'tvl-map':{layout:'stack',first:{id:'once',label:"From DefiLlama's list to one count",key:CPL.key.once},more:[
@@ -2708,7 +2716,7 @@ order by 1;`,
    'etf-check':{layout:'pair',after:NRR.checks,first:{id:'counts',label:'Share counts',key:NRR.key.counts},more:[
     {id:'gap',label:'Gap between them',key:NRR.key.gap,form:'Diverging bars',table:'gold.fct_etf_nrr_daily, gold.fct_etf_nrr_chain_daily, gold.dq_reconciliation',sql:NRR.sql.gap,src:['bitwise','rpc','sosovalue','coinbase'],spec:NRR.spec.gap,view:NRR.view.gap}]},
    'decision-size':{first:{id:'minted',label:'Created a day',key:GOV.key.minted},more:[
-    {id:'year',label:'A year, at three levels',key:GOV.key.year,form:'Bars with targets',read:GOV.read.year,table:'gold.fct_supply_daily, gold.fct_deflation_scenarios',sql:GOV.sql.year,src:['nearblocks','rpc','registry'],exact:GOV.rows.year,view:GOV.view.year}]},
+    {id:'year',label:'A year, at three levels',key:GOV.key.year,form:'Bars with targets',read:GOV.read.year,table:'gold.fct_supply_daily, gold.fct_net_dilution_daily',sql:GOV.sql.year,src:['nearblocks','rpc','registry'],exact:GOV.rows.year,view:GOV.view.year}]},
    'who-decides':{first:{id:'accounts',label:'Accounts that voted',key:GOV.key.accounts,exact:GOV.rows.accounts},more:[
     {id:'against',label:'Votes against',key:GOV.key.against,form:'Bars with targets',read:GOV.read.against,table:'gold.fct_governance_decisions',sql:GOV.sql.against,src:['hos','rpc'],exact:GOV.rows.against,view:GOV.view.against}]},
    ...(CZH?{'steady':{layout:'stack',first:{id:'count',label:'The count, day by day',key:CZH.key.count},more:[
@@ -2794,19 +2802,19 @@ order by fees_usd desc
 limit 8;`,
     rows:()=>({cols:['partner','fees_usd','share_of_listed_fees'],rows:LC.channels.map(c=>[c.referral,c.fees_usd,c.share])})},
    /* Revenue */
-   'the-bill':{asOf:FEES,sql:`-- The 30 days to ${dm(FEES)} on one ruler, each day at its own price: what NEAR's wallets received,
--- every fee charged on Intents, and what the NEAR created cost, as it was and at 1.6% a year
+   'the-bill':{asOf:DN.date_day,sql:`-- The 30 days to ${dm(DN.date_day)} on one ruler, each day at its own price: what NEAR's wallets received,
+-- every fee charged on Intents${LC.windows.feesTo===DN.date_day?'':` (the 30 days to ${dm(LC.windows.feesTo)})`}, and what the NEAR created cost, as it was and at 1.6% a year
 select 'received by NEAR''s wallets' as bar, revenue_inflow_30d_usd as usd
-from gold.fct_net_dilution_daily where date_day = date '${FEES}'
+from gold.fct_net_dilution_daily where date_day = date '${DN.date_day}'
 union all
 select 'all fees charged on Intents', sum(fees_usd)
-from gold.fct_intents_daily where ${F30W}
+from gold.fct_intents_daily where ${sqlWin(LC.windows.feesTo)}
 union all
 select 'new NEAR at 1.6% issuance', minted_30d_usd * 0.016 / gross_inflation_rate
-from gold.fct_net_dilution_daily where date_day = date '${FEES}'
+from gold.fct_net_dilution_daily where date_day = date '${DN.date_day}'
 union all
 select 'new NEAR created', minted_30d_usd
-from gold.fct_net_dilution_daily where date_day = date '${FEES}';`,
+from gold.fct_net_dilution_daily where date_day = date '${DN.date_day}';`,
     rows:()=>({cols:['bar','usd'],rows:[["received by NEAR's wallets",BILL.rec],['all fees charged on Intents',BILL.fees],['new NEAR at 1.6% issuance',BILL.iss16],['new NEAR created',BILL.iss]]})},
    'wallet-check':{sql:`-- Running totals by month: NEAR's own monthly revenue series, from revenue.near.org, beside what the
 -- Intents contract paid NEAR's three revenue wallets, counted on arrival (USDC at one dollar, NEAR at the transfer's value)
@@ -2828,13 +2836,10 @@ left join paid on paid.month = p.month_start
 order by 1;`,
     rows:()=>({cols:['month','near_series_running_usd','received_running_usd'],rows:CHECK.months.map((m,i)=>[m,CHECK.run.page[i],CHECK.run.got[i]])})},
    /* Supply */
-   'net-issuance--model':{asOf:FEES,sql:`-- The model's starting point: the break-even scenario for today's issuance at the share of fees
--- NEAR's wallets received, measured over the 30 days to ${dm(FEES)}
-select as_of_date, issuance_near_per_day, burn_near_per_day, price_usd, fee_rate, capture_rate as share_of_fees,
-       volume_usd_per_day, breakeven_volume_multiple, net_inflation_rate_at_current_volume
-from gold.fct_deflation_scenarios
-where scenario_id = 'current' and capture_case = 'measured';`,
-    rows:()=>{const s=scen('current','measured'),c=['as_of_date','issuance_near_per_day','burn_near_per_day','price_usd','fee_rate','capture_rate','volume_usd_per_day','breakeven_volume_multiple','net_inflation_rate_at_current_volume'];return{cols:c.map(k=>k==='capture_rate'?'share_of_fees':k),rows:[c.map(k=>s[k])]}}},
+   'net-issuance--model':{asOf:LC.windows.feesTo,sql:`-- The model's starting point: the break-even scenario for today's issuance at the share of fees
+-- NEAR's wallets received
+${TH.modelSql}`,
+    rows:()=>{const s=scen('current','measured'),c=Object.keys(s);return{cols:c,rows:[c.map(k=>s[k])]}}},
    'treasury-share--receivers':{sql:`-- Every day on which treasury.near sent 1M NEAR or more to one account
 select date_day, counterparty_id as receiver, count(*) as transfers, sum(-amount_token) as near_paid
 from gold.fct_wallet_transfers
@@ -2870,7 +2875,7 @@ left join cn using (d)
 group by 1
 order by 1;`,
     rows:()=>({cols:['month','bitwise_etf','cnear_pools','everything_else'],rows:SUP.SM.m.map((m,i)=>[m,SUP.SM.etf[i],SUP.SM.cnear[i],SUP.SM.other[i]])})},
-   'burn--where-it-went':{asOf:FEES,sql:`-- The 30 days to the newest settled day. NEAR created less NEAR burned as gas is what total supply grew by;
+   'burn--where-it-went':{asOf:DN.date_day,sql:`-- The 30 days to the newest full day. NEAR created less NEAR burned as gas is what total supply grew by;
 -- less the NEAR the revenue wallets received and hold, it is the new NEAR outside those wallets.
 select minted_30d_near as created,
        -burn_30d_near as burned_as_gas,
@@ -2878,13 +2883,13 @@ select minted_30d_near as created,
        -revenue_inflow_30d_near as received_and_held,
        net_issuance_30d_near as left_outside_the_wallets
 from gold.fct_net_dilution_daily
-where date_day = date '${FEES}';`,
+where date_day = date '${DN.date_day}';`,
     rows:()=>({cols:['created','burned_as_gas','supply_grew_by','received_and_held','left_outside_the_wallets'],rows:[[DN.minted_30d_near,-DN.burn_30d_near,SUP.grew,-DN.revenue_inflow_30d_near,DN.net_issuance_30d_near]]})},
-   'net-issuance--levers':{asOf:FEES,sql:`-- Why the yearly rate of new NEAR, after burn and what the revenue wallets receive, fell between the last
--- 30-day window before issuance was halved and the newest settled window: the part from the cut, and the
+   'net-issuance--levers':{asOf:DN.date_day,sql:`-- Why the yearly rate of new NEAR, after burn and what the revenue wallets receive, fell between the last
+-- 30-day window before issuance was halved and the newest window: the part from the cut, and the
 -- part from burn and receipts taking more
-with a as (select * from gold.fct_net_dilution_daily where date_day = date '${SUP.lev?SUP.lev.from:FEES}'),
-     b as (select * from gold.fct_net_dilution_daily where date_day = date '${FEES}')
+with a as (select * from gold.fct_net_dilution_daily where date_day = date '${SUP.lev?SUP.lev.from:DN.date_day}'),
+     b as (select * from gold.fct_net_dilution_daily where date_day = date '${DN.date_day}')
 select 1 as step, 'after burn and receipts, before the cut' as what, a.net_inflation_rate as points from a
 union all
 select 2, 'issuance halved', b.gross_inflation_rate - a.gross_inflation_rate from a, b
@@ -3196,9 +3201,9 @@ order by diff_pct desc;`,
   const A=id=>ANALYSES.find(x=>x.id===id),C=(id,cid)=>{const a=A(id);return cid?a.charts.find(x=>x.id===cid):a};
   const DY=LC.daily,ID=LC.intentsDaily,MD=MO.marketDaily,OD=MO.oneclickDaily,CD=MO.channelDaily,IN=MO.inflowDaily,WD=MO.walletDaily,UD=MO.usageDaily,SD=MO.signerDaily,LD=MO.lstDaily;
   const END=LC.asOf,FEES=LC.windows.fees;
-  /* The days after the settled day are kept apart in the data (LC.soft), so that no headline figure reads them.
-     The charts that run to the newest day append them here; where a figure can still be revised, the chart is
-     given the settled day and marks what comes after it. */
+  /* The days of fees and multiples after the settled day are kept apart in the data (LC.soft). The charts that run
+     to the newest day append them here and are given the settled day, so they mark what comes after it; a figure
+     in words that reads those days is marked too (SOFT). */
   const SF=LC.soft||{},withTail=(a,k,col)=>a.concat((SF[k]&&SF[k][col])||[]);
   const from=(d,day)=>Math.max(0,d.findIndex(x=>x>=day)),firstVal=a=>Math.max(0,a.findIndex(v=>v!=null));
   const ratio=(num,den)=>ix=>{let n=0,m=0;for(const i of ix){n+=num[i]||0;m+=den[i]||0}return m?n/m:null};
@@ -3279,7 +3284,7 @@ left join paid on paid.date_day = s.date_day
 where ${span(g,x,'s.date_day',to)}
 group by 1
 order by 1;`,{start:'month'});
-  set('issuance-share','share',g=>{const r=rollUp(withTail(DL.d.slice(offFrom),'dilution','d'),[{name:"Received by NEAR's wallets",values:withTail(DL.recv.slice(offFrom),'dilution','recv'),how:'last',color:'#00a874'},{name:'Burned',values:withTail(DL.burnt.slice(offFrom),'dilution','burnt'),how:'last',color:'#3f6fe8'}],g,{partial:true});return{type:'stack',...r,settled:FEES,marks:SHARE.marks,yFmt:v=>fmt.pct(v,0),tipFmt:v=>fmt.pct(v,1),height:300}},
+  set('issuance-share','share',g=>{const r=rollUp(DL.d.slice(offFrom),[{name:"Received by NEAR's wallets",values:DL.recv.slice(offFrom),how:'last',color:'#00a874'},{name:'Burned',values:DL.burnt.slice(offFrom),how:'last',color:'#3f6fe8'}],g,{partial:true});return{type:'stack',...r,marks:SHARE.marks,yFmt:v=>fmt.pct(v,0),tipFmt:v=>fmt.pct(v,1),height:300}},
     one('fct_net_dilution_daily',[['last(revenue_inflow_30d_near / minted_30d_near order by date_day)','received_share'],['last(burn_30d_near / minted_30d_near order by date_day)','burned_share']],{end:END}),{start:'month',read:SHARE.read});
   set('wallet-use',null,g=>{const r=rollUp(WD.d,WALLETS.filter(([acc])=>WD.by[acc]).map(([acc,name,color])=>({name,values:WD.by[acc].map(v=>v||0),how:'last',color})),g,{partial:true});return{type:'stack',...r,marks:HELD.marks,yFmt:v=>fmt.compact(v,0),tipFmt:v=>fmt.compact(v,2)+' NEAR',height:320,zoom:long(r.x)}},
     (g,x,to)=>`select ${per(g)} as ${g}, account_id,\n       last(balance_near order by date_day) as balance_near\nfrom gold.fct_wallet_balance_daily\nwhere account_id in (select distinct account_id from gold.fct_revenue_inflows_daily)\n  and ${span(g,x,'date_day',END)}\ngroup by 1, 2\norder by 1, 2;`,{read:HELD.read});
@@ -3315,7 +3320,7 @@ order by 1;`,{steps:['week','month'],start:'month'});
   set('treasury-share','split',g=>{const r=rollUp(pdD,[{name:'To validators and their delegators',values:pdS,how:'sum',color:'#5f7a8a'},{name:'To treasury.near',values:pdT,how:'sum',color:'#d97f2e'}],g);return{type:'stack',...r,marks:SUP.cutMark,yFmt:v=>fmt.compact(v,0),tipFmt:v=>fmt.compact(v,2)+' NEAR',height:300,zoom:long(r.x)}},
     one('fct_supply_daily',[['sum(minted_near - treasury_reward_near)','to_stakers'],['sum(treasury_reward_near)','to_treasury']]),{steps:['week','month'],start:'month'});
   const YD=SUP.Y;
-  set('holder-return','yield',g=>{const r=rollUp(withTail(YD.d,'yields','d'),[{name:'Before pool fees',values:withTail(YD.before_fees,'yields','before_fees'),how:'last',color:'#5f7a8a',label:'Before fees'},{name:'Liquid staking paid',values:withTail(YD.liquid,'yields','liquid'),how:'last',color:'#00a874',label:'Paid'},{name:'Issuance',values:withTail(YD.issuance,'yields','issuance'),how:'last',color:'#d97f2e',label:'Issuance'}],g,{partial:true});return{type:'line',...r,endLabels:true,marks:SUP.cutMark,yFmt:v=>fmt.pct(v,0),tipFmt:v=>fmt.pct(v,2),height:330}},
+  set('holder-return','yield',g=>{const r=rollUp(YD.d,[{name:'Before pool fees',values:YD.before_fees,how:'last',color:'#5f7a8a',label:'Before fees'},{name:'Liquid staking paid',values:YD.liquid,how:'last',color:'#00a874',label:'Paid'},{name:'Issuance',values:YD.issuance,how:'last',color:'#d97f2e',label:'Issuance'}],g,{partial:true});return{type:'line',...r,endLabels:true,marks:SUP.cutMark,yFmt:v=>fmt.pct(v,0),tipFmt:v=>fmt.pct(v,2),height:330}},
     (g,x,to)=>`-- Liquid staking paid: the growth of NEAR per token over 90 days, as a yearly rate, for stNEAR and rNEAR,
 -- weighted by the NEAR each has staked. A reading shows the first block of its day, so it is dated to the
 -- day before. All three rates are the growth over their window times 365 over its days.
@@ -3536,6 +3541,20 @@ const FIG_RE=/(\$\d[\d,]*(?:\.\d+)?[KMBT]?|(?<![\w.])\d[\d,]*(?:\.\d+)?(?:%|×| 
 /* A day and its month never part across a line, which matters most in justified text */
 const DATE_RE=/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b/g;
 const figHtml=p=>p.replace(FIG_RE,'<b class="n">$1</b>').replace(DATE_RE,'$1&nbsp;$2');
+/* REVISABLE FIGURES. A figure worked out from Intents fees after the settled day carries SOFT in front of it (softIf).
+   Once it is on the page it gets the dashed underline the home page's hero uses, with words for a screen reader, and
+   the page's header line says what the underline means. A figure figHtml set in bold is underlined whole, its sign too. */
+const SOFT_FIG=/^[+−-]?\$?\d[\d,]*(?:\.\d+)?(?:[KMBT]\b|%|×| ?bps\b)?/;
+const softMark=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.data.includes(SOFT)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}),found=[];
+  while(w.nextNode())found.push(w.currentNode);
+  for(const t of found){let at;
+    while((at=t.data.lastIndexOf(SOFT))>=0){const rest=t.data.slice(at+1),m=rest.match(SOFT_FIG),next=t.nextSibling,box=document.createElement('span');
+      if(t.parentNode.closest('svg')){t.data=t.data.slice(0,at)+rest;continue}
+      if(m){t.data=t.data.slice(0,at);box.textContent=m[0];t.after(box);if(rest.length>m[0].length)box.after(rest.slice(m[0].length))}
+      else if(/^[+−-]?$/.test(rest)&&next&&next.nodeType===1&&next.classList.contains('n')){t.data=t.data.slice(0,at);t.after(box);if(rest)box.append(rest);box.append(next)}
+      else{t.data=t.data.slice(0,at)+rest;continue}
+      box.className='soft-n';box.insertAdjacentHTML('beforeend','<span class="sx-vh"> (can still be revised)</span>')}}};
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1)softMark(n);else if(n.nodeType===3&&n.data.includes(SOFT)&&n.parentNode)softMark(n.parentNode)}}).observe(main,{childList:true,subtree:true});
 /* TERMS IN A READING. A term a public reader may not know is marked where a reading first uses it, and explained on
    hover or focus. The words are fixed and hold no figure that moves. A subject's own terms, which the line at the top
    of its page already explains, are not marked on that page. */
@@ -4108,7 +4127,7 @@ const gaugesOf=id=>{
 const caseOf=id=>{const mine=TH.scorecard.filter(c=>{const at=CLAIM_AT[c.claim_id]||'';if(at===`s-${id}`)return true;const a=ANALYSES.find(x=>x.id===at);return!!a&&a.subject===id});return{for:mine.filter(c=>c.stands==='for').length,against:mine.filter(c=>c.stands==='against').length,open:mine.filter(c=>c.stands==='open').length,all:mine.length}};
 /* Key numbers a gauge already states in other words or over a newer window: they are not repeated under the band */
 const KP_COVERED={intents:['Volume, 30 days'],revenue:['New NEAR received or burned','NEAR held',"On NEAR's page, not received"],quality:['Differences']};
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const esc=s=>String(s).replace(/\u2060/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const gaugeHtml=(g,i)=>`<div class="gz-i" data-g="${i}"><div class="gz-w"><p class="gz-t">${g.to?`<a href="#${g.to}">${g.t}</a>`:g.t}</p><span class="gz-v">${g.v}</span><p class="gz-s">${g.s}</p></div>${g.parts
   ?`<div class="gz-f"><div class="gz-bar" role="img" aria-label="${esc(g.parts.map(p=>`${p[0]}: ${p[1]}`).join(', '))}">${g.parts.filter(p=>p[1]>0).map(p=>`<i style="flex:${p[1]};background:${p[2]}"></i>`).join('')}</div><div class="gz-key">${g.parts.filter(p=>p[1]>0).map(p=>`<span><i style="background:${p[2]}"></i>${p[0]} ${fmt.int(p[1])}</span>`).join('')}</div></div>`
   :`<div class="gz-f"><div class="gz-c" role="img" aria-label="${esc(`${g.t}: ${g.v}, ${g.s}. ${g.y.length} points, ${g.ends[0]} to ${g.ends[1]}.`)}"></div><div class="gz-e"><span>${g.ends[0]}</span><span>${g.ends[1]}</span></div></div>`}</div>`;
@@ -4147,7 +4166,7 @@ const mountReading=s=>{const gs=gaugesOf(s.id);main.querySelectorAll('.gz-i').fo
    data is collected every night on its own branch, but this site is kept on one snapshot, as it is while the entry
    is judged. Set both to false when the site follows the nightly run. */
 const ON_HOLD=false,STAYS_PUT=false;
-const ASOF_LINE=`Data through ${fmt.date(LC.asOf)}. Fees and revenue are final to ${dm(LC.windows.fees)}. NEAR's dashboard was last read on ${dm(LC.windows.duneRead)}.${ON_HOLD?' This is a fixed snapshot: daily collection is on hold for now.':STAYS_PUT?' This page stays on this snapshot while the entry is judged; newer days are collected every night.':''}`;
+const ASOF_LINE=`Data through ${fmt.date(LC.asOf)}. Intents fees are final to ${dm(LC.windows.fees)}${FEE_SOFT?'<span class="soft-say">; a figure with a dashed underline uses later fees, which can still be revised</span>':''}. NEAR's dashboard was last read on ${dm(LC.windows.duneRead)}.${ON_HOLD?' This is a fixed snapshot: daily collection is on hold for now.':STAYS_PUT?' This page stays on this snapshot while the entry is judged; newer days are collected every night.':''}`;
 /* The terms a reader needs before the first chart of a subject, one entry each, in fixed words that hold no figure that moves.
    `t` is the entries as [term, meaning]; `note` is a sentence that holds for every figure on the page. */
 const TERMS={
@@ -4236,13 +4255,13 @@ const V={
   const next=planned.filter(a=>!HOME_HIDDEN.includes(a.subject));
   /* The case so far is the warehouse's scorecard (gold.fct_thesis_scorecard), drawn by czSection and wired by czWire */
   const caseHtml=czSection(csTested());
-  /* The hero reads the newest full day (LC.hero), where the rest of the page waits for the settled day: new NEAR at
-     each day's price and what the revenue wallets received are final once a day has ended. NEAR's share of fees and the
+  /* The hero reads the newest full day (LC.hero), as the subject pages do, while the scorecard waits for the settled
+     day: new NEAR at each day's price and what the revenue wallets received are final once a day has ended. NEAR's share of fees and the
      volume to break even rest on Intents fees, which can still be revised after the settled day, so a figure that reads
      those days is drawn with a dashed underline and the panel says why. */
   const HN=LC.hero,HX=HN.dilution,hDay=HN.day,hSettled=HN.settled;
   const hIss=HX.minted_30d_usd,hRec=HX.revenue_inflow_30d_usd,hClosed=hRec>=hIss,hBar=Math.min(100,100*hRec/hIss).toFixed(1);
-  /* The offset's two parts in points, rounded so that they add up to the headline as shown, as SHARE does on the settled day */
+  /* The offset's two parts in points, rounded so that they add up to the headline as shown, as SHARE does */
   const hT=Math.round(HX.offset_share*1000)/10,hR=Math.round(HX.revenue_inflow_30d_near/HX.minted_30d_near*1000)/10,hB=Math.round((hT-hR)*10)/10;
   const hGrow=HX.gross_inflation_rate*(1-HX.burn_30d_near/HX.minted_30d_near),hMult=(HX.minted_30d_near-HX.burn_30d_near)/HX.revenue_inflow_30d_near;
   const sc0=HN.breakEven.current,sc1=HN.breakEven.hsp029_end_state,hFS=HN.feeShare,hSoft={be:sc0.as_of_date>hSettled,fs:hFS.now.soft>0};
@@ -4781,7 +4800,7 @@ function openFind(){
   const box=document.createElement('div');box.className='cmdk';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Find a question');
   box.innerHTML=`<div class="cmdk-box"><input id="find-in" placeholder="Try fees, treasury or SwapKit" aria-label="Search"><ul></ul></div>`;document.body.append(box);
   const input=box.querySelector('input'),ul=box.querySelector('ul');let items=[],on=0;
-  const idx=()=>[...SUBJECTS.map(s=>({t:s.name,h:'Subject',go:'s-'+s.id,x:s.blurb})),{t:'The thesis',h:'Page',go:'thesis',x:'the long case verdict rating hold claims evidence for against limits break-even arithmetic'},{t:'Library',h:'Page',go:'library',x:'all questions index'},{t:'Where the data comes from',h:'Page',go:'sources',x:'sources lineage logos map provenance'},{t:'About NEAR Hub',h:'Page',go:'about',x:'author who method how claims are chosen updates contact disclosure advice'},...ANALYSES.map(a=>({t:a.f||a.q,h:subj(a.subject).short,go:a.id,x:(a.charts?a.charts.map(c=>c.label+' '+c.form).join(' ')+' ':'')+a.q+' '+a.table+' '+(a.read||'')}))];
+  const idx=()=>[...SUBJECTS.map(s=>({t:s.name,h:'Subject',go:'s-'+s.id,x:s.blurb})),{t:'The thesis',h:'Page',go:'thesis',x:'the long case verdict rating hold claims evidence for against limits break-even arithmetic'},{t:'Library',h:'Page',go:'library',x:'all questions index'},{t:'Where the data comes from',h:'Page',go:'sources',x:'sources lineage logos map provenance'},{t:'About NEAR Hub',h:'Page',go:'about',x:'author who method how claims are chosen updates contact disclosure advice'},...ANALYSES.map(a=>({t:(a.f||a.q).replace(/\u2060/g,''),h:subj(a.subject).short,go:a.id,x:(a.charts?a.charts.map(c=>c.label+' '+c.form).join(' ')+' ':'')+a.q+' '+a.table+' '+(a.read||'')}))];
   const close=()=>{box.remove();prev&&prev.focus&&prev.focus()};
   const paint=()=>{const q=input.value.toLowerCase().trim();items=idx().filter(i=>!q||(i.t+' '+i.h+' '+i.x).toLowerCase().includes(q)).slice(0,9);on=Math.min(on,Math.max(0,items.length-1));ul.innerHTML=items.length?items.map((it,i)=>`<li><button class="${i===on?'on':''}" data-i="${i}"><span>${it.t}</span><small>${it.h}</small></button></li>`).join(''):'<li style="padding:10px;color:var(--mute);font-size:14px">Nothing matches. Try a broader word, such as fees.</li>'};
   const go=i=>{const it=items[i];if(!it)return;close();openRoute(it.go)};

@@ -6,8 +6,13 @@
 -- No measurement is scored twice: where the old set held several claims on one number, one is kept. A claim about
 -- Intents reads three complete months together, because revenue is swept in lumps and one month can sit far from
 -- the trend.
-with settled as (
-    select max(date_day) as d from {{ ref('fct_intents_daily') }} where not is_fee_revenue_provisional
+
+-- The newest full day, as the site's pages take it: the newest day with a 30-day reading of issuance in dollars. Issuance,
+-- burn and what the revenue wallets received are final once a day has ended, so the offsets test does not wait for
+-- Intents fees to settle.
+with full_day as (
+    select max(date_day) as d from {{ ref('fct_net_dilution_daily') }}
+    where minted_30d_usd is not null and date_day <= (select max(date_day) from {{ ref('fct_supply_daily') }})
 ),
 
 months as (
@@ -70,7 +75,7 @@ offset_90d as (
     select
         n.date_day > s.d - 90 as is_newest,
         sum(n.burn_30d_near + n.revenue_inflow_30d_near) / sum(n.minted_30d_near) as offset_share
-    from {{ ref('fct_net_dilution_daily') }} n, settled s
+    from {{ ref('fct_net_dilution_daily') }} n, full_day s
     where n.date_day in (s.d, s.d - 30, s.d - 60, s.d - 90, s.d - 120, s.d - 150)
     group by 1
 ),
@@ -203,7 +208,7 @@ measured as (
     from {{ ref('fct_etf_absorption_daily') }}
 
     union all
-    select 'offsets_are_rising', a.offset_share - b.offset_share, (select d from settled)
+    select 'offsets_are_rising', a.offset_share - b.offset_share, (select d from full_day)
     from offset_90d a join offset_90d b on a.is_newest and not b.is_newest
 
     union all

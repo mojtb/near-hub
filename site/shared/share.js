@@ -177,7 +177,7 @@
 
   /* Which chart a share icon stands for: the chosen tab, the stacked figure it sits under, or both charts of a pair */
   const chartsOf = (a, cid) => (!a.charts ? [a] : a.layout === 'tabs' ? [curChart(a)] : a.layout === 'stack' ? [a.charts.find((x) => x.id === cid) || a.charts[0]] : a.charts);
-  const plainText = (h) => { const d = document.createElement('div'); d.innerHTML = String(h); return d.textContent.replace(/\s+/g, ' ').trim(); };
+  const plainText = (h) => { const d = document.createElement('div'); d.innerHTML = String(h).replace(/\u2060/g, ''); return d.textContent.replace(/\s+/g, ' ').trim(); };
   /* The figures a text shows, each with its decimals and scale, so a rounded figure can be matched to an exact one */
   const MULT = { k: 1e3, m: 1e6, b: 1e9, bn: 1e9, thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 };
   const figures = (s) => [...String(s).matchAll(/(\d[\d,]*(?:\.\d+)?)(%|bn\b|[kKmMbB]\b|\s?(?:trillion|billion|million|thousand)\b)?/g)].map((m) => {
@@ -234,7 +234,7 @@
     const ans = Array.isArray(a.ans) && a.ans[0] ? a.ans : null;
     return `<div class="shc-bg"></div><div class="shc-grain"></div>
       <header class="shc-top"><span class="shc-brand">${mark(26)}<span><span class="q">NEAR</span> Hub</span></span><span class="shc-subj"><i></i>${esc(s.short || s.name)}</span></header>
-      ${bare ? '' : `<div class="shc-t"><div class="shc-tx"><p class="shc-q">${esc(a.q)}</p><h2 class="shc-f">${readHtml(String(a.f).replace(/[\s:;,]+$/, ''))}</h2></div>${ans ? `<div class="shc-k"><b>${esc(plainText(ans[0]))}</b><span>${esc(plainText(ans[1] || ''))}</span></div>` : ''}</div>`}
+      ${bare ? '' : `<div class="shc-t"><div class="shc-tx"><p class="shc-q">${esc(a.q)}</p><h2 class="shc-f">${readHtml(String(a.f).replace(/\u2060/g, '').replace(/[\s:;,]+$/, ''))}</h2></div>${ans ? `<div class="shc-k"><b>${esc(plainText(ans[0]))}</b><span>${esc(plainText(ans[1] || ''))}</span></div>` : ''}</div>`}
       <div class="shc-p"><div class="shc-lg">${label ? `<span class="shc-cl">${bare ? esc(label).replace(/\?$/, '<span class="qm">?</span>') : esc(label)}</span>` : ''}<span class="shc-nt"></span><span class="shc-keys"></span></div>
         <span class="shc-y">${esc(one ? ax.y : '')}</span><div class="shc-body${list.length > 1 ? ' pair' : ''}"></div><span class="shc-y2">${esc(one ? ax.y2 : '')}</span><div class="shc-x">${esc(one ? ax.x : '')}</div></div>
       <footer class="shc-foot"><span class="shc-date">${span ? `<i></i>${esc(span)}` : through ? `<i></i>Data to ${dayName(through)}` : ''}</span><span class="shc-url">nearhub.tech<u>${esc(link)}</u></span></footer>`;
@@ -582,7 +582,7 @@
   const busy = (on) => { dlg.querySelector('#shs-busy').classList.toggle('on', on); dlg.querySelectorAll('[data-shs="download"],[data-shs="copy"],[data-shs="share"],[data-shs="x"]').forEach((b) => { b.disabled = on; }); };
   const fileName = () => `nearhub-${state.a.id}${state.list.length === 1 && state.list[0] !== state.a ? '-' + state.list[0].id : ''}-${state.format}${state.words === 'chart' ? '-chart' : ''}.png`;
   const pageLink = () => 'https://nearhub.tech' + addressOf(state.a, state.list[0] === state.a ? '' : state.list[0].id);
-  const plain = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent.replace(/\s+/g, ' ').trim(); };
+  const plain = (html) => { const d = document.createElement('div'); d.innerHTML = String(html).replace(/\u2060/g, ''); return d.textContent.replace(/\s+/g, ' ').trim(); };
   /* The words that go with the picture: the finding, or with a bare chart its name */
   const postText = () => (state.words === 'chart' ? (state.list.length === 1 && state.list[0] !== state.a ? `${state.a.q} ${state.list[0].label}` : state.a.q) : plain(readHtml(state.a.f)));
   const flash = (b, label) => {
