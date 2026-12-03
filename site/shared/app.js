@@ -5,6 +5,9 @@ const m0=model(),m16=model({rate:.016});
 /* The thesis models, read by the home page: the claim scorecard, the 30-day dilution figures on the newest settled
    day, the break-even scenarios and Intents revenue by month */
 const TH=LC.thesis,DN=TH.dilutionNow;
+/* The home page's hero and the case under it read the newest full day instead (LC.hero). Among their figures, those
+   worked out from Intents fees read days that can still be revised once they run past the settled day, and are marked. */
+const HERO=LC.hero,heroSoft=d=>d>HERO.settled,heroSoftNote=()=>`Figures with a dashed underline use fees from after ${dm(HERO.settled)}, which can still be revised.`;
 /* The issuance rate HSP-029 would ramp to, as the proposal states it: every page prints it from here */
 const CAP16=fmt.pct(LC.more.governance.cap.target,1);
 const scen=(s,c)=>TH.scenarios.find(r=>r.scenario_id===s&&r.capture_case===c);
@@ -3735,27 +3738,30 @@ const czVd=p=>{const n=p.n,f=p.nFor;
   if(f===n)return n===1?'The one result supports it':n===2?'Both results support it':`All ${n} results support it`;
   if(!f)return n===1?'The one result counts against it':n===2?'Both results count against it':`All ${n} results count against it`;
   return `${f} of ${n} results ${f===1?'supports':'support'} it`};
-/* The answer, in sentences built from the figures the pages print: the verdict first, then what it rests on and how
-   far away it is at the measured pace. Each clause has a wording for the opposite state, so the paragraph stays true
-   when the data moves: the gap closed (no years), volume not growing (no years), a multiple at or under 1. */
-const czVerdict=P=>{const s=[],off=DN.offset_share,closed=off>=1,x0=scen('current','measured'),x1=scen('hsp029_end_state','measured');
+/* The answer, in sentences built from the hero's figures on the newest full day: the verdict first, then what it rests
+   on and how far away it is at the measured pace. Each clause has a wording for the opposite state, so the paragraph
+   stays true when the data moves: the gap closed (no years), volume not growing (no years), a multiple at or under 1.
+   The multiples and the years rest on fees; when those run past the settled day, `sf` marks the figure for czAnswer
+   (a word joiner before it, which czAnswer turns into the dashed underline) and `s.soft` says a note is owed. */
+const czVerdict=P=>{const s=[],X=HERO.dilution,off=X.offset_share,closed=off>=1,x0=HERO.breakEven.current,x1=HERO.breakEven.hsp029_end_state;
+  const sf=v=>{if(x0&&heroSoft(x0.as_of_date)){s.soft=true;return '\u2060'+v}return v};
   const m0=x0?x0.breakeven_volume_multiple:null,m1=x1?x1.breakeven_volume_multiple:null,cut=`the cut of issuance to ${fmt.pct(GOV.capEnd,1)}, ${GOV.cutLive?'whose ramp has begun':'voted and not in force'}`;
   s.push(`<b>${closed?'The gap has closed.':'Not yet.'}</b> The long case needs the fees NEAR's revenue wallets receive and the gas burned to match the new NEAR the chain creates.`);
   s.push(closed?`Today they offset all of it: ${fmt.pct(off,1)}.`:`Today they offset ${fmt.pct(off,1)} of it.`);
-  if(!closed&&m0!=null)s.push(m0>1?`To match it, Intents volume has to be ${m0.toFixed(1)}× today's${m1==null?'':m1>1?`, or ${m1.toFixed(1)}× after ${cut}`:`, and today's volume would do after ${cut}`}.`
+  if(!closed&&m0!=null)s.push(m0>1?`To match it, Intents volume has to be ${sf(m0.toFixed(1)+'×')} today's${m1==null?'':m1>1?`, or ${sf(m1.toFixed(1)+'×')} after ${cut}`:`, and today's volume would do after ${cut}`}.`
     :`At the ${dm(x0.as_of_date)} price and NEAR's share of fees, today's Intents volume would already match it.`);
-  if(HZ){const g=HZ.growth,down=VOL30!=null&&VOL30<0,y=r=>r&&r.years_to_breakeven!=null?r.years_to_breakeven.toFixed(1):null;
+  if(x0&&HERO.growth!=null){const g=HERO.growth,down=VOL30!=null&&VOL30<0,y=r=>r&&r.years_to_breakeven!=null?sf(r.years_to_breakeven.toFixed(1)):null;
     const recent=VOL30==null?'':`, ${(g>0)===!down?'and':'though'} its newest 30 days are ${fmt.pct(Math.abs(VOL30),0)} ${down?'below':'above'} the 30 before`;
     const grew=`Volume ${g>0?`grew ${fmt.pct(g,0)}`:g<0?`fell ${fmt.pct(-g,0)}`:'did not grow'} over the last year${recent}`;
     if(closed||m0==null||m0<=1)s.push(grew+'.');
     else if(g<=0)s.push(`${grew}. At the yearly pace volume is not growing, so the gap does not close.`);
-    else if(y(HZ.m0))s.push(`${grew}. At the yearly pace, with the price and NEAR's share of fees unchanged, matching it is about ${y(HZ.m0)} years away${m1!=null&&m1>1&&y(HZ.m1)?`, or ${y(HZ.m1)} after the cut`:m1!=null&&m1<=1?', or as soon as the cut is in force':''}. That is arithmetic, not a forecast.`)}
+    else if(x0.years_to_breakeven!=null)s.push(`${grew}. At the yearly pace, with the price and NEAR's share of fees unchanged, matching it is about ${y(x0)} years away${m1!=null&&m1>1&&x1.years_to_breakeven!=null?`, or ${y(x1)} after the cut`:m1!=null&&m1<=1?', or as soon as the cut is in force':''}. That is arithmetic, not a forecast.`)}
   s.push('The count of results is not a vote: they do not weigh the same.');
   return s};
 /* The objection a staker raises first: new NEAR is paid to stakers, so it dilutes only NEAR that is not staked. The
    staked share is the mean over the same 30 days as the yields, so it can differ by a point from the newest epoch's. */
-const czStake=()=>{const k=DN.staked_share,n=DN.nominal_staking_yield_rate,r=DN.real_staking_yield_rate;if(k==null||n==null||r==null)return '';
-  return `New NEAR is paid mostly to stakers: over the 30 days to ${dm(DN.date_day)}, ${fmt.pct(k,0)} of supply was staked and earned ${fmt.pct(n,1)} a year before pools' fees, ${r>0?`${fmt.pct(r,1)} after dilution, so the dilution falls on NEAR that is not staked`:'which does not keep up with dilution, so stakers lose share too'}.`};
+const czStake=()=>{const X=HERO.dilution,k=X.staked_share,n=X.nominal_staking_yield_rate,r=X.real_staking_yield_rate;if(k==null||n==null||r==null)return '';
+  return `New NEAR is paid mostly to stakers: over the 30 days to ${dm(X.date_day)}, ${fmt.pct(k,0)} of supply was staked and earned ${fmt.pct(n,1)} a year before pools' fees, ${r>0?`${fmt.pct(r,1)} after dilution, so the dilution falls on NEAR that is not staked`:'which does not keep up with dilution, so stakers lose share too'}.`};
 /* Where the case stands, in sentences that stay grammatical for any outcome */
 const czLede=P=>{
   const links=P.filter(p=>p.no),others=P.filter(p=>!p.no),full=links.filter(p=>p.nFor===p.n),hit=links.filter(p=>p.nFor<p.n),nL=links.length;
@@ -3871,8 +3877,8 @@ const czRow=c=>{const note=CLAIM_NOTE[c.claim_id]?czTry(CLAIM_NOTE[c.claim_id],c
 /* The answer in three parts: the verdict and what the case needs, the arithmetic with its figures set in ink, and
    the two cautions on how to read it */
 const czAnswer=P=>{const s=czVerdict(P),ARI=' That is arithmetic, not a forecast.',tail=[];
-  const body=s.slice(1,-1).map(x=>x.includes(ARI)?(tail.push(ARI.trim()),x.replace(ARI,'')):x);tail.push(lastOf(s));
-  const figs=t=>figHtml(t).replace(/(?<![\w.>])(\d+\.\d+)(?= years| after the cut)/g,'<b class="n">$1</b>');
+  const body=s.slice(1,-1).map(x=>x.includes(ARI)?(tail.push(ARI.trim()),x.replace(ARI,'')):x);if(s.soft)tail.push(heroSoftNote());tail.push(lastOf(s));
+  const figs=t=>figHtml(t).replace(/(?<![\w.>])(\d+\.\d+)(?= years| after the cut)/g,'<b class="n">$1</b>').replace(/\u2060<b class="n">/g,'<b class="n soft">').replace(/\u2060/g,'');
   return `<p class="czv-a">${s[0]}</p>${body.length?`<p class="czv-b">${figs(body.join(' '))}</p>`:''}<p class="czv-c">${tail.join(' ')}</p>`};
 /* A side note opens on its own claim, set in ink: the words up to its first colon, or else its first sentence */
 const czNote=(t,plain)=>{if(!t)return '';if(plain)return `<p>${t}</p>`;const c=t.indexOf(': '),d=t.indexOf('. '),k=c>0&&(d<0||c<d)?c+1:d>=0?d+1:t.length;return `<p><b>${t.slice(0,k)}</b>${t.slice(k)}</p>`};
@@ -4265,7 +4271,7 @@ const V={
           <a class="stat" href="#revenue-drivers"${softA(hSoft.fs)}>${softB(hSoft.fs,fmt.pct(hFS.now.share,1))}<span><strong>NEAR's share of fees</strong>of the fees on Intents received by NEAR's wallets over ${qShort(hFS.now)}, against ${fmt.pct(hFS.then.share,1)} over ${qShort(hFS.then)}</span></a>
           <a class="stat" href="#net-issuance--scenarios"${softA(hSoft.be)}>${softB(hSoft.be,sc0.breakeven_volume_multiple.toFixed(1)+'×')}<span><strong>Volume to break even</strong>${sc0.breakeven_volume_multiple<=1?"today's Intents volume already covers issuance":"today's Intents volume for the wallets to receive as much NEAR as is created"} at the ${dm(sc0.as_of_date)} price; ${hMult.toFixed(1)}× on the NEAR the wallets received over the 30 days; ${sc1.breakeven_volume_multiple.toFixed(1)}× after the cut to ${fmt.pct(GOV.capEnd,1)}${GOV.cutLive?', where the ramp ends':', voted and not in force'}</span></a>
         </div>
-        ${hSoft.be||hSoft.fs?`<p class="hfig-soft" id="hfig-soft">Figures with a dashed underline use fees from after ${dm(hSettled)}, which can still be revised.</p>`:''}
+        ${hSoft.be||hSoft.fs?`<p class="hfig-soft" id="hfig-soft">${heroSoftNote()}</p>`:''}
         <button type="button" class="hfig-sc" data-go="case"><span class="sc-bar" aria-hidden="true"><i class="sc-for" style="flex:${hFor}"></i><i class="sc-con" style="flex:${hAgainst}"></i></span><span class="sc-t">On the scorecard, <b>${hFor}</b> ${hFor===1?'result supports':'results support'} the long case and <b>${hAgainst}</b> ${hAgainst===1?'counts':'count'} against it</span>${svg('<path d="M12 5v14M6 13l6 6 6-6"/>',16)}</button>
       </aside>
     </div>

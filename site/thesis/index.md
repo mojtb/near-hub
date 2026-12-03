@@ -4,41 +4,41 @@ _The text of the site's thesis page, nearhub.tech/thesis/, written by `make thes
 
 ## The verdict
 
-**Not yet. The rating is Hold.** The long case needs the fees NEAR's revenue wallets receive and the gas burned to match the new NEAR the chain creates. Over the 30 days to 26 Nov 2026 they offset 19.0% of it, up from 17.3% in the 30 days before. To match it, Intents volume has to be 4.8× today's, or 3.1× once the voted cut of issuance to 1.6% is in force. Volume grew 21% over the last year, and its newest 30 days are 9% above the 30 before; at that pace, with the price and NEAR's share of fees unchanged, that is about 8.3 years away, or 6.0 after the cut. That is arithmetic, not a forecast: [How far away](#how-far-away) sets out the sums.
+**Not yet. The rating is Hold.** The long case needs the fees NEAR's revenue wallets receive and the gas burned to match the new NEAR the chain creates. Over the 30 days to 1 Dec 2026 they offset 18.8% of it, up from 17.1% in the 30 days before. To match it, Intents volume has to be 5.4× today's, or 3.5× once the voted cut of issuance to 1.6% is in force. Volume grew 19% over the last year, and its newest 30 days are 9% above the 30 before; at that pace, with the price and NEAR's share of fees unchanged, that is about 9.5 years away, or 7.0 after the cut. That is arithmetic, not a forecast: [How far away](#how-far-away) sets out the sums. The multiples and years use fees from after 26 Nov 2026, which can still be revised.
 
 **Why Hold.** The test that decides the case, whether revenue and burn match the new NEAR, fails, so the evidence does not support buying on the case today. 7 of the 9 tests of which way NEAR is moving support it, so it does not support selling either. This is the author's reading of the scorecard, not investment advice.
 
 ## The claim
 
-Over the 30 days to 26 Nov 2026, NEAR created 2.67M NEAR, which is 2.48% of supply a year. Gas burned and the NEAR its revenue wallets received came to 19.0% of that: 17.9% received and held by the wallets, 1.1% burned. **The long case is that this gap closes:** NEAR Intents keeps growing, NEAR keeps a larger share of the fees charged on it, and issuance falls to 1.6% a year. HSP-029, which sets that cut, has passed its vote but is not in force: validators must adopt it first, so 1.6% is a scenario, not a schedule.
+Over the 30 days to 1 Dec 2026, NEAR created 2.69M NEAR, which is 2.49% of supply a year. Gas burned and the NEAR its revenue wallets received came to 18.8% of that: 17.8% received and held by the wallets, 1.0% burned. **The long case is that this gap closes:** NEAR Intents keeps growing, NEAR keeps a larger share of the fees charged on it, and issuance falls to 1.6% a year. HSP-029, which sets that cut, has passed its vote but is not in force: validators must adopt it first, so 1.6% is a scenario, not a schedule.
 
 The revenue wallets are the three accounts revenue.near.org names: `1csfundsadmin.sputnik-dao.near` (1Click fee fund), `buybacks.multisignature.near` (Buyback wallet) and `fefundsadmin.sputnik-dao.near` (Front-end fee fund). Received means held in those accounts, not returned to holders: the data records no rule for what that NEAR is used for.
 
-Only the burned part leaves supply, so total supply grows 2.45% a year and the NEAR outside the revenue wallets 2.01%. New NEAR is paid mostly to stakers: 45% of supply is staked and earns 5.0% a year, 2.5% after dilution, so the dilution falls on NEAR that is not staked.
+Only the burned part leaves supply, so total supply grows 2.47% a year and the NEAR outside the revenue wallets 2.02%. New NEAR is paid mostly to stakers: 45% of supply is staked and earns 5.0% a year, 2.5% after dilution, so the dilution falls on NEAR that is not staked.
 
 The warehouse holds 19 claims the data can settle, each with a measurement and a bar: **12 support the long case and 7 count against it**. Of the 10 that test where NEAR stands today, 5 support it; of the 9 that test which way it is moving, 7 do. The count is not a vote: the claims do not weigh the same, and the one that decides the case, how far revenue is from covering issuance, is among those against. Five more cannot be settled yet.
 
 ## How far away
 
-Intents volume over the 30 days to 26 Nov 2026 was $4.47B, against $3.69B a year earlier. The years to break even at that pace, and at round ones:
+Intents volume over the 30 days to 1 Dec 2026 was $4.39B, against $3.68B a year earlier. The years to break even at that pace, and at round ones:
 
 | Growth of Intents volume a year | Years to break even, issuance as now | Years after the cut to 1.6% |
 |---|---|---|
-| +21%, as measured | 8.3 | 6.0 |
-| +25% | 7.1 | 5.1 |
-| +50% | 3.9 | 2.8 |
-| +100% (doubling) | 2.3 | 1.6 |
+| +19%, as measured | 9.5 | 7.0 |
+| +25% | 7.6 | 5.6 |
+| +50% | 4.2 | 3.1 |
+| +100% (doubling) | 2.4 | 1.8 |
 
 The break-even multiple turns on NEAR's share of the fees charged on Intents:
 
 | NEAR's share of fees | Multiple, issuance as now | Multiple, at 1.6% |
 |---|---|---|
-| 20.7%, as measured | 4.84× | 3.11× |
-| 50% | 2.01× | 1.29× |
-| 70% | 1.43× | 0.92× |
-| 100% | 1.00× | 0.64× |
+| 19.3%, as measured | 5.41× | 3.45× |
+| 50% | 2.09× | 1.33× |
+| 70% | 1.49× | 0.95× |
+| 100% | 1.05× | 0.67× |
 
-The multiples hold the price, the fee rate and NEAR's share of fees as measured, at NEAR's close of $3.04 on 26 Nov 2026. At the prices the wallets received over the 30 days, $3.47 a NEAR on average, today's multiple is 5.5×. Issuance is paid in NEAR and revenue is charged in dollars, so a higher price moves the break-even further away and a lower one brings it closer.
+The multiples hold the price, the fee rate and NEAR's share of fees as measured, at NEAR's close of $3.19 on 1 Dec 2026. At the prices the wallets received over the 30 days, $3.27 a NEAR on average, today's multiple is 5.6×. Issuance is paid in NEAR and revenue is charged in dollars, so a higher price moves the break-even further away and a lower one brings it closer. The multiples and years use fees from after 26 Nov 2026, which can still be revised.
 
 ## Evidence for
 
@@ -89,7 +89,7 @@ Three claims are kept as tripwires: the case weakens when one stops holding. One
 - **The revenue NEAR reports arrives on chain: what its wallets received is within 10% of its own monthly series.** It fails: 16.6% against a bar of at most 10%. So revenue here is what the wallets received on chain, not what NEAR reports, until a cause for the gap is published.
 - **The revenue wallets keep the NEAR they receive: under 5% of it has left.** It holds: 1.2% against a bar of at most 5%.
 
-Beyond those, two figures decide the case: the share of new NEAR the wallets receive or burn, 19.0% now, has to reach 100%, and the break-even multiple, 4.8× now, has to reach 1×.
+Beyond those, two figures decide the case: the share of new NEAR the wallets receive or burn, 18.8% now, has to reach 100%, and the break-even multiple, 5.4× now, has to reach 1×.
 
 ## What to watch
 

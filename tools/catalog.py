@@ -176,8 +176,12 @@ def closest_call(con: duckdb.DuckDBPyConnection) -> Dict[str, Any]:
     return row
 
 
-def verdict(con: duckdb.DuckDBPyConnection) -> str:
-    """The README's headline result, so the first thing a reader sees cannot drift from the scorecard."""
+def verdict(con: duckdb.DuckDBPyConnection, newest: bool = False) -> str:
+    """The README's headline result, so the first thing a reader sees cannot drift from the scorecard.
+
+    The README reads the settled day. With `newest`, the figures are the newest day's, as the site's home page reads
+    them (tools/horizon.newest_days), for the page's summary for search engines; the multiples and years then say when
+    they rest on fees that can still be revised."""
     one = lambda sql: con.execute(sql).fetchone()
     # A claim for the case supports it when it holds; a claim naming a risk supports it when it fails.
     # A claim the data cannot settle (not_testable, not_settled) is on neither side.
@@ -193,10 +197,12 @@ def verdict(con: duckdb.DuckDBPyConnection) -> str:
     two_ways = (f" Of the {kinds['state'][1]} that test where NEAR stands today, **{kinds['state'][0]}** support it; of the "
                 f"{kinds['direction'][1]} that test which way it is moving, **{kinds['direction'][0]}** do."
                 if {"state", "direction"} <= set(kinds) else "")
-    # The 30 days to the newest day whose fees have settled, which is the window THESIS.md and the dashboard read.
-    off = one("""select offset_share, date_day from gold.fct_net_dilution_daily
-                 where date_day = (select max(date_day) from gold.fct_intents_daily
-                                   where not is_fee_revenue_provisional)""")
+    # The 30 days to the newest day whose fees have settled, which is the window THESIS.md reads; with `newest`, the 30
+    # days to the newest full day, which the home page reads
+    from tools.horizon import horizon, horizon_on, newest_days, offset_before, rating, recent_change
+    days = newest_days(con)
+    upto = days["dilution"] if newest else days["settled"]
+    off = one(f"select offset_share, date_day from gold.fct_net_dilution_daily where date_day = date '{upto}'")
     # Said only while the count hangs on it: a result within a hundredth of its bar can turn on a source's revision.
     close = closest_call(con)
     by = (f"{close['status']} by {abs(close['value']) * 100:.2f} points" if close["threshold"] == 0
@@ -205,8 +211,9 @@ def verdict(con: duckdb.DuckDBPyConnection) -> str:
             f"**{close['if_reversed'][0]}** and **{close['if_reversed'][1]}**.") if close["gap"] < 0.01 else ""
     # The verdict leads, worded as THESIS.md words it: the offset, the break-even multiples today and after the cut, and
     # the years at the measured growth of volume (tools/horizon.py), each with its wording when it turns.
-    from tools.horizon import horizon, offset_before, rating, recent_change
-    pace = {r["scenario_id"]: r for r in horizon(con) if r["pace"] == "measured"}
+    pace = {r["scenario_id"]: r for r in (horizon_on(con, days["fees"]) if newest else horizon(con)) if r["pace"] == "measured"}
+    soft = (f" The multiples and years use fees from after {days['settled']}, which can still be revised."
+            if newest and pace["current"]["as_of_date"] > days["settled"] else "")
     m_now, m_cut = pace["current"]["breakeven_volume_multiple"], pace["hsp029_end_state"]["breakeven_volume_multiple"]
     growth, price_day = pace["current"]["growth_a_year"], pace["current"]["as_of_date"]
     rate, status = one("select annual_issuance_rate, status from registry.issuance_scenarios where scenario_id = 'hsp029_end_state'")
@@ -214,7 +221,7 @@ def verdict(con: duckdb.DuckDBPyConnection) -> str:
     when = f"once the voted cut of issuance to {cut} is in force" if status == "passed_vote_not_in_force" else f"at the end of HSP-029's ramp to {cut}"
     # What cuts against the measured share and the measured pace, as THESIS.md's verdict words them: the share over the
     # 30 days before these, and the newest 30 days of volume against the 30 before.
-    before, recent = offset_before(con), recent_change(con)
+    before, recent = offset_before(con, upto if newest else None), recent_change(con)
     offset = (f"Over the 30 days to {off[1]}, the fees NEAR's revenue wallets received and the gas burned "
               f"{'came to' if off[0] >= 1 else 'offset'} **{off[0] * 100:.1f}%** of the new NEAR the chain created"
               + ("" if before is None else
@@ -228,14 +235,14 @@ def verdict(con: duckdb.DuckDBPyConnection) -> str:
         lead = f"**The gap has closed.** {offset}, so they match it."
     elif m_now <= 1:
         lead = (f"**Not yet.** {offset}; at NEAR's close on {price_day}, today's Intents volume would already be enough to "
-                f"match it (**{m_now:.1f}×**). That is arithmetic, not a forecast.")
+                f"match it (**{m_now:.1f}×**). That is arithmetic, not a forecast.{soft}")
     else:
         lead = (f"**Not yet.{f' The rating is {rated}.' if rated else ''}** {offset}; to match it, Intents volume has to be "
                 f"**{m_now:.1f}×** today's, " +
                 (f"or **{m_cut:.1f}×** {when}." if m_cut > 1 else f"and {when}, today's volume would be enough (**{m_cut:.1f}×**)."))
         if growth is None or growth <= 0:
             lead += (f" Volume {'fell **' + f'{-growth * 100:.0f}%' + '**' if growth and growth < 0 else 'did not grow'} over "
-                     "the last year, so at this pace the gap does not close. That is arithmetic, not a forecast.")
+                     f"the last year, so at this pace the gap does not close. That is arithmetic, not a forecast.{soft}")
         else:
             years_cut = pace["hsp029_end_state"]["years_to_breakeven"]
             though = ("" if recent is None else
@@ -243,7 +250,7 @@ def verdict(con: duckdb.DuckDBPyConnection) -> str:
                       f"{'below' if recent < 0 else 'above'} the 30 before")
             lead += (f" Volume grew **{growth * 100:.0f}%** over the last year{though}; at that pace, with the price and NEAR's share of "
                      f"fees unchanged, that is about **{pace['current']['years_to_breakeven']:.1f} years** away"
-                     + (f", or **{years_cut:.1f}** after the cut" if years_cut else "") + ": arithmetic, not a forecast.")
+                     + (f", or **{years_cut:.1f}** after the cut" if years_cut else "") + f": arithmetic, not a forecast.{soft}")
     return (f"{lead} At the snapshot of {day}, of {f + a} claims the data can test, "
             f"**{f}** support the long case and **{a}** count against it; **{n}** more cannot be settled "
             f"yet.{two_ways}{why}{thin}")
