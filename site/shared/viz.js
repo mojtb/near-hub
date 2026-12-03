@@ -560,6 +560,10 @@
     gov: { name: 'NEAR governance forum', group: 'near', logo: 'near', url: 'https://gov.near.org', what: 'Governance threads', how: 'Public forum' },
     coinmetrics: { name: 'Coin Metrics', group: 'prices', url: 'https://coinmetrics.io', what: 'Reference price and market cap', how: 'Community API' },
     coinbase: { name: 'Coinbase', group: 'prices', url: 'https://www.coinbase.com', what: 'Daily NEAR-USD candles', how: 'Public API' },
+    // The Chain page's live feeds (shared/chain.js), read by NEAR Hub's server, not by the warehouse
+    live_fastnear: { name: 'FastNear', group: 'chain', logo: 'fastnear', url: 'https://fastnear.com', what: "Every block's totals, the Intents pool's transfers, Chain Signatures transactions, and the chain's own views of shards, validators and wallets", how: "Public API and RPC, read live by NEAR Hub's server and passed to your browser" },
+    live_binance: { name: 'Binance', group: 'prices', logo: 'binance.svg', url: 'https://www.binance.com', what: "NEAR's price with every trade (NEAR/USDT), its 24-hour range, and the candles and volume of its chart. Market data from Binance Vision, under CC BY-NC-SA 4.0 (creativecommons.org/licenses/by-nc-sa/4.0)", how: "Binance Vision's public market data, read live by NEAR Hub's server and passed to your browser" },
+    live_1click: { name: 'NEAR Intents 1Click', group: 'near', logo: 'explorer', url: 'https://docs.near-intents.org', what: 'The names of the tokens in the swaps', how: "Public API, read live by NEAR Hub's server" },
     bitwise: { name: 'Bitwise', group: 'fund', url: 'https://nrretf.com', what: "The fund's share count, NEAR held, NAV, market price and wallet list", how: 'Public page' },
     sosovalue: { name: 'SoSoValue', group: 'fund', url: 'https://sosovalue.com', what: 'Daily ETF flows, read by hand from news reports, with a link on every row', how: 'News reports, read by hand' },
     github: { name: 'GitHub', group: 'code', url: 'https://github.com', what: 'Repository statistics', how: 'Public API' },

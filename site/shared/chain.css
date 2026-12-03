@@ -1,0 +1,321 @@
+/* ============================================================================================
+   THE CHAIN PAGE (chain/): its styles, fetched with shared/chain.js the first time the page is opened. The pill
+   beside the logo that leads to it is styled in app-tail.css, since every page shows it.
+   ============================================================================================ */
+
+/* ---- The page: one ground, an instrument board of glass tiles. Every mark on it is a block, a swap or a signature
+   landing on NEAR. It is an .s-night section, so day mode re-points its inks; the paints below are variables with a
+   night value, and day mode sets them once at the foot of this sheet. ---- */
+.chn{--up:#19c99a;--down:#ff7d66;--amber:#e8a13a;--c-in:#7d9eff;--c-sig:#e6b85a;--c-etf:#5cc3ec;
+  --chn-hi:color-mix(in srgb,var(--hue) 80%,#fff);--chn-track:rgba(var(--nt-ink-rgb,243,247,245),.085);--chn-mark:243,247,245;
+  --chn-tile:linear-gradient(180deg,rgba(255,255,255,.056),rgba(255,255,255,.02));--chn-edge:inset 0 0 0 1px rgba(255,255,255,.075),inset 0 1px 0 rgba(255,255,255,.09),0 28px 54px -36px rgba(0,0,0,.8);
+  --chn-ring:rgba(9,14,13,.9);min-height:calc(100vh - 60px);
+  --sn-bg:radial-gradient(62% 460px at 88% -90px,color-mix(in srgb,var(--hue) 17%,transparent),transparent 72%),radial-gradient(44% 380px at 2% -60px,rgba(63,111,232,.11),transparent 72%),var(--night)}
+.chn-in{padding-block:clamp(18px,2.8vh,30px) clamp(44px,6vh,68px)}
+/* The top: what the page is, NEAR's price as it trades, and beside it the state of the feeds and the price's chart */
+.chn-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,52px);align-items:stretch}
+.chn-lead{display:flex;flex-direction:column;min-width:0}
+.chn-lead h1{font-size:clamp(26px,2.5vw,36px);line-height:1.06;letter-spacing:-.032em}
+.chn-lead>p{max-width:54ch;margin-top:7px;font-size:15px;line-height:1.45;color:var(--night-mute)}
+.chn-quote{margin-top:auto;padding-top:clamp(16px,2.6vh,28px)}
+.chn-pair{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--night-mute)}
+.chn-pair img{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px var(--night-line),0 6px 16px -6px color-mix(in srgb,var(--hue) 70%,transparent)}
+.chn-pair b{font-size:14px;font-weight:600;color:var(--night-ink)}
+/* The price, lit from above. When a trade moves a digit, the old one slides out and the new one in, upward for a
+   rise and downward for a fall, and the digit glows for a moment in the trade's colour. */
+.chn-price{display:flex;align-items:flex-start;margin-top:8px;font-size:clamp(50px,5.6vw,84px);font-weight:500;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap;min-height:1em}
+/* Each character keeps a box as wide as the glyph is, since the box clips the slide and paints the glyph; the
+   figures are drawn closer together by overlapping the boxes, not by narrowing them (that cropped the 0). */
+.chn-price>span{display:inline-block;height:1em;overflow:hidden}
+.chn-price>.od,.chn-price>.od-x{padding-inline:.015em;margin-inline:-.015em -.04em}
+.chn-price .od-c,.chn-price .od-x{display:block;height:1em;background:var(--px-paint,linear-gradient(180deg,#fff 30%,color-mix(in srgb,var(--hue) 50%,#fff))) 0 0/100% 1em no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.chn-price .od{position:relative;transition:filter 1s ease-out}
+.chn-price .od-c.out{position:absolute;left:0;top:0}
+.chn-price .od-c.in.up{animation:chn-in-up .42s cubic-bezier(.2,.8,.25,1)}
+.chn-price .od-c.in.down{animation:chn-in-down .42s cubic-bezier(.2,.8,.25,1)}
+.chn-price .od-c.out.up{animation:chn-out-up .42s cubic-bezier(.2,.8,.25,1) forwards}
+.chn-price .od-c.out.down{animation:chn-out-down .42s cubic-bezier(.2,.8,.25,1) forwards}
+@keyframes chn-in-up{from{transform:translateY(.6em);opacity:0}}
+@keyframes chn-in-down{from{transform:translateY(-.6em);opacity:0}}
+@keyframes chn-out-up{to{transform:translateY(-.6em);opacity:0}}
+@keyframes chn-out-down{to{transform:translateY(.6em);opacity:0}}
+.chn-price .od.up{filter:drop-shadow(0 0 16px color-mix(in srgb,var(--up) 75%,transparent))}
+.chn-price .od.down{filter:drop-shadow(0 0 16px color-mix(in srgb,var(--down) 75%,transparent))}
+.chn-price .od.up .od-c{--px-paint:linear-gradient(180deg,color-mix(in srgb,var(--up) 45%,#fff) 20%,var(--up))}
+.chn-price .od.down .od-c{--px-paint:linear-gradient(180deg,color-mix(in srgb,var(--down) 45%,#fff) 20%,var(--down))}
+.chn-price .cur{height:auto;margin:.13em .05em 0 0;font-size:.48em;font-weight:500;letter-spacing:0;line-height:1;color:var(--night-mute)}
+.chn-price.off .od-c,.chn-price.off .od-x{opacity:.6}
+.chn-chg{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:28px;margin-top:10px;font-size:14px;color:var(--night-mute);font-variant-numeric:tabular-nums;--c:var(--night-mute)}
+.chn-chg[data-dir="up"]{--c:var(--up)}.chn-chg[data-dir="down"]{--c:var(--down)}
+.chn-chg>b{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 9px;border-radius:99px;font-size:14.5px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.chn-chg>b svg{transition:transform .3s}
+.chn-chg[data-dir="down"]>b svg{transform:rotate(180deg)}
+.chn-chg span b{font-weight:600;color:var(--night-ink)}
+/* The day's range: low and high at the ends, the open as a fine tick, the price as a lit point that glides */
+.chn-range{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:14px;max-width:470px;margin-top:14px}
+.chn-r-end{display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.3;color:var(--night-mute)}
+.chn-r-end small{font-size:inherit}
+.chn-r-end b{font-size:13.5px;font-weight:600;color:var(--night-ink);font-variant-numeric:tabular-nums}
+.chn-r-end.hi{align-items:flex-end;text-align:right}
+.chn-rng{position:relative;height:5px;margin-bottom:6px;border-radius:99px;background:var(--chn-track)}
+.chn-rng i{position:absolute;top:0;bottom:0;left:0;width:var(--at,50%);border-radius:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--hue) 6%,transparent),color-mix(in srgb,var(--hue) 70%,transparent));transition:width .7s cubic-bezier(.2,.85,.25,1)}
+.chn-rng u{position:absolute;top:-5px;bottom:-5px;left:var(--open,50%);width:1.5px;margin-left:-.75px;border-radius:1px;background:var(--night-mute);opacity:.75}
+.chn-rng b{position:absolute;top:50%;left:var(--at,50%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--chn-hi);box-shadow:0 0 0 4px color-mix(in srgb,var(--hue) 20%,transparent),0 0 16px color-mix(in srgb,var(--hue) 75%,transparent);transition:left .7s cubic-bezier(.2,.85,.25,1)}
+.chn-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.chn-side .chn-state{justify-content:flex-end}
+.chn-card{position:relative;display:flex;flex-direction:column;min-width:0;margin:0;border-radius:18px;background:var(--chn-tile);box-shadow:var(--chn-edge)}
+/* The price's chart: the line is lit green above the range's open and coral below it; its last point moves with each trade */
+.chn-chart{flex:1 1 auto;padding:12px clamp(14px,1.4vw,18px) 8px;overflow:hidden;background:radial-gradient(80% 90% at 100% 0%,color-mix(in srgb,var(--hue) var(--chn-glow,11%),transparent),transparent 62%),var(--chn-tile)}
+.chn-ctop{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+.chn-read{min-width:0;font-size:13.5px;line-height:1.3;color:var(--night-mute);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chn-read b{font-weight:600;color:var(--night-ink)}
+.chn-read .up{color:var(--up);font-weight:600}.chn-read .down{color:var(--down);font-weight:600}
+.chn-seg{display:inline-flex;flex:none;padding:3px;border-radius:10px;background:var(--chn-track)}
+.chn-seg button{height:26px;min-width:38px;padding:0 9px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--night-mute);transition:color .15s,background .15s}
+.chn-seg button:hover{color:var(--night-ink)}
+.chn-seg button[aria-selected="true"]{color:var(--night-ink);background:var(--chn-seg-on,rgba(255,255,255,.12));box-shadow:var(--chn-seg-edge,inset 0 1px 0 rgba(255,255,255,.1))}
+.chn-plot{position:relative;flex:1 1 auto;min-height:176px;margin-top:4px;touch-action:pan-y}
+.chn-plot.loading .chn-svg{opacity:.45;transition:opacity .2s}
+.chn-svg{position:absolute;left:0;top:0;display:block;overflow:visible}
+.chn-svg text{font:11.5px var(--font);fill:var(--night-mute);font-variant-numeric:tabular-nums}
+.chn-svg .grid line{stroke:var(--night-line);stroke-width:1}
+.chn-svg .grid text{transition:opacity .2s}
+.chn-svg .base{stroke:var(--night-mute);stroke-width:1;stroke-dasharray:2 4;opacity:.8}
+.chn-svg .u{stop-color:var(--up)}.chn-svg .d{stop-color:var(--down)}
+.chn-svg .ln{fill:none;stroke:url(#chn-ln);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chn-svg .lastl{stroke:var(--night-mute);stroke-width:1;stroke-dasharray:1 3;opacity:.7}
+.chn-svg .head{fill:var(--c,var(--up));stroke:var(--chn-ring);stroke-width:2}
+.chn-svg .pulse{fill:var(--c,var(--up));transform-box:fill-box;transform-origin:center;animation:chn-pulse 2s cubic-bezier(.2,.7,.3,1) infinite}
+@keyframes chn-pulse{0%{transform:scale(1);opacity:.5}80%,100%{transform:scale(3.4);opacity:0}}
+.chn-svg .vol{fill:var(--night-ink);opacity:.14}
+.chn-svg .hv .vb{fill:var(--night-ink);opacity:.34}
+.chn-read .chn-rv{margin-left:4px;color:var(--night-mute)}
+.chn-svg .hv line{stroke:var(--night-ink);stroke-width:1;opacity:.35}
+.chn-svg .hv circle{fill:var(--night-ink);stroke:var(--chn-ring);stroke-width:2}
+.chn-tag{position:absolute;right:0;top:0;padding:3px 7px;border-radius:6px;font-size:12px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--chn-tag-ink,#06120d);background:var(--c,var(--up));transform:translateY(-50%);pointer-events:none;transition:top .5s cubic-bezier(.2,.85,.25,1)}
+.chn-opent{position:absolute;right:0;top:0;padding:2px 6px;border:1px dashed color-mix(in srgb,var(--night-mute) 70%,transparent);border-radius:6px;font-size:12px;font-weight:600;line-height:1.2;color:var(--night-mute);font-variant-numeric:tabular-nums;transform:translateY(-50%);pointer-events:none}
+.chn-opent[hidden]{display:none}
+.chn-cempty{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;font-size:13.5px;text-align:center;color:var(--night-mute)}
+/* State: whether blocks are arriving, the newest one and its age, a pause for everything that moves, and the sources */
+.chn-state{display:flex;align-items:center;gap:10px;min-height:32px;font-size:13px;color:var(--night-mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chn-state>i{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:var(--chn-hi);box-shadow:0 0 10px color-mix(in srgb,var(--hue) 80%,transparent)}
+.chn-state>i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--chn-hi);animation:cho-ping 2s cubic-bezier(.2,.7,.3,1) infinite}
+.chn-state[data-st="late"]>i{background:var(--amber);box-shadow:0 0 10px color-mix(in srgb,var(--amber) 70%,transparent)}
+.chn-state[data-st="wait"]>i,.chn-state[data-st="off"]>i,.chn-state[data-st="paused"]>i{background:none;box-shadow:inset 0 0 0 1.5px var(--night-mute)}
+.chn-state:not([data-st="live"])>i::after{display:none}
+.chn-state b{font-weight:600;color:var(--night-ink)}
+.chn-pause{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:var(--night-mute);background:var(--chn-track);transition:color .15s,background .15s}
+.chn-pause:hover{color:var(--night-ink);background:rgba(var(--nt-ink-rgb,243,247,245),.14)}
+.chn-state .src-row{display:inline-flex;gap:4px;padding-left:10px;border-left:1px solid var(--night-line)}
+
+/* Under the price: the market's own figures, in an open row */
+.chn-mkt{--g:clamp(18px,2.2vw,30px);display:flex;flex-wrap:wrap;gap:8px var(--g);margin:16px 0 0;overflow:hidden}
+.chn-mkt div{position:relative;display:flex;flex-direction:column-reverse;gap:2px}
+.chn-mkt div::before{content:"";position:absolute;left:calc(var(--g) / -2);top:3px;bottom:3px;width:1px;background:var(--night-line)}
+.chn-mkt dt{font-size:12px;line-height:1.3;color:var(--night-mute);white-space:nowrap}
+.chn-mkt dd{margin:0;font-size:16px;font-weight:600;line-height:1.2;letter-spacing:-.015em;color:var(--night-ink);font-variant-numeric:tabular-nums}
+
+/* Traded on exchanges: the 24-hour figure on the left, then a bar an exchange, the largest first, in two columns
+   (one where the tile is narrow). One hue for every bar; the names and figures are in the text colours. */
+.chn-cx{--sh:var(--hue);position:relative;display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,2.7fr);align-items:center;gap:14px clamp(24px,3.6vw,60px);margin-top:clamp(14px,2.2vh,22px);padding:16px clamp(16px,1.6vw,22px);border-radius:18px;background:var(--chn-tile);box-shadow:var(--chn-edge)}
+.chn-cx[hidden]{display:none}
+.chn-cx h2{font-size:13px;font-weight:500;line-height:1.3;letter-spacing:0;color:var(--night-mute)}
+.chn-cx-v{display:block;margin-top:5px;font-size:clamp(30px,2.7vw,38px);font-weight:600;line-height:1.08;letter-spacing:-.034em;white-space:nowrap;background-image:linear-gradient(180deg,var(--kpi-top,#fff) 28%,color-mix(in srgb,var(--sh) 52%,var(--kpi-top,#fff)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:filter .9s ease-out}
+.chn-cx-v.tick{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--sh) 70%,transparent));transition-duration:.05s}
+.chn-cx-n{margin-top:7px;font-size:13px;line-height:1.35;color:var(--night-ink)}
+.chn-cx-s{display:flex;align-items:center;margin-top:4px;font-size:12px;line-height:1.35;color:var(--night-mute)}
+.chn-cx-s i{flex:none;width:6px;height:6px;margin-right:7px;border-radius:50%;background:none;box-shadow:inset 0 0 0 1.5px var(--night-mute)}
+.chn-cx[data-st="live"] .chn-cx-s i{background:var(--chn-hi);box-shadow:0 0 8px color-mix(in srgb,var(--hue) 70%,transparent)}
+.chn-cx-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:1px clamp(22px,3vw,48px);margin:0;padding:0;list-style:none}
+.chn-cx-l li{display:grid;grid-template-columns:5.7em minmax(0,1fr) 4.3em 3.3em;align-items:center;gap:10px;min-height:27px;margin:0 -7px;padding:0 7px;border-radius:7px;font-size:13px;line-height:1.2;cursor:default;transition:transform .5s cubic-bezier(.2,.85,.25,1),opacity .3s}
+.chn-cx-l li.hov{background:color-mix(in srgb,var(--chart-strong,var(--night-ink)) 6%,transparent)}
+.chn-cx-l .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--night-ink)}
+.chn-cx-l i{display:block;height:8px}
+.chn-cx-l i b{display:block;width:0;height:100%;border-radius:0 4px 4px 0;background:var(--chn-bar,var(--hue));transition:width .6s cubic-bezier(.2,.85,.25,1)}
+.chn-cx-l .v,.chn-cx-l .p{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chn-cx-l .v{font-weight:600;color:var(--night-ink);transition:color .9s ease-out}
+.chn-cx-l .p{color:var(--night-mute)}
+.chn-cx-l li.tick .v{color:var(--chn-hi);transition-duration:.05s}
+.chn-cx-l li.off{opacity:.45}
+.chn-cx .chn-ctip .lcc-tip-row i{background:var(--chn-bar,var(--hue))}
+
+/* ---- Section by section. Eight cards: on the left how the chain runs, on the right the money that moves through
+   it, then four smaller sections. In each card the lead figures come first, the first of them its headline, then one
+   live picture and a few live rows; under a line at its foot, the warehouse's latest for that section, with dates. ---- */
+.chn-gh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin:clamp(26px,3.8vh,40px) 0 12px}
+.chn-gh h2{font-size:clamp(20px,1.9vw,26px);line-height:1.1;letter-spacing:-.026em}
+.chn-leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--night-mute)}
+.chn-leg span{display:inline-flex;align-items:center;gap:7px}
+.chn-leg i,.chn-ft>i{flex:none;width:6px;height:6px;border-radius:50%}
+.chn-leg .chn-l i{background:var(--chn-hi);box-shadow:0 0 6px color-mix(in srgb,var(--hue) 70%,transparent)}
+.chn-leg .chn-w i,.chn-ft>i{box-shadow:inset 0 0 0 1.4px var(--night-mute)}
+.chn-secs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.2vw,16px)}
+.chn-sec{--pad:clamp(16px,1.5vw,20px);grid-column:span 3;position:relative;display:flex;flex-direction:column;min-width:0;padding:16px var(--pad) 0;border-radius:18px;overflow:hidden;
+  background:radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--sh) var(--chn-glow,15%),transparent),transparent 62%),var(--chn-tile);box-shadow:var(--chn-edge)}
+.chn-sec[data-s="net"],.chn-sec[data-s="stk"]{grid-column:span 5}
+.chn-sec[data-s="int"],.chn-sec[data-s="sup"]{grid-column:span 7}
+.chn-sh{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:24px}
+.chn-sh h2{display:flex;align-items:center;gap:9px;min-width:0;font-size:15.5px;font-weight:600;line-height:1.3;letter-spacing:-.015em}
+.chn-sh h2 i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--sh);box-shadow:0 0 9px color-mix(in srgb,var(--sh) 75%,transparent)}
+.chn-go{display:flex;gap:14px;flex:none}
+.chn-go a{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--night-mute);text-decoration:none;transition:color .15s}
+.chn-go a svg{transition:transform .15s}.chn-go a:hover{color:var(--night-ink)}.chn-go a:hover svg{transform:translateX(2px)}
+/* The lead figures: the first is the card's headline, lit from above in the section's colour */
+.chn-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px clamp(12px,1.4vw,22px);margin-top:14px}
+.chn-kpis.k3{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}
+.chn-kpis.k2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.chn-kpis.k1{grid-template-columns:minmax(0,1fr)}
+.chn-kpi{min-width:0}
+.chn-kpi b{display:block;font-size:clamp(19px,1.55vw,22px);font-weight:600;line-height:1.12;letter-spacing:-.026em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .9s ease-out,filter .9s ease-out}
+.chn-kpi.big b{font-size:clamp(27px,2.4vw,35px);letter-spacing:-.034em;background-image:linear-gradient(180deg,var(--kpi-top,#fff) 28%,color-mix(in srgb,var(--sh) 52%,var(--kpi-top,#fff)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.chn-kpi.big b.tick{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--sh) 70%,transparent));transition-duration:.05s}
+.chn-kpi span{display:block;margin-top:4px;font-size:12px;line-height:1.3;color:var(--night-mute);text-wrap:balance}
+.chn-kpi small{display:block;margin-top:2px;font-size:11.5px;line-height:1.3;color:color-mix(in srgb,var(--night-mute) 80%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* The live rows */
+.chn-rows{display:grid;margin:12px 0 0}
+.chn-rows>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;padding:7px 0;border-top:1px solid var(--night-line);font-size:13px;line-height:1.35}
+.chn-rows dt{min-width:0;color:var(--night-mute)}
+.chn-rows dd{margin:0 0 0 auto;font-weight:600;color:var(--night-ink);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;transition:color .9s ease-out}
+.chn-rows dd .chn-up{margin-left:6px;font-size:12px;font-weight:500;color:var(--up)}
+.chn-rows.chn-c2{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(16px,2vw,30px)}
+.chn-pg{flex-basis:100%;height:3px;margin:3px 0 1px;border-radius:99px;background:var(--chn-track);overflow:hidden}
+.chn-pg b{display:block;width:0;height:100%;border-radius:inherit;background:var(--sh);box-shadow:0 0 8px color-mix(in srgb,var(--sh) 60%,transparent);transition:width .4s}
+.chn-kpi b.tick,.chn-rows dd.tick,.chn-bars b.tick{color:var(--chn-hi);transition-duration:.05s}
+/* The warehouse's line, at the card's foot */
+.chn-sec>:nth-last-child(2){margin-bottom:16px}
+.chn-ft{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:auto calc(-1 * var(--pad)) 0;padding:10px var(--pad) 12px;border-top:1px solid var(--night-line);background:var(--chn-ft-bg,rgba(0,0,0,.16));font-size:12px;line-height:1.45;color:var(--night-mute)}
+.chn-ft>i{align-self:center;margin-right:-8px}
+.chn-ft b{font-weight:600;color:var(--night-ink);font-variant-numeric:tabular-nums}
+/* Two live strips on canvas: blocks, and signature requests */
+.chn-cv{position:relative;touch-action:pan-y}
+.chn-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chn-pulse{height:52px;margin-top:16px}
+.chn-dots{height:34px;margin-top:14px}
+.chn-cap{margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--night-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chn-cap b{font-weight:600;color:var(--night-ink)}
+/* NEAR Intents: dollars a minute, a bar each; the last one still filling */
+.chn-mins{margin-top:16px}
+/* A bar a minute with its dollars on top: level while the figures fit side by side, turned up the bar (.turn) when
+   they would touch. --lab is the room kept above the tallest bar for its figure; --f the bar's share of the tallest.
+   The last full minute is lit (.full), the figures above the bars are its; a minute after it is still filling (.now). */
+.chn-mb{--lab:18px;display:flex;gap:4px;height:92px;cursor:default}
+.chn-mb b{position:relative;flex:1 1 0;min-width:0;height:100%;font-weight:inherit}
+.chn-mb i{position:absolute;inset:auto 0 0;height:max(3px,calc((100% - var(--lab))*var(--f,0)));border-radius:3px 3px 1px 1px;background:color-mix(in srgb,var(--sh) 50%,transparent);transition:height .4s,filter .15s}
+.chn-mb .full i{background:var(--sh)}
+.chn-mb .now i{background:linear-gradient(180deg,var(--sh) 0 2px,color-mix(in srgb,var(--sh) 24%,transparent) 2px)}
+.chn-mb .zero i,.chn-mb .pad i{height:2px;background:var(--chn-track)}
+.chn-mb .gap i{height:2px;background:repeating-linear-gradient(90deg,var(--night-mute) 0 2px,transparent 2px 5px);opacity:.55}
+.chn-mb b.hov{border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--chart-strong,var(--night-ink)) 6%,transparent)}
+.chn-mb span{position:absolute;left:50%;bottom:calc(max(3px,(100% - var(--lab))*var(--f,0)) + 4px);transform:translateX(-50%);font-size:10.5px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--night-mute);pointer-events:none;transition:bottom .4s}
+.chn-mb .full span{font-weight:650;color:var(--night-ink)}
+.chn-mb.turn span{writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg)}
+.chn-mins p{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:11.5px;color:var(--night-mute)}
+/* The bars' note, made like the site's chart notes (ECharts with the site's tooltipBase): its colours, padding,
+   corners and shadow, its head and rows (.lcc-tip-head, .lcc-tip-row, styled by shared/charts.js), kept inside the
+   card and gliding after the pointer as ECharts' does. One width and the same four lines for every bar. */
+.chn-ctip{position:absolute;left:0;top:0;z-index:10;box-sizing:border-box;width:216px;padding:9px 11px;border-radius:10px;background:var(--tip-bg);color:var(--tip-ink);font-family:var(--chart-font,inherit);font-size:12.5px;line-height:1.45;white-space:nowrap;box-shadow:0 12px 34px rgba(0,0,0,.28);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s cubic-bezier(.23,1,.32,1),visibility .2s cubic-bezier(.23,1,.32,1),transform .4s cubic-bezier(.23,1,.32,1)}
+.chn-ctip.on{opacity:1;visibility:visible}
+.chn-ctip .lcc-tip-row i{background:var(--sh)}
+.chn-ctip .lcc-tip-row i.nil{background:none}
+/* The latest swaps, a row each: the two assets as marks, what was paid for what, its dollars and its age */
+.chn-led{margin:12px 0 0;padding:0;list-style:none}
+.chn-sw{display:grid;grid-template-columns:auto minmax(0,1fr) auto 36px;align-items:center;gap:0 10px;min-height:41px;padding:4px 0;border-top:1px solid var(--night-line);color:inherit;text-decoration:none}
+.chn-sw.in{animation:chn-row .42s cubic-bezier(.2,.8,.25,1)}
+@keyframes chn-row{from{opacity:0;transform:translateY(-10px)}}
+.chn-two{display:flex}
+.chn-two .chn-tk+.chn-tk{margin-left:-6px}
+.chn-tk{flex:none;width:24px;height:24px}
+.chn-tk>span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;overflow:hidden;font-size:7.5px;font-weight:700;line-height:1;letter-spacing:-.02em;color:#fff;background:var(--tk,#59625f);box-shadow:0 0 0 1.5px var(--chn-ring2,#151b19)}
+.chn-am{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.chn-am b{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chn-am b i{font-style:normal;font-weight:400;color:var(--night-mute)}
+.chn-am small{font-size:11.5px;color:var(--night-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chn-usd{font-size:13.5px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chn-age{font-size:12px;color:var(--night-mute);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chn-sw:hover .chn-usd{color:var(--c-in)}
+.chn-empty{display:grid;place-items:center;min-height:82px;padding:12px;border-top:1px solid var(--night-line);font-size:13px;text-align:center;color:var(--night-mute)}
+/* Staking: the stake as one bar, the largest pools as its parts; the pool that made the newest block lights up */
+.chn-sb{position:relative;display:flex;gap:2px;height:24px;margin-top:16px}
+.chn-sb i{flex:var(--s) 1 0px;min-width:2px;border-radius:4px;background:rgba(var(--chn-mark),.3);transition:background 1.4s ease-out,box-shadow 1.4s ease-out}
+.chn-sb i.etf{background:color-mix(in srgb,var(--c-etf) 62%,transparent)}
+.chn-sb i.rest{background:rgba(var(--chn-mark),.13)}
+.chn-sb i.lit{background:var(--chn-hi);box-shadow:0 0 14px color-mix(in srgb,var(--hue) 80%,transparent);transition-duration:.08s}
+.chn-sb i.rest.lit{background:color-mix(in srgb,var(--chn-hi) 24%,rgba(var(--chn-mark),.13));box-shadow:none}
+.chn-sb u{position:absolute;top:-4px;bottom:-4px;left:33.333%;width:1.5px;background:var(--night-mute);opacity:.8}
+.chn-who{display:flex;align-items:center;gap:8px;min-height:20px;margin-top:8px;font-size:12.5px;color:var(--night-mute);white-space:nowrap;overflow:hidden}
+.chn-who b{font-weight:600;color:var(--night-ink);overflow:hidden;text-overflow:ellipsis}
+.chn-who>i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--chn-hi);box-shadow:0 0 8px color-mix(in srgb,var(--hue) 80%,transparent)}
+.chn-who .chn-third{margin-left:auto;font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
+/* Supply and revenue: the supply after the newest block, beside the issuance; then three bars on one scale */
+.chn-supt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);align-items:center;gap:10px clamp(18px,2.4vw,34px);margin-top:14px}
+.chn-supt .chn-kpi.big b.chn-fig{background:none;-webkit-text-fill-color:currentColor;color:var(--night-ink)}
+.chn-fig i{font-style:normal;font-weight:500;color:var(--night-mute)}
+.chn-fig small{display:inline;margin-left:6px;font-size:.46em;font-weight:500;letter-spacing:0;color:var(--night-mute)}
+.chn-rows.chn-mini{margin:0}
+.chn-rows.chn-mini>div:first-child{border-top:0}
+.chn-bars{display:grid;gap:9px;margin-top:16px;font-size:12.5px}
+.chn-bars>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 10px}
+.chn-bars span{color:var(--night-mute)}
+.chn-bars b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;transition:color .9s ease-out}
+.chn-bars i{grid-column:1/-1;position:relative;height:6px;border-radius:99px;background:var(--chn-track)}
+.chn-bars i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:max(2px,var(--w,0%));border-radius:99px;background:var(--bc,rgb(var(--chn-mark)));transition:width .4s}
+.chn-bars .mint{--bc:#e08a3c}.chn-bars .rev{--bc:var(--up)}.chn-bars .burn{--bc:var(--chn-hi)}
+/* DeFi: wrapped NEAR, split into the part inside Intents and the rest */
+.chn-split{display:flex;gap:2px;height:8px;margin-top:16px;border-radius:99px;overflow:hidden;background:var(--chn-track)}
+.chn-split i{flex:0 1 0;min-width:0}
+.chn-split i:first-child{background:var(--c-in)}
+.chn-split i:last-child{background:rgba(var(--chn-mark),.24)}
+.chn-sec[data-s="cap"] .chn-rows>div:nth-child(2) dt::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--c-in);vertical-align:1px}
+/* Governance: the vote now open, or else the newest decision, with the voting power for and against */
+.chn-vote{display:grid;gap:6px;margin-top:14px}
+.chn-vote>span{font-size:12px;color:var(--night-mute)}
+.chn-vote>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:600;line-height:1.3}
+.chn-vb{display:flex;gap:2px;height:6px;border-radius:99px;overflow:hidden;background:var(--chn-track)}
+.chn-vb i{flex:0 1 0;min-width:0}
+.chn-vb .y{background:var(--up)}.chn-vb .n{background:var(--down)}
+.chn-vote small{font-size:12px;line-height:1.4;color:var(--night-mute)}
+
+/* Day mode: day throughout */
+:root[data-theme="light"] .chn{--up:#0b9a7d;--down:#d9553f;--amber:#b7791f;--c-in:#3f6fe8;--c-sig:#b07f1c;--c-etf:#1f9bcf;--chn-hi:color-mix(in srgb,var(--hue) 62%,var(--ink));--chn-bar:color-mix(in srgb,var(--hue) 74%,var(--ink));--chn-mark:12,16,15;
+  --chn-tile:var(--surface);--chn-edge:0 0 0 1px var(--line),0 1px 2px rgba(12,16,15,.04),0 16px 36px -20px rgba(12,16,15,.16);--chn-ring:var(--surface);--chn-badge:#fff;--chn-badge-edge:#fff;--chn-glow:7%;
+  --chn-seg-on:var(--surface);--chn-seg-edge:0 0 0 1px var(--line),0 1px 3px rgba(12,16,15,.08);--chn-tag-ink:#fff;--chn-ring2:#fff;--kpi-top:var(--ink);--chn-ft-bg:rgba(12,16,15,.028);--px-paint:linear-gradient(180deg,var(--ink) 34%,color-mix(in srgb,var(--hue) 46%,var(--ink)))}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .chn{--up:#0b9a7d;--down:#d9553f;--amber:#b7791f;--c-in:#3f6fe8;--c-sig:#b07f1c;--c-etf:#1f9bcf;--chn-hi:color-mix(in srgb,var(--hue) 62%,var(--ink));--chn-bar:color-mix(in srgb,var(--hue) 74%,var(--ink));--chn-mark:12,16,15;
+  --chn-tile:var(--surface);--chn-edge:0 0 0 1px var(--line),0 1px 2px rgba(12,16,15,.04),0 16px 36px -20px rgba(12,16,15,.16);--chn-ring:var(--surface);--chn-badge:#fff;--chn-badge-edge:#fff;--chn-glow:7%;
+  --chn-seg-on:var(--surface);--chn-seg-edge:0 0 0 1px var(--line),0 1px 3px rgba(12,16,15,.08);--chn-tag-ink:#fff;--chn-ring2:#fff;--kpi-top:var(--ink);--chn-ft-bg:rgba(12,16,15,.028);--px-paint:linear-gradient(180deg,var(--ink) 34%,color-mix(in srgb,var(--hue) 46%,var(--ink)))}}
+
+@media (max-width:1180px){
+  .chn-sec,.chn-sec[data-s]{grid-column:span 6}
+  .chn-supt{grid-template-columns:minmax(0,1fr)}
+  .chn-rows.chn-mini{margin-top:4px}
+  .chn-rows.chn-mini>div:first-child{border-top:1px solid var(--night-line)}
+  .chn-rows.chn-c2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){
+  .chn-hero{grid-template-columns:minmax(0,1fr)}
+  .chn-quote{margin-top:0}
+  .chn-side .chn-state{justify-content:flex-start;flex-wrap:wrap}
+  .chn-range{max-width:520px}
+  .chn-plot{min-height:200px}}
+@media (max-width:1000px){
+  .chn-cx{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .chn-cx-l{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
+@media (max-width:720px){
+  .chn-sec,.chn-sec[data-s]{grid-column:span 12}
+  .chn-state .chn-st-age{display:none}
+  .chn-rows.chn-c2{grid-template-columns:minmax(0,1fr)}
+  .chn-supt{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){
+  .chn-price{font-size:clamp(44px,14vw,60px)}
+  .chn-chart{padding:10px 12px 6px}
+  .chn-plot{min-height:180px}
+  .chn-ctop{flex-wrap:wrap}
+  .chn-read{order:2;flex-basis:100%}
+  .chn-kpis.k3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chn-kpis.k3 .chn-kpi.big{grid-column:1/-1}
+  .chn-who .chn-third{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .chn-state>i::after{animation:none;opacity:0}
+  .chn-sw.in{animation:none}
+  .chn-sb i,.chn-bars i::after,.chn-price .od,.chn-rng i,.chn-rng b,.chn-tag,.chn-kpi b,.chn-rows dd,.chn-pg b,.chn-mb i,.chn-mb span,.chn-ctip,.chn-cx-v,.chn-cx-l li,.chn-cx-l i b,.chn-cx-l .v{transition:none}
+  .chn-price .od-c{animation:none!important}
+  .chn-svg .pulse{animation:none;opacity:0}}

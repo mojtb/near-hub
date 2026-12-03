@@ -2789,4 +2789,4 @@ date_day,size_band,swaps,amount_in_usd,is_in_daily_run
 2026-12-01,100k_and_over,96,19154546.82,true
 2026-12-01,10k_to_100k,909,26926597.7,true
 2026-12-01,1k_to_10k,2923,9918034.25,true
-2026-12-01,under_100,14478,354520.95,true
+2026-12-01,under_100,14476,354469.81,true

@@ -1,6 +1,6 @@
 # The long case for NEAR, and what the data says about it
 
-_The text of the site's thesis page, nearhub.tech/thesis/, written by `make thesis` with THESIS.md from the warehouse pinned at 2026-12-02: data through 1 Dec 2026, fees and revenue settled through 26 Nov 2026. THESIS.md gives the whole case and how each claim is measured._
+_The text of the site's thesis page, nearhub.tech/thesis/, written by `make thesis` with THESIS.md from the warehouse pinned at 2026-12-03: data through 1 Dec 2026, fees and revenue settled through 26 Nov 2026. THESIS.md gives the whole case and how each claim is measured._
 
 ## The verdict
 
@@ -51,7 +51,7 @@ These results support the long case: a bull claim that holds, or a bear claim th
 | NEAR's wallets receive a rising share of the fees charged on Intents | Which way it is moving | Bull claim holds | **+8.6 points** | at least 0 points | 31 Oct 2026 |
 | More partners pay meaningful fees than a quarter ago | Which way it is moving | Bull claim holds | **+37.5%** | at least 0% | 30 Nov 2026 |
 | The revenue wallets keep the NEAR they receive: under 5% of it has left | Where NEAR stands | Bull claim holds | **1.2%** | at most 5% | 1 Dec 2026 |
-| The Bitwise ETF took in more NEAR than the chain created over the last 30 days | Where NEAR stands | Bull claim holds | **1.13×** | at least 1× | 1 Dec 2026 |
+| The Bitwise ETF took in more NEAR than the chain created over the last 30 days | Where NEAR stands | Bull claim holds | **1.13×** | at least 1× | 30 Nov 2026 |
 | Burn and the NEAR the revenue wallets receive are a larger share of issuance than in the 90 days before | Which way it is moving | Bull claim holds | **+7.0 points** | at least 0 points | 26 Nov 2026 |
 | The unlock schedule is spent: under 1% of supply is still locked | Where NEAR stands | Bull claim holds | **0.2%** | at most 1% | 1 Dec 2026 |
 | NEAR's application fees grew faster than the median peer's over the last three complete months | Which way it is moving | Bull claim holds | **+74.5 points** | at least 0 points | 31 Oct 2026 |
@@ -65,7 +65,7 @@ These results count against it: a bull claim that fails, or a bear claim that ho
 
 | Claim | It tests | Result | Measured | Bar | As of |
 |---|---|---|---|---|---|
-| The revenue NEAR reports arrives on chain: what its wallets received is within 10% of its own monthly series | Where NEAR stands | Bull claim fails | **16.9%** | at most 10% | 1 Dec 2026 |
+| The revenue NEAR reports arrives on chain: what its wallets received is within 10% of its own monthly series | Where NEAR stands | Bull claim fails | **16.6%** | at most 10% | 1 Dec 2026 |
 | At the end of HSP-029's ramp to 1.6%, a doubling of Intents volume would let revenue and burn match the NEAR that is created | Where NEAR stands | Bull claim fails | **3.11×** | at most 2× | 26 Nov 2026 |
 | NEAR trades above the median peer on application fees | Where NEAR stands | Bear claim holds | **1.36×** | at least 1× | 26 Nov 2026 |
 | One partner supplies more than half of 1Click's fees | Where NEAR stands | Bear claim holds | **72.4%** | at least 50% | 30 Nov 2026 |
@@ -86,7 +86,7 @@ These results count against it: a bull claim that fails, or a bear claim that ho
 Three claims are kept as tripwires: the case weakens when one stops holding. One does not hold today.
 
 - **Intents volume was at least $2B in each of the last three complete months.** It holds: $3.20B against a bar of at least $2B.
-- **The revenue NEAR reports arrives on chain: what its wallets received is within 10% of its own monthly series.** It fails: 16.9% against a bar of at most 10%. So revenue here is what the wallets received on chain, not what NEAR reports, until a cause for the gap is published.
+- **The revenue NEAR reports arrives on chain: what its wallets received is within 10% of its own monthly series.** It fails: 16.6% against a bar of at most 10%. So revenue here is what the wallets received on chain, not what NEAR reports, until a cause for the gap is published.
 - **The revenue wallets keep the NEAR they receive: under 5% of it has left.** It holds: 1.2% against a bar of at most 5%.
 
 Beyond those, two figures decide the case: the share of new NEAR the wallets receive or burn, 19.0% now, has to reach 100%, and the break-even multiple, 4.8× now, has to reach 1×.
@@ -100,13 +100,13 @@ Beyond those, two figures decide the case: the share of new NEAR the wallets rec
 ## Limits
 
 - The thresholds were written between 2026-11-10 and 2026-11-14 with the readings of those days in view, so they are round bars for what each claim's wording means, not predictions. The claims file is timestamped with an OpenTimestamps proof, so a later change to a bar would show.
-- The ETF claim reads the last 30 days, 1.13× what the chain issued. Since its first trading day the fund has taken in 3.45×, but 58% of the NEAR it holds arrived in its first week, and it has handed back 0 NEAR since its peak on 25 Nov 2026.
+- The ETF claim reads the last 30 days, 1.13× what the chain issued. Since its first trading day the fund has taken in 3.52×, but 58% of the NEAR it holds arrived in its first week, and it has handed back 0 NEAR since its peak on 25 Nov 2026.
 - The share of new NEAR received by the wallets or burned is up on the 90 days before, but not steadily: over the 270 days to 26 Nov 2026 the 30-day share moved between 7.8% and 25.5%.
 - The result nearest its bar is "The ten largest pools hold more than a third of the stake": 36.6% against a bar of at least 33.3%; reversed, the count would be 13 for and 6 against. Of the claims that read any rise or fall, the smallest change is "A growing share of NEAR's transactions are sent to NEAR Intents", +5.6 points; reversed, the count would be 11 for and 8 against.
 - Two results for the case sit close to their bars or rest on a definition. Zcash is on one side of 16.9% of 1Click volume against a bar of at least 20%, and of 8.9% in November 2026 alone. The share of supply still locked, 0.2%, counts the 19.35M NEAR in lockups whose owners never switched transfers on as unlocked, as NEAR Explorer does; counted as locked it would be 1.6%, over the bar of at most 1%. If both reversed, the count would be 10 for and 9 against.
 - The sums set revenue against new NEAR only, but NEAR that already existed reaches the market too: `treasury.near` paid out 30.17M NEAR in 8 transfers between 15 Apr 2026 and 13 May 2026, 2.3% of supply, beside the 32.23M NEAR created over the 365 days to 1 Dec 2026. The Supply page charts the payouts.
 - 4 of the 12 results for the case read the same three complete months, to 31 Oct 2026, and 3 of them measure NEAR Intents, so one strong or weak quarter for Intents would move those 3 together: they are fewer independent pieces of evidence than their number suggests.
-- Intents volume and fees are NEAR's own published series. Revenue rebuilt from the wallets' transfers, $10.85M all time, is within 0.31% of DefiLlama's $10.88M, but DefiLlama counts the same wallets, so this confirms the count and nothing more.
+- Intents volume and fees are NEAR's own published series. Revenue rebuilt from the wallets' transfers, $10.85M all time, is within 0.33% of DefiLlama's $10.88M, but DefiLlama counts the same wallets, so this confirms the count and nothing more.
 - Market caps are not on one supply rule: NEAR's counts nearly all of its supply, each peer's what its project reports as circulating. Most of what DefiLlama counts as app fees is passed on to others, so the valuation result leans on its basis: NEAR is 1.36× the median peer on app fees and 2.14× on the fees applications keep.
 - 41% of Intents volume in October 2026 settled confidentially, and that share is rising, so less of Intents can be checked from outside.
 - Across the warehouse, 87 comparisons between independent sources agree, 19 agree but share an upstream, and 19 differ; the Checks page gives the reason for each difference.

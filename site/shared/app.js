@@ -4502,6 +4502,7 @@ $('#endnav').addEventListener('click',e=>{const b=e.target.closest('.end-copy');
   (navigator.clipboard?navigator.clipboard.writeText(name):Promise.reject()).then(()=>done(true),()=>done(false))});
 /* The site's pages that are not subjects, as the footer lists them, each under the icon the header gives it */
 const END_SITE=[
+  ['chain','Chain, live',svg('<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>',16)],
   ['overview','Overview',svg('<rect x="3" y="3" width="7.5" height="9.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.6"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.6"/><rect x="3" y="15.5" width="7.5" height="5.5" rx="1.6"/>',16)],
   ['thesis','The thesis',svg('<path d="M6 3h8.5L19 7.5V21H6Z"/><path d="M14 3v5h5"/><path d="M9.5 12.5h6"/><path d="M9.5 16.5h6"/>',16),'thesis/'],
   ['sources','Sources',svg('<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',16)],
@@ -4524,7 +4525,7 @@ const END_CONTACT=[
 const NH_PAGES=(()=>{try{return JSON.parse(document.getElementById('nh-pages').textContent)}catch(e){return []}})();
 const HASH_MODE=location.protocol==='file:'||!NH_PAGES.length;
 const SITE_ROOT=window.NH_ROOT||'';
-const ROUTE_KEY=/^(?:s-[a-z]+|a-[a-z0-9-]+(?:--[a-z0-9-]+)?|overview|sources|library|studio|studio-edit)$/;
+const ROUTE_KEY=/^(?:s-[a-z]+|a-[a-z0-9-]+(?:--[a-z0-9-]+)?|overview|sources|library|chain|studio|studio-edit)$/;
 const pageOf=key=>NH_PAGES.find(p=>p.key===key);
 const pageKeyOf=key=>{if(key.startsWith('a-')){const a=ANALYSES.find(x=>x.id===key.slice(2).split('--')[0]);return a?'s-'+a.subject:'overview'}return pageOf(key)?key:'overview'};
 const pathOf=p=>'/'+(p&&p.slug?p.slug+'/':'');
@@ -4552,7 +4553,7 @@ function urlFor(key){
 function canonUrl(){
   if(HASH_MODE)return;
   const [path,hash]=urlFor(routeKey()).split('#'),now=location.hash.slice(1);
-  const legacy=/^(?:s-[a-z]+|overview|sources|library)$/.test(now),keep=!hash&&now&&!ROUTE_KEY.test(now)?now:hash;
+  const legacy=/^(?:s-[a-z]+|overview|sources|library|chain)$/.test(now),keep=!hash&&now&&!ROUTE_KEY.test(now)?now:hash;
   if(location.pathname!==path||legacy){try{history.replaceState(null,'',path+location.search+(keep?'#'+keep:''))}catch(e){}}
 }
 function openRoute(key){
@@ -4621,6 +4622,7 @@ function paintTabs(){
   const en=$('#endnav'),at=cur||h.startsWith('studio')?'':END_SITE.some(([k])=>k===h)?h:'overview';
   if(en)en.innerHTML=`<div class="end-subj"><h2 id="en-s">Subjects</h2><ul aria-labelledby="en-s">${SUBJECTS.map(s=>`<li><a href="#s-${s.id}" style="--hue:${s.hue}"${cur===s.id?' aria-current="page"':''}><i aria-hidden="true"></i>${s.name}</a></li>`).join('')}</ul></div><div class="end-site"><h2 id="en-p">Site</h2><ul aria-labelledby="en-p">${END_SITE.map(([k,n,ic,u])=>`<li><a href="${u||'#'+k}"${at===k?' aria-current="page"':''}>${ic}${n}</a></li>`).join('')}</ul></div><div class="end-contact"><h2 id="en-c">Contact</h2><ul aria-labelledby="en-c">${END_CONTACT.map(c=>c.url?`<li><a href="${c.url}" target="_blank" rel="noopener" title="${c.name} on ${c.on}">${c.icon}<span class="sx-vh">${c.on}: </span>${c.name}</a></li>`:`<li><button type="button" class="end-copy" data-copy="${c.copy}" title="Copy this ${c.on} username">${c.icon}<span class="sx-vh">${c.on} username, press to copy: </span><span class="end-copy-t" aria-live="polite">${c.name}</span>${svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',13).replace('<svg ','<svg class="cp" ')}</button></li>`).join('')}</ul></div>`;
   const end=$('.end');if(end)end.style.setProperty('--end-hue',cur&&subj(cur)?subj(cur).hue:'#00ec97');
+  choPill(h);
   fitHead();
   /* Keep the current section in view when the row scrolls */
   const on=t.querySelector('[aria-current]');if(on&&t.scrollWidth>t.clientWidth)t.scrollLeft=on.offsetLeft-(t.clientWidth-on.offsetWidth)/2;
@@ -4629,6 +4631,17 @@ function paintTabs(){
 let curSubject=null,qNav=null;
 const goTo=(id,smooth,fig)=>{const el=(fig&&document.getElementById(`f-${id}--${fig}`))||document.getElementById('a-'+id);if(el)el.scrollIntoView({behavior:smooth&&!LCC.reduce()?'smooth':'auto',block:'start'})};
 function jump(id){try{history.pushState(null,'','#a-'+id)}catch(e){}goTo(id,true)}
+/* The pill beside the logo leads to the Chain page: a lit dot and the page's name, lit itself while its page is open */
+function choPill(h){const a=document.getElementById('lv');if(!a)return;if(h==='chain')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+/* The Chain page (chain/), the site's one live page, is kept in shared/chain.js and shared/chain.css and fetched the first
+   time it is opened, so the other pages do not carry it: its styles, after this page's two stylesheets, then its code,
+   which adds V.chain. Where they cannot be fetched, its address opens the home page. */
+let chainWait=null;
+const chainLoad=()=>chainWait||(chainWait=new Promise((ok,no)=>{
+  const css=Object.assign(document.createElement('link'),{rel:'stylesheet',href:SITE_ROOT+'shared/chain.css'}),js=Object.assign(document.createElement('script'),{src:SITE_ROOT+'shared/chain.js'});
+  const fail=()=>{css.remove();js.remove();chainWait=null;no()};
+  css.onload=()=>document.body.append(js);js.onload=()=>V.chain?ok():fail();css.onerror=js.onerror=fail;
+  $('#css-tail').after(css)}));
 /* The Studio is a project of its own, kept in site/studio/ and fetched the first time #studio is opened: its styles, then its
    code, which adds V.studio and V.studioEdit. The stylesheet goes between this page's two stylesheets, where its rules stood
    when they were part of the page. Where the folder is absent, #studio opens the home page. */
@@ -4657,6 +4670,9 @@ function route(){
   if(hit){V.subject(hit.subject);goTo(hit.id,false,hit.layout==='stack'?chartId:null);return}
   if(h.startsWith('s-')&&subj(h.slice(2))){V.subject(h.slice(2));scrollTo(0,0);return}
   if(h==='library'){V.library();scrollTo(0,0);return}
+  if(h==='chain'){
+    if(!V.chain){chainLoad().then(()=>{if(routeKey()===h)route()},()=>{if(routeKey()!==h)return;try{history.replaceState(null,'',urlFor('overview'))}catch(e){}route()});return}
+    V.chain();scrollTo(0,0);return}
   if(h==='sources'){V.sources();scrollTo(0,0);return}
   if(h==='studio'||h==='studio-edit'){
     if(!V.studio){studioLoad().then(()=>{if(routeKey()===h)route()},()=>{if(routeKey()!==h)return;try{history.replaceState(null,'',urlFor('overview'))}catch(e){}route()});return}
