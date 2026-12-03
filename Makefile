@@ -7,7 +7,8 @@ DBT := $(VENV)/bin/dbt
 export DBT_PROFILES_DIR := .
 export DBT_TARGET_PATH := warehouse/target
 export DBT_LOG_PATH := warehouse/logs
-# Snapshots after AS_OF are invisible to the build. The nightly job moves data/PINNED to its own day first.
+# Snapshots after AS_OF are invisible to the build. The nightly job moves data/PINNED to its own day first, unless it
+# fetched nothing (profile none), when it keeps the pin it brought in.
 AS_OF ?= $(shell cat data/PINNED 2>/dev/null || echo 9999-12-31)
 export AS_OF
 export SQL_TEXT := $(value SQL)
