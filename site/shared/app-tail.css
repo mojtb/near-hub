@@ -715,3 +715,25 @@
   .sl-bar{display:block}
 }
 @media (prefers-reduced-motion:reduce){.dq-chev,.sl-r,.sl-dot{transition:none}}
+
+/* ---- The Chain page's way in (chain/, its styles in shared/chain.css): a small live pill beside the logo, not a
+   subject tab ---- */
+.lv{display:inline-flex;align-items:center;gap:8px;height:32px;margin-left:-6px;padding:0 12px 0 11px;border-radius:99px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;line-height:1;color:var(--night-ink);text-decoration:none;white-space:nowrap;
+  background:rgba(var(--hd-rgb),.045);box-shadow:inset 0 0 0 1px rgba(var(--hd-rgb),.1);transition:background .2s,box-shadow .2s}
+.lv:hover{background:rgba(var(--hd-rgb),.08);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lv-c) 55%,transparent)}
+.lv[aria-current]{background:color-mix(in srgb,var(--lv-c) 15%,rgba(var(--hd-rgb),.04));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lv-c) 55%,transparent),0 6px 18px -8px color-mix(in srgb,var(--lv-c) 75%,transparent)}
+.lv,.lv-dot{--lv-c:color-mix(in srgb,var(--mint) 84%,var(--night-ink))}
+.lv-dot{position:relative;flex:none;width:7px;height:7px;border-radius:50%;background:var(--lv-c);box-shadow:0 0 8px color-mix(in srgb,var(--lv-c) 80%,transparent)}
+.lv-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--lv-c);animation:cho-ping 2.6s cubic-bezier(.2,.7,.3,1) infinite}
+@keyframes cho-ping{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(3);opacity:0}}
+/* Where the header is two rows, the pill keeps its place beside the logo on the first */
+.head:is([data-fit="4"],[data-fit="5"]) .head-in{grid-template-columns:auto minmax(0,1fr) auto}
+.head:is([data-fit="4"],[data-fit="5"]) .lv{grid-area:1/2;justify-self:start;margin-left:0}
+.head:is([data-fit="4"],[data-fit="5"]) .tools{grid-area:1/3}
+.head:is([data-fit="4"],[data-fit="5"]) .tabs{grid-area:2/1/3/4}
+@media (max-width:760px){
+  .head-in{grid-template-columns:auto minmax(0,1fr) auto}
+  .lv{grid-area:1/2;justify-self:start;margin-left:0;height:30px;padding:0 10px}
+  .tools{grid-area:1/3}
+  .tabs{grid-area:2/1/3/4}}
+@media (prefers-reduced-motion:reduce){.lv-dot::after{animation:none;opacity:0}}
