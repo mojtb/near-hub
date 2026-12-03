@@ -3,7 +3,8 @@
   .venv/bin/python -m tools.site_pages
 
 The site is one page, site/index.html, whose scripts draw every view. Each subject, Sources and Library also has an
-address of its own (nearhub.tech/intents/, nearhub.tech/sources/), so a search engine can list it and a shared link
+address of its own (nearhub.tech/intents/, nearhub.tech/sources/), and so does the live Chain page
+(nearhub.tech/chain/), so a search engine can list it and a shared link
 shows that page's title and description. Each address is a folder holding a copy of site/index.html with that page's
 title, description, canonical address, share tags, structured data and summary for readers without scripts; the same
 scripts then draw that page's view. A question is a place on its subject's page (nearhub.tech/supply/#a-burn).
@@ -63,6 +64,10 @@ PAGES: Tuple[Page, ...] = (
          "NEAR Hub: NEAR Protocol Investment Case & On-Chain Analytics",
          "An independent investment case for NEAR Protocol, tested claim by claim against public data each night: "
          "Intents volume, revenue vs issuance, staking, the ETF."),
+    Page("chain", "chain", "Chain, live",
+         "NEAR Live: Price, Blocks, Intents Swaps, Staking | NEAR Hub",
+         "NEAR Protocol as it happens: the price with every trade, each new block, NEAR Intents swaps by the minute, "
+         "staking, supply, governance and the ETF."),
     Page("thesis", "thesis", "The thesis",
          "The Long Case for NEAR: What the Data Says | NEAR Hub",
          "The full argument for and against NEAR, claim by claim, with the verdict and the arithmetic, rewritten each "
