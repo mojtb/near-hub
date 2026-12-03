@@ -414,12 +414,35 @@ for part in hero_share.values():
         sys.exit(f"The hero's share of fees from {part['m0']}: {part['share']}, "
                  f"but the monthly table gives {months['rev'] / months['fees']}")
 
+# The years to break even that the case under the hero states, on the same day as its multiples: Intents volume over
+# the 30 days to the newest fee day against the same 30 days a year earlier, as tools/horizon measures it on the
+# settled day. Volume is not provisional the way fees are; the years are, because the multiples are.
+from tools.horizon import horizon as horizon_on_settled, years_to  # noqa: E402
+
+
+def volume_growth(day):
+    return one(f"""
+      select sum(volume_usd) filter (where date_day > date '{day}' - 30 and date_day <= date '{day}')
+             / sum(volume_usd) filter (where date_day > date '{day}' - 395 and date_day <= date '{day}' - 365) - 1 as g
+      from gold.fct_intents_daily""")["g"]
+
+
+settled_rows = [r for r in horizon_on_settled(con) if r["pace"] == "measured"]
+if settled_rows and abs(volume_growth(FEE_DAY) - settled_rows[0]["growth_a_year"]) > 1e-12:
+    sys.exit(f"The hero's volume growth on {FEE_DAY}: {volume_growth(FEE_DAY)}, but tools/horizon has "
+             f"{settled_rows[0]['growth_a_year']}")
+hero_growth = volume_growth(HERO_FEE_DAY)
+hero_break_even = break_even(HERO_FEE_DAY)
+for r in hero_break_even.values():
+    r["years_to_breakeven"] = years_to(r["breakeven_volume_multiple"], hero_growth) if hero_growth is not None else None
+
 hero = {
     "day": clean(HERO_DAY),
     "settled": clean(FEE_DAY),
     # Nine decimals, as dilutionNow, so the parts the page works out from these rates add up to the headline
     "dilution": {k: clean(v, 9) for k, v in hero_dilution.items()},
-    "breakEven": {sid: {k: clean(v, 9) for k, v in r.items()} for sid, r in break_even(HERO_FEE_DAY).items()},
+    "breakEven": {sid: {k: clean(v, 9) for k, v in r.items()} for sid, r in hero_break_even.items()},
+    "growth": clean(hero_growth, 9),
     "feeShare": {k: {f: clean(v, 9) for f, v in r.items()} for k, r in hero_share.items()},
 }
 

@@ -219,6 +219,8 @@
 .czv-a b{font-weight:600}
 .czv-b{margin-top:clamp(12px,1.2vw,16px)!important;font-size:clamp(16px,1.24vw,17.5px);line-height:1.64;color:color-mix(in srgb,var(--ink) 78%,var(--page))}
 .czv-b b.n{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+/* A figure of the case that reads fees which can still be revised, dashed as in the hero; the note is in .czv-c */
+.czv-b b.n.soft{text-decoration:underline dashed;text-decoration-thickness:1.25px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent)}
 .czv-c{margin-top:clamp(10px,1vw,14px)!important;font-size:14px;line-height:1.55;color:var(--mute)}
 .czv-side{padding-left:clamp(28px,3.4vw,56px);border-left:1px solid var(--line);align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
 .czv-side p{padding:clamp(10px,1vw,14px) 0;font-size:15px;line-height:1.58;color:var(--mute)}
