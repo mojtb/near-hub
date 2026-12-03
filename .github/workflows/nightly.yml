@@ -11,6 +11,7 @@
 # It leaves out .github, because GitHub refuses a push from this job's token if it changes a workflow file.
 #
 # To test everything except the fetch in about two minutes: gh workflow run nightly.yml -f profile=none
+# (such a run keeps the pin of the data it brings in, so it rebuilds that snapshot and dates nothing anew).
 # To fetch only some sources: gh workflow run nightly.yml -f sources=nrr_fund,rpc
 name: Nightly snapshot
 
@@ -75,10 +76,13 @@ jobs:
         env:
           SOURCES: ${{ inputs.sources }}
         run: .venv/bin/python -m ingest run --profile "${{ inputs.profile || 'all' }}" ${SOURCES:+--sources "$SOURCES"}
+      # The pin is the day of the newest fetch: a run that fetched nothing keeps the one it brought in, so the
+      # site never dates the last snapshot's data as today's, and its windows and settled days stay where they were
+      - name: Pin the snapshot to today
+        if: inputs.profile != 'none'
+        run: date -u +%F > data/PINNED
       - name: Build, document and fingerprint
-        run: |
-          date -u +%F > data/PINNED
-          make warehouse fingerprints catalog
+        run: make warehouse fingerprints catalog
       - name: Rebuild the dashboard's data and the thesis from this snapshot
         id: site
         continue-on-error: true
@@ -98,7 +102,9 @@ jobs:
           if [ "$tree" = "$(git rev-parse -q --verify "$parent^{tree}" || true)" ]; then
             echo "Nothing new to commit"
           else
-            commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Snapshot $(date -u +%F)")
+            msg="Snapshot $(cat data/PINNED)"
+            if [ "${{ inputs.profile }}" = none ]; then msg="$msg, rebuilt without fetching"; fi
+            commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "$msg")
             git push origin "$commit:refs/heads/data/nightly"
           fi
       - name: Report a failed check
