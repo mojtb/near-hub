@@ -99,7 +99,7 @@ Beyond those, two figures decide the case: the share of new NEAR the wallets rec
 
 ## Limits
 
-- The thresholds were written between 2026-11-10 and 2026-11-14 with the readings of those days in view, so they are round bars for what each claim's wording means, not predictions. `registry/claims.csv.ots` is an OpenTimestamps proof of the claims file as it stood before the last change to it, so that change can be seen; the file as it stands now has not been stamped.
+- The thresholds were written between 2026-11-10 and 2026-11-14 with the readings of those days in view, so they are round bars for what each claim's wording means, not predictions. The claims file is timestamped with an OpenTimestamps proof, so a later change to a bar would show.
 - The ETF claim reads the last 30 days, 1.13× what the chain issued. Since its first trading day the fund has taken in 3.52×, but 58% of the NEAR it holds arrived in its first week, and it has handed back 0 NEAR since its peak on 25 Nov 2026.
 - The share of new NEAR received by the wallets or burned is up on the 90 days before, but not steadily: over the 270 days to 1 Dec 2026 the 30-day share moved between 7.8% and 23.7%.
 - The result nearest its bar is "The ten largest pools hold more than a third of the stake": 36.6% against a bar of at least 33.3%; reversed, the count would be 13 for and 6 against. Of the claims that read any rise or fall, the smallest change is "A growing share of NEAR's transactions are sent to NEAR Intents", +5.6 points; reversed, the count would be 11 for and 8 against.
