@@ -200,8 +200,10 @@ etf = one("""
            arg_max(flow_to_issuance_30d_ratio, date_day) as ratio_30d,
            arg_max(cumulative_flow_to_issuance_ratio, date_day) as ratio_all
     from f""")
+# The offsets claim reads the newest full day, not the settled day: issuance, burn and receipts are final once a day ends
+offsets_day = one("select as_of_date as d from gold.fct_thesis_scorecard where claim_id = 'offsets_are_rising'")["d"]
 offset_range = one(f"""select min(offset_share) as low, max(offset_share) as high from gold.fct_net_dilution_daily
-                       where date_day > date '{settled}' - 270 and date_day <= date '{settled}'""")
+                       where date_day > date '{offsets_day}' - 270 and date_day <= date '{offsets_day}'""")
 zec_month = one("""
     select sum(amount_in_usd) filter (where origin_symbol = 'ZEC' or destination_symbol = 'ZEC') / sum(amount_in_usd) as v,
            max(date_day) as d
@@ -263,7 +265,7 @@ thin = [
     f"the fund has taken in {etf['ratio_all']:.2f}×, but that figure leans on its start: {pct(etf['first_week_near'] / etf['held_near'], 0)} "
     f"of the NEAR arrived in its first week, and it has handed back {near(etf['peak_near'] - etf['held_near'])} since its peak on "
     f"{day(etf['peak_day'])}.",
-    f"- The share of new NEAR received by the wallets or burned is up on the 90 days before, but it has not climbed steadily: over the 270 days to {day(settled)} "
+    f"- The share of new NEAR received by the wallets or burned is up on the 90 days before, but it has not climbed steadily: over the 270 days to {day(offsets_day)} "
     f"the 30-day share moved between {pct(offset_range['low'])} and {pct(offset_range['high'])}.",
     *([near_line] if nearest or least else []),
     f"- The fee-growth claim has read the median peer since {day(FEE_MOVED)}. Against the fastest peer, as it read before, the "
@@ -1132,7 +1134,7 @@ def page() -> list[str]:
         f"{pct(etf['first_week_near'] / etf['held_near'], 0)} of the NEAR it holds arrived in its first week, and it has "
         f"handed back {near(etf['peak_near'] - etf['held_near'])} since its peak on {day(etf['peak_day'])}.",
         f"- The share of new NEAR received by the wallets or burned is up on the 90 days before, but not steadily: over the "
-        f"270 days to {day(settled)} the 30-day share moved between {pct(offset_range['low'])} and "
+        f"270 days to {day(offsets_day)} the 30-day share moved between {pct(offset_range['low'])} and "
         f"{pct(offset_range['high'])}.",
         *([nearest_line] if nearest or least else []),
         *([f"- {close_calls[len(leaning)]} {' '.join(leans(c) for c in leaning)} {IF_ALL[len(leaning)].capitalize()}, "

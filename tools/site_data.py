@@ -64,15 +64,24 @@ def columns(sql, digits=4):
     return {k: [r[k] for r in data] for k in (data[0] if data else {})}
 
 
-# Three cut-off days, all read from the data. The last full day for most series. Intents fees and revenue stop two
-# days earlier, because those days can still be revised (is_fee_revenue_provisional). The Intents mix by chain and
-# asset uses the window of the last hand reading of NEAR's Dune dashboard, so it can sit beside that reading's
-# confidential share.
+# The cut-off days, all read from the data. The last full day for most series. Intents fees and revenue are final a few
+# days earlier, on the settled day (is_fee_revenue_provisional): the scorecard, the Market page's multiples and the
+# series that stop there wait for it. The 30-day figures on new NEAR, burn, the price, what the revenue wallets received
+# and staking do not change once a day has ended, so they read the newest full day (NEW_DAY); the figures on the pages
+# that rest on fees read the newest day with fees (FEE_NEW), and the page marks them while it is past the settled day.
+# tools/horizon explains both. The Intents mix by chain and asset uses the window of the last hand reading of NEAR's
+# Dune dashboard, so it can sit beside that reading's confidential share.
+from tools.horizon import (break_even_on, break_even_sql, check_break_even, growth_on, horizon_on, horizon_sql,  # noqa: E402
+                           newest_days)
+
 LAST_DAY = one("select max(date_day) d from gold.fct_supply_daily")["d"]
 FEE_DAY = one("select max(date_day) d from gold.fct_intents_daily where not is_fee_revenue_provisional")["d"]
+NEWEST = newest_days(con)
+NEW_DAY, FEE_NEW = NEWEST["dilution"], NEWEST["fees"]
 DUNE_READ = one("select max(snapshot_date) d from gold.fct_intents_dashboard_readings")["d"]
 DUNE_DAY = one(f"select date '{DUNE_READ}' - interval 1 day d")["d"]
 LAST, FEES, DUNE = f"date '{LAST_DAY}'", f"date '{FEE_DAY}'", f"date '{DUNE_DAY:%Y-%m-%d}'"
+NEW, FNEW = f"date '{NEW_DAY}'", f"date '{FEE_NEW}'"
 window = lambda end: f"date_day > {end} - interval 30 day and date_day <= {end}"
 D30, F30, U30 = window(LAST), window(FEES), window(DUNE)
 full_week = lambda end: f"date_trunc('week', date_day) + interval 6 day <= {end}"
@@ -258,10 +267,12 @@ wallet30 = table(f"""
 base30 = one(f"""
   select sum(minted_near) minted, sum(burn_near) burn, sum(treasury_reward_near) treasury
   from gold.fct_supply_daily where {D30}""")
+# The 30 days to the newest day with fees, settled or not: the Intents page's fees and the Revenue page's bill read them,
+# and mark them while those days run past the settled day
 intents30 = one(f"""
   select sum(volume_usd) vol, sum(fees_usd) fees, sum(revenue_usd) rev,
          sum(fees_usd) fees_page
-  from gold.fct_intents_daily where {F30}""")
+  from gold.fct_intents_daily where {window(FNEW)}""")
 intents_all = one(f"""
   select sum(volume_usd) vol, sum(fees_usd) fees, sum(revenue_usd) rev,
          sum(public_swaps) swaps, count(*) as n_days
@@ -340,30 +351,29 @@ open_claims = [r for r in all_claims if r["stands"] == "open"]
 tally = {k: sum(1 for r in all_claims if r["stands"] == k) for k in ("for", "against", "open")}
 
 # `recv` and `burnt` are the two parts of `offs`: the NEAR the revenue wallets received and the NEAR burned, each
-# over the NEAR minted in the same 30 days. Only the burned part leaves supply.
+# over the NEAR minted in the same 30 days. Only the burned part leaves supply. They run to the newest full day, since
+# none of them changes once a day has ended.
 dilution = columns(f"""
   select date_day d, offset_share offs, gross_inflation_rate gross, net_inflation_rate net,
          nominal_staking_yield_rate nominal_yield, real_staking_yield_rate real_yield, staked_share staked,
          minted_30d_usd minted_usd, revenue_inflow_30d_usd revenue_usd,
          revenue_inflow_30d_near / nullif(minted_30d_near, 0) recv, burn_30d_near / nullif(minted_30d_near, 0) burnt
-  from gold.fct_net_dilution_daily where date_day >= date '2025-01-01' and date_day <= {FEES} order by 1""", 5)
-dilution_now = one(f"select * from gold.fct_net_dilution_daily where date_day = {FEES}")
+  from gold.fct_net_dilution_daily where date_day >= date '2025-01-01' and date_day <= {NEW} order by 1""", 5)
+dilution_now = one(f"select * from gold.fct_net_dilution_daily where date_day = {NEW}")
 
-scenarios = table("select * from gold.fct_deflation_scenarios order by scenario_id, capture_case", 6)
+# The break-even scenarios, worked out as gold.fct_deflation_scenarios works them out, over the 30 days to the newest day
+# with fees. On the settled day the same arithmetic must give the warehouse's own answer, or a page and the scorecard
+# would disagree about what one figure means.
+check_break_even(con)
+scenarios = [{k: clean(v, 6) for k, v in r.items()} for r in break_even_on(con, FEE_NEW).values()]
 
 # ---- The home page's hero: the newest full day ------------------------------------------------------------------------
-# The rest of the page waits for the settled day; the hero and the case under it read the newest full day, as
-# tools/horizon explains. Two of the hero's figures rest on Intents fees, which can still be revised for a few nights:
-# NEAR's share of fees and the volume to break even, with the years to it. They read the newest days all the same, and
-# `settled` tells the page the last day whose fees are final, so it marks the figures that read days after it.
-from tools.horizon import break_even_on, check_break_even, growth_on, horizon_on, newest_days  # noqa: E402
-
-NEWEST = newest_days(con)
-HERO_DAY, HERO_FEE_DAY = NEWEST["dilution"], NEWEST["fees"]
-hero_dilution = one(f"select * from gold.fct_net_dilution_daily where date_day = date '{HERO_DAY}'")
-# On the settled day the same arithmetic must give the warehouse's own answer, or the hero and the Revenue page would
-# disagree about what one figure means
-check_break_even(con)
+# The hero and the case under it read the newest full day, as the subject pages do (above). Two of the hero's figures
+# rest on Intents fees, which can still be revised for a few nights: NEAR's share of fees and the volume to break even,
+# with the years to it. They read the newest days all the same, and `settled` tells the page the last day whose fees are
+# final, so it marks the figures that read days after it.
+HERO_DAY, HERO_FEE_DAY = NEW_DAY, FEE_NEW
+hero_dilution = dilution_now
 hero_years = {r["scenario_id"]: r["years_to_breakeven"] for r in horizon_on(con, HERO_FEE_DAY) if r["pace"] == "measured"}
 hero_break_even = {sid: {"scenario_id": sid, "as_of_date": r["as_of_date"], "price_usd": r["price_usd"],
                          "breakeven_volume_multiple": r["breakeven_volume_multiple"], "years_to_breakeven": hero_years[sid]}
@@ -961,10 +971,11 @@ venear_weeks = columns(f"""
 
 # ---- The Supply page ----
 # Issuance as a yearly rate over 30 days, from the first window that lies wholly after issuance began, and the same
-# after burn and buybacks. The second waits on what the revenue wallets received, so it stops at the settled day.
+# after burn and buybacks. The second rests on what the revenue wallets received, so it runs to the newest day with a
+# dollar figure.
 issuance_daily = columns(f"""
   select date_day as d, gross_inflation_rate as gross,
-         case when date_day <= {FEES} then net_inflation_rate end as net
+         case when date_day <= {NEW} then net_inflation_rate end as net
   from gold.fct_net_dilution_daily
   where gross_inflation_rate is not null and date_day <= {LAST}
     and date_day >= (select min(date_day) from gold.fct_supply_daily where minted_near > 0) + 29
@@ -992,7 +1003,7 @@ treasury_out = table(f"""
 # per token over 90 days, weighted by the NEAR each has staked) and issuance (30 days). A liquid staking reading shows
 # the first block of its day, so it is dated to the day before. LiNEAR is left out: its price stands still for days
 # at a time. Daily readings begin on 2025-01-01 for stNEAR and later for rNEAR, so `tokens` says how many the rate
-# rests on. The rates stop at the settled day, as the page's other 30-day figures do.
+# rests on. The rates run to the newest full day, as the page's other 30-day figures do.
 LST_PAID = """
     with p as (select snapshot_date as d, token, price_near, delegated_near from gold.fct_lst_snapshot
                where token in ('stNEAR', 'rNEAR') and snapshot_date >= date '2025-01-01')
@@ -1005,7 +1016,7 @@ yield_daily = columns(f"""
   with y as ({LST_PAID})
   select n.date_day as d, n.nominal_staking_yield_rate as before_fees, y.liquid, y.tokens, n.gross_inflation_rate as issuance
   from gold.fct_net_dilution_daily n left join y using (date_day)
-  where n.nominal_staking_yield_rate is not null and n.date_day >= date '2025-01-01' and n.date_day <= {FEES}
+  where n.nominal_staking_yield_rate is not null and n.date_day >= date '2025-01-01' and n.date_day <= {NEW}
   order by 1""", 6)
 # Beside that rate: what the same two tokens grew by over the full 365 days, their share of all stake, the days
 # this year on which LiNEAR's price did not move, and the net staking rate the Bitwise fund reports
@@ -1014,14 +1025,14 @@ staking_facts = one(f"""
              where token in ('stNEAR', 'rNEAR')),
        y as (select sum((a.price_near / b.price_near - 1) * a.delegated_near) / sum(a.delegated_near) as year_growth,
                     sum(a.delegated_near) as staked
-             from p a join p b on b.token = a.token and b.d = a.d - 365 where a.d = {FEES} + 1),
+             from p a join p b on b.token = a.token and b.d = a.d - 365 where a.d = {NEW} + 1),
        st as (select avg(stake) as stake from (select approx_date_day as d, avg(total_stake_near) as stake
                                                from gold.fct_validator_summary group by 1)
-              where d > {FEES} - interval 30 day and d <= {FEES}),
+              where d > {NEW} - interval 30 day and d <= {NEW}),
        li as (select count(*) filter (where price_near = before) as still, count(*) as days
               from (select snapshot_date, price_near, lag(price_near) over (order by snapshot_date) as before
                     from gold.fct_lst_snapshot where token = 'LiNEAR')
-              where snapshot_date >= date_trunc('year', {FEES}) and snapshot_date <= {FEES} + 1),
+              where snapshot_date >= date_trunc('year', {NEW}) and snapshot_date <= {NEW} + 1),
        etf as (select net_staking_rate as rate, date_day as d from gold.fct_etf_nrr_daily
                where net_staking_rate is not null and date_day <= {LAST} order by date_day desc limit 1)
   select y.year_growth, y.staked / st.stake as share_of_stake, li.still as linear_still_days, li.days as linear_days,
@@ -2054,11 +2065,10 @@ rivals = table(f"""
   order by vol_q desc nulls last, service_id""", 0)
 
 # THE HORIZON. Years for Intents volume to reach the break-even multiple at the growth measured over the last year and
-# at three round rates, today and at the end of HSP-029's ramp. The rows and the query come from tools/horizon.py, which
-# THESIS.md reads too, so both print the same years. years_to_breakeven is null when a pace is not above zero.
-from tools.horizon import HORIZON_SQL, horizon as horizon_rows  # noqa: E402
-
-horizon = {"sql": HORIZON_SQL, "rows": [{k: clean(v, 6) for k, v in r.items()} for r in horizon_rows(con)]}
+# at three round rates, today and at the end of HSP-029's ramp, over the 30 days to the newest day with fees. The rows
+# and the query come from tools/horizon.py, which the thesis page reads too, so both print the same years; THESIS.md
+# prints them on the settled day. years_to_breakeven is null when a pace is not above zero.
+horizon = {"sql": horizon_sql(FEE_NEW), "rows": [{k: clean(v, 6) for k, v in r.items()} for r in horizon_on(con, FEE_NEW)]}
 
 # THE POOL'S HISTORY, READ FROM THE CHAIN. At each month end the intents.near contract's balances of wNEAR, the
 # stablecoins and the pool's other main assets, valued at prices from outside NEAR, beside the dashboard's value of
@@ -2828,6 +2838,9 @@ thesis = {
     # Nine decimals, so a figure the page works out from these rates agrees with the warehouse to the dollar
     "dilutionNow": {k: clean(v, 9) for k, v in dilution_now.items()},
     "scenarios": scenarios,
+    # The queries behind the scenarios, as the page prints them: all of them, and the one the Supply model opens on
+    "scenariosSql": break_even_sql(FEE_NEW),
+    "modelSql": break_even_sql(FEE_NEW, "scenario_id = 'current' and capture_case = 'measured'"),
     "unitEconomics": unit_economics,
     "channelMonths": channel_months,
     "channelPrices": channel_prices,
@@ -2887,9 +2900,10 @@ bronze_files = sum(1 for path in sorted((ROOT / "data" / "bronze" / "_manifest")
 data_tests = sum(1 for node in manifest["nodes"].values() if node["resource_type"] == "test") + len(manifest.get("unit_tests", {}))
 
 # ---- The days after the settled day ----------------------------------------------------------------------------------
-# Seven charts over time are drawn to the newest full day. Their days after the settled day are kept apart here, so
-# that no headline figure but the hero's (above, which marks those it draws from fees) reads them. The page appends them to those charts, and where a figure can still be revised
-# (fees, multiples built on fees, other chains' DEX volume) the chart marks those days.
+# Five charts over time are drawn to the newest full day from series that otherwise stop on the settled day: fees,
+# multiples built on fees and other chains' DEX volume, which can still be revised. Their days after the settled day
+# are kept apart here; the page appends them to those charts and marks them, and reads them for a headline figure only
+# where it marks that figure too.
 AFTER = f"date_day > {FEES} and date_day <= {LAST}"
 soft = {
     "market": columns(f"""
@@ -2901,15 +2915,6 @@ soft = {
     "fees": columns(f"""
       select date_day as d, fees_usd as fee, volume_usd as vol
       from gold.fct_intents_daily where {AFTER} order by 1""", 0),
-    "dilution": columns(f"""
-      select date_day as d, revenue_inflow_30d_near / nullif(minted_30d_near, 0) as recv,
-             burn_30d_near / nullif(minted_30d_near, 0) as burnt
-      from gold.fct_net_dilution_daily where {AFTER} order by 1""", 5),
-    "yields": columns(f"""
-      with y as ({LST_PAID})
-      select n.date_day as d, n.nominal_staking_yield_rate as before_fees, y.liquid, n.gross_inflation_rate as issuance
-      from gold.fct_net_dilution_daily n left join y using (date_day)
-      where n.nominal_staking_yield_rate is not null and {AFTER} order by 1""", 6),
     "multiples": columns(f"""
       select date_day as d, max(multiple) filter (where chain_id = 'near') as near,
              median(multiple) filter (where chain_id <> 'near') as peer
@@ -2938,7 +2943,9 @@ soft = {
 payload = {
     "asOf": clean(LAST_DAY),
     "pinned": (ROOT / "data" / "PINNED").read_text().strip(),
-    "windows": {"last": clean(LAST_DAY), "fees": clean(FEE_DAY), "dune": clean(DUNE_DAY), "duneRead": clean(DUNE_READ)},
+    # `fees` is the settled day; `feesTo` the newest day with fees, settled or not, which the marked figures read to
+    "windows": {"last": clean(LAST_DAY), "fees": clean(FEE_DAY), "feesTo": clean(FEE_NEW), "dune": clean(DUNE_DAY),
+                "duneRead": clean(DUNE_READ)},
     "latest": {k: clean(v) for k, v in latest.items()},
     "base30": {k: clean(v) for k, v in base30.items()},
     "intents30": {k: clean(v) for k, v in intents30.items()},
