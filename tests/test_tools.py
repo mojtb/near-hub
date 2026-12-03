@@ -246,6 +246,34 @@ def test_every_subject_on_the_dashboard_has_a_page():
     assert [(f"s-{sid}", name) for sid, name in subjects] == [(p.key, p.name) for p in PAGES if p.key.startswith("s-")]
 
 
+def test_a_question_is_named_by_its_id_alone():
+    """A question's address is its id on its subject's page (nearhub.tech/supply/#burn), with a chart's after two
+    dashes, so no question takes an id the scripts read as something else: a page, an element the site writes, or a
+    place in a page of text. Each link names a page or a question, and none a question as it was written before
+    (#a-burn), a form the scripts still read."""
+    import re
+
+    from tools import site_pages
+
+    site = REPO / "site"
+    app = (site / "shared" / "app.js").read_text()
+    ids = set(site_pages.question_ids())
+    assert len(ids) > 70
+    assert not ids & ({p.key for p in site_pages.PAGES} | {p.slug for p in site_pages.PAGES})
+    written, prefixes = set(), {"a-", "s-"}
+    for path in (site / "index.html", site / "thesis" / "index.html", site / "about" / "index.html",
+                 *(site / "shared").glob("*.js")):
+        text = path.read_text()
+        written |= set(re.findall(r'\bid="([\w-]+)"', text))
+        prefixes |= set(re.findall(r'\bid="([a-z]+-)\$\{', text))
+    assert not ids & written
+    assert not [i for i in ids if "--" in i or i.startswith(tuple(prefixes))]
+    for to in re.findall(r'href="#([^"$]*)"', app) + re.findall(r"\bto:'([^']*)'", app):
+        assert to.split("--")[0] in ids or re.fullmatch(r"s-[a-z]+|overview|sources|library", to), to
+    for path in (site / "shared" / "app.js", site / "index.html", site / "thesis" / "index.html"):
+        assert not re.search(r"""(?:href="[^"]*#|to:')a-""", path.read_text()), path
+
+
 def _page_text(doc: str) -> str:
     """The words a reader sees in a page's <main>, with the spaces evened out."""
     import html
@@ -333,8 +361,8 @@ def test_about_page_is_written_from_its_markdown():
 
 def test_markdown_for_the_pages_of_text():
     """The Markdown the pages of text are written from: an underscore inside a word stays a letter, a pipe in a table
-    cell stays in its cell, a heading never takes an id the site's scripts read as a page, and links are added only
-    where THESIS.md names a claim, a table or a subject page."""
+    cell stays in its cell, a heading never takes an id the site's scripts read as a page or a question, and links are
+    added only where THESIS.md names a claim, a table or a subject page."""
     import pytest
 
     from tools import site_pages
@@ -344,7 +372,9 @@ def test_markdown_for_the_pages_of_text():
     assert site_pages.table_cells(r"| a \| b | c |") == ["a | b", "c"]
     assert site_pages.heading_id("The sample prompt's hypothesis", set()) == "the-sample-prompts-hypothesis"
     with pytest.raises(SystemExit):
-        site_pages.heading_id("A note", set())  # a-note would read as a question
+        site_pages.heading_id("A note", set())  # a- in front is how a question was written before
+    with pytest.raises(SystemExit):
+        site_pages.heading_id("Burn", set())  # burn is a question's id, its address on the Supply page
     assert site_pages.with_page_links("charted on the Usage and Capital pages; the Supply page") == \
         "charted on the [Usage](usage/) and [Capital](capital/) pages; [the Supply page](supply/)"
     assert site_pages.with_table_links("(fct_peer_daily, `gold.fct_peer_daily`, fct_nope)", {"fct_peer_daily"}) == \
