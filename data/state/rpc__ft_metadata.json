@@ -4921,6 +4921,10 @@
    "decimals": 18,
    "symbol": "CATPOP"
   },
+  "catqubit.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "CATQUBIT"
+  },
   "catrinky-62528b.launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "CATRINKY"
@@ -30002,6 +30006,10 @@
   "tiffany.nearlytrade.near": {
    "decimals": 18,
    "symbol": "TIFFANY"
+  },
+  "time.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TIME"
   },
   "time.tkn.near": {
    "decimals": 18,

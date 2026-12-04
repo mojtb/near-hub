@@ -7,19 +7,19 @@ etf_took_in_more_than_issuance,bull,The Bitwise ETF took in more NEAR than the c
 fee_base_is_widening,bull,More partners pay meaningful fees than a quarter ago,0.375,>=,0.0,holds,2026-11-30
 fees_depend_on_one_partner,bear,One partner supplies more than half of 1Click's fees,0.7242834231,>=,0.5,holds,2026-11-30
 foundation_float_is_an_overhang,bear,The NEAR Foundation's liquid NEAR is a large overhang on the float,,,,not_testable,
-intents_is_gaining_share,bull,NEAR Intents is taking a growing share of on-chain trading,0.6293970215,>=,0.0,holds,2026-10-31
+intents_is_gaining_share,bull,NEAR Intents is taking a growing share of on-chain trading,0.6293970219,>=,0.0,holds,2026-10-31
 intents_share_of_transactions_is_rising,bull,A growing share of NEAR's transactions are sent to NEAR Intents,0.056080734,>=,0.0,holds,2026-11-30
 intents_volume_leads_usage,bull,Intents volume leads network usage: usage rises in the weeks after volume does,0.2066261376,,,not_settled,2026-11-29
 liquid_staking_is_shrinking,bear,Less NEAR sits in liquid staking than a year ago,-0.2533468298,<=,0.0,holds,2026-12-04
 near_ai_has_paying_users,bull,NEAR AI has paying users,,,,not_testable,
 near_fees_outgrew_the_median_peer,bull,NEAR's application fees grew faster than the median peer's over the last three complete months,0.7451627864,>=,0.0,holds,2026-10-31
 near_is_dearer_than_the_median_peer,bear,NEAR trades above the median peer on application fees,1.2657355126,>=,1.0,holds,2026-11-28
-offsets_are_rising,bull,Burn and the NEAR the revenue wallets receive are a larger share of issuance than in the 90 days before,0.07324083,>=,0.0,holds,2026-12-02
-revenue_reaches_the_wallets,bull,The revenue NEAR reports arrives on chain: what its wallets received is within 10% of its own monthly series,0.1598694137,<=,0.1,fails,2026-12-03
+offsets_are_rising,bull,Burn and the NEAR the revenue wallets receive are a larger share of issuance than in the 90 days before,0.0699413457,>=,0.0,holds,2026-12-03
+revenue_reaches_the_wallets,bull,The revenue NEAR reports arrives on chain: what its wallets received is within 10% of its own monthly series,0.1628861986,<=,0.1,fails,2026-12-03
 revenue_wallets_keep_their_near,bull,The revenue wallets keep the NEAR they receive: under 5% of it has left,0.0120325771,<=,0.05,holds,2026-12-03
 solvers_are_few,bear,A few market makers fill most Intents volume,,,,not_testable,
-ten_pools_hold_a_third,bear,The ten largest pools hold more than a third of the stake,0.3669790457,>=,0.3334,holds,2026-12-02
+ten_pools_hold_a_third,bear,The ten largest pools hold more than a third of the stake,0.366785455,>=,0.3334,holds,2026-12-03
 unlocks_are_behind,bull,The unlock schedule is spent: under 1% of supply is still locked,0.0015100857,<=,0.01,holds,2026-12-03
-usage_is_falling,bear,Fewer accounts sign transactions on NEAR than six months ago,-0.3346797254,<=,-0.1,holds,2026-12-02
+usage_is_falling,bear,Fewer accounts sign transactions on NEAR than six months ago,-0.3306581474,<=,-0.1,holds,2026-12-03
 volume_stayed_above_2bn_a_month,bull,Intents volume was at least $2B in each of the last three complete months,3201836830.3036947,>=,2000000000.0,holds,2026-10-31
 zcash_is_on_a_fifth_of_volume,bear,Zcash is on one side of at least a fifth of 1Click volume,0.1689676457,>=,0.2,fails,2026-11-30
