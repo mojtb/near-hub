@@ -239,9 +239,15 @@ minted_ytd as (
     where s.date_day >= date_trunc('year', p.date_day) and s.date_day <= p.date_day
 ),
 
+-- The newest balance FastNear reports for each crawled wallet: the balance at the end of the block of its newest
+-- transfer. RPC reads view_account in the same run, so the two are minutes apart. The last day of
+-- fct_wallet_balance_daily would not do: it stops at dim_date's last day, and on 2026-12-04, when NEAR's volume for the
+-- day before was not out yet, it compared buybacks.multisignature.near's balance of two days earlier with a read that
+-- followed a day of 87 transfers in.
 wallets_latest as (
-    select account_id, arg_max(balance_near, date_day) as balance_near
-    from {{ ref('fct_wallet_balance_daily') }}
+    select account_id, arg_max({{ yocto_to_near('end_of_block_balance_raw') }}, block_height) as balance_near
+    from {{ ref('stg_fastnear__transfers') }}
+    where asset_id = 'native:near' and end_of_block_balance_raw is not null
     group by account_id
 ),
 
@@ -824,7 +830,7 @@ checks as (
         3.0, 'same_upstream'
 
     union all select 'wallet_balance_transfers_vs_chain', 'Native balance, NEAR', w.account_id,
-        'FastNear running balance', w.balance_near,
+        'FastNear balance after the newest transfer', w.balance_near,
         'RPC view_account', e.balance_near,
         1.0, 'independent'
     from wallets_latest w left join {{ ref('dim_entity') }} e using (account_id)

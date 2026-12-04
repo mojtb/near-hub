@@ -22,7 +22,7 @@ from pathlib import Path
 import duckdb
 
 from tools.horizon import offset_before, rating, recent_change
-from tools.horizon import break_even_on, horizon, horizon_on, newest_days
+from tools.horizon import NEWEST_FULL_DAY, break_even_on, horizon, horizon_on, newest_days
 
 ROOT = Path(__file__).resolve().parents[1]
 WAREHOUSE = ROOT / "data" / "warehouse.duckdb"
@@ -117,7 +117,7 @@ two_ways = (
 ) if by_reading["state"] and by_reading["direction"] else ""
 
 settled = one("select max(date_day) as d from gold.fct_intents_daily where not is_fee_revenue_provisional")["d"]
-last_day = one("select max(date_day) as d from gold.fct_supply_daily")["d"]
+last_day = one(f"select {NEWEST_FULL_DAY} as d")["d"]
 pinned = (ROOT / "data" / "PINNED").read_text().strip()
 dilution = one(f"select * from gold.fct_net_dilution_daily where date_day = date '{settled}'")
 # The share of new NEAR has two parts, and only the burned part leaves supply: the revenue wallets hold what they

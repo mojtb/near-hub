@@ -21,6 +21,7 @@ from typing import List, Tuple
 import duckdb
 
 from tools.catalog import verdict
+from tools.horizon import NEWEST_FULL_DAY
 from tools.site_pages import PAGES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,12 +67,12 @@ def build_noscript_summary(con: duckdb.DuckDBPyConnection) -> str:
     # The verdict on the newest day, as the home page's case reads it; the README keeps the settled day
     v_html = _md_bold_to_html(verdict(con, newest=True))
     # The hero's own day: the newest full day, as tools/site_data picks it, since these figures are final once it ends
-    d_day, minted_usd, rev_usd, offset_share = con.execute("""
+    d_day, minted_usd, rev_usd, offset_share = con.execute(f"""
         select date_day, minted_30d_usd, revenue_inflow_30d_usd, offset_share
         from gold.fct_net_dilution_daily
         where date_day = (select max(date_day) from gold.fct_net_dilution_daily
                           where minted_30d_usd is not null
-                            and date_day <= (select max(date_day) from gold.fct_supply_daily))
+                            and date_day <= {NEWEST_FULL_DAY})
     """).fetchone()
     tables_n, cols_n = con.execute(
         "select count(distinct table_name), count(*) from information_schema.columns where table_schema = 'gold'"
