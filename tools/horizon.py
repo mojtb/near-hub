@@ -103,14 +103,24 @@ def offset_before(con, day=None) -> float | None:
 # multiples and the years to them rest on Intents fees, which can still be revised for a few nights: they read the
 # newest day with fees, and a page marks them when that is past the settled day.
 
+# The newest full day is the newest day that supply, the market and the chain all have. Supply comes from NearBlocks'
+# block stats, while the market and chain tables run on dim_date, whose last day is the newest day of NEAR's Intents
+# volume. When a source has not yet published the day before (the run that GitHub started at 02:05 UTC on 2026-12-04
+# had supply for 2026-12-03 but no market or chain row), the site and THESIS.md stop at the day all three share instead
+# of reading a day that is half there.
+NEWEST_FULL_DAY = """(select least((select max(date_day) from gold.fct_supply_daily),
+                       (select max(date_day) from gold.fct_market_daily),
+                       (select max(date_day) from gold.fct_chain_daily)))"""
+
+
 def newest_days(con) -> dict:
     """`dilution`: the newest full day with a 30-day dollar figure; `fees`: the newest day with fees, settled or not;
     `settled`: the newest day whose fees are final."""
-    return dict(zip(("dilution", "fees", "settled"), con.execute("""
+    return dict(zip(("dilution", "fees", "settled"), con.execute(f"""
         select (select max(date_day) from gold.fct_net_dilution_daily where minted_30d_usd is not null
-                  and date_day <= (select max(date_day) from gold.fct_supply_daily)),
+                  and date_day <= {NEWEST_FULL_DAY}),
                (select max(date_day) from gold.fct_intents_daily where volume_usd is not null and fees_usd is not null
-                  and revenue_usd is not null and date_day <= (select max(date_day) from gold.fct_supply_daily)),
+                  and revenue_usd is not null and date_day <= {NEWEST_FULL_DAY}),
                (select max(date_day) from gold.fct_intents_daily where not is_fee_revenue_provisional)""").fetchone()))
 
 

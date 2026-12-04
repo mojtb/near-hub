@@ -17,7 +17,10 @@ name: Nightly snapshot
 
 on:
   schedule:
-    - cron: "23 1 * * *"
+    # 08:23 UTC, so the day before is out at every source. NEAR's own Intents volume (revenue.near.org, and DefiLlama,
+    # which copies it) was still missing the day before at 02:05 UTC on 2026-12-04, when GitHub started a run set for
+    # 01:23. Runs that started from 07:19 UTC onward always had it. GitHub can start a scheduled run hours late.
+    - cron: "23 8 * * *"
   workflow_dispatch:
     inputs:
       profile:
