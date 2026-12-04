@@ -1,6 +1,6 @@
 # The long case for NEAR, and what the data says about it
 
-_The text of the site's thesis page, nearhub.tech/thesis/, written by `make thesis` with THESIS.md from the warehouse pinned at 2026-12-03: data through 1 Dec 2026, fees and revenue settled through 26 Nov 2026. THESIS.md gives the whole case and how each claim is measured._
+_The text of the site's thesis page, nearhub.tech/thesis/, written by `make thesis` with THESIS.md from the warehouse pinned at 2026-12-02: data through 1 Dec 2026, fees and revenue settled through 26 Nov 2026. THESIS.md gives the whole case and how each claim is measured._
 
 ## The verdict
 

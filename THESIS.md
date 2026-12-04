@@ -1,6 +1,6 @@
 # The long case for NEAR, and what the data says about it
 
-_Written by `make thesis` from the warehouse pinned at 2026-12-03: data through 1 Dec 2026, fees and revenue settled through 26 Nov 2026. Every figure is read from the warehouse, so none is typed. To change a claim or its bar, edit `registry/claims.csv`; to change the wording, edit `tools/thesis.py`._
+_Written by `make thesis` from the warehouse pinned at 2026-12-02: data through 1 Dec 2026, fees and revenue settled through 26 Nov 2026. Every figure is read from the warehouse, so none is typed. To change a claim or its bar, edit `registry/claims.csv`; to change the wording, edit `tools/thesis.py`._
 
 The same scorecard, with a chart and the query behind every claim, is on the dashboard at [nearhub.tech](https://nearhub.tech).
 

@@ -1048,6 +1048,10 @@
    "decimals": 18,
    "symbol": "ADCOIN"
   },
+  "addicted.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "ADDICTED"
+  },
   "adg.tkn.near": {
    "decimals": 18,
    "symbol": "ADG"
@@ -1367,6 +1371,10 @@
   "aiml.nearlytrade.near": {
    "decimals": 18,
    "symbol": "AIML"
+  },
+  "aine33.gaypad.j1-racing.near": {
+   "decimals": 24,
+   "symbol": "AINE33"
   },
   "ainear.nearlyops.near": {
    "decimals": 24,
@@ -3951,6 +3959,10 @@
    "decimals": 18,
    "symbol": "BODYA"
   },
+  "bodyguard-2.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "BODYGUARD"
+  },
   "bodyguard.nearlytrade.near": {
    "decimals": 18,
    "symbol": "BODYGUARD"
@@ -4601,6 +4613,10 @@
   "business.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "BUSINESS"
+  },
+  "buster.wristory.near": {
+   "decimals": 18,
+   "symbol": "BUSTERS"
   },
   "busya.nearlytrade.near": {
    "decimals": 18,
@@ -6932,6 +6948,10 @@
   "dove77.nearlytrade.near": {
    "decimals": 18,
    "symbol": "DOVE77"
+  },
+  "downbad.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "DOWNBAD"
   },
   "dprk.nearlytrade.near": {
    "decimals": 18,
@@ -11900,6 +11920,10 @@
    "decimals": 18,
    "symbol": "IMG_8327"
   },
+  "iminu.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "IMINU"
+  },
   "imminent-1905.meme-cooking.near": {
    "decimals": 18,
    "symbol": "IMMINENT"
@@ -13247,6 +13271,26 @@
   "lantern.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "LANTERN"
+  },
+  "larp-2.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "LARP"
+  },
+  "larp-3.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "LARP"
+  },
+  "larp.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "LARP"
+  },
+  "larpcoin.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "LARPCOIN"
+  },
+  "larpinu.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "LARPINU"
   },
   "last-2.nearlytrade.near": {
    "decimals": 18,
@@ -14859,6 +14903,26 @@
    "decimals": 18,
    "symbol": "MLC"
   },
+  "mldsa.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "MLDSA"
+  },
+  "mmh2f01.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "MMH2F01"
+  },
+  "mmh7tsf.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "MMH7TSF"
+  },
+  "mmhamvo.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "MMHAMVO"
+  },
+  "mmhqbgm.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "MMHQBGM"
+  },
   "mmli-2.nearlytrade.near": {
    "decimals": 18,
    "symbol": "MMLI"
@@ -14878,6 +14942,38 @@
   "mmli.nearlytrade.near": {
    "decimals": 18,
    "symbol": "MMLI"
+  },
+  "mmna2a3.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "MMNA2A3"
+  },
+  "mmnbkqw.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "MMNBKQW"
+  },
+  "mmnfppp.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "MMNFPPP"
+  },
+  "mmnhq1n.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "MMNHQ1N"
+  },
+  "mmnjffp.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "MMNJFFP"
+  },
+  "mmnotwn.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "MMNOTWN"
+  },
+  "mmnpyu3.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "MMNPYU3"
+  },
+  "mmntv44.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "MMNTV44"
   },
   "mnga-1.launch.intear.near": {
    "decimals": 24,
@@ -15002,6 +15098,10 @@
   "mochlings.nearlytrade.near": {
    "decimals": 18,
    "symbol": "MOCHLINGS"
+  },
+  "modo.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "MODO"
   },
   "mogged.nearlytrade.near": {
    "decimals": 18,
@@ -15322,6 +15422,10 @@
   "mossvale.nearlytrade.near": {
    "decimals": 18,
    "symbol": "MOSSVALE"
+  },
+  "mostly.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "MOSTLY"
   },
   "mouse-1.nearlypadfun.near": {
    "decimals": 18,
@@ -19794,6 +19898,10 @@
    "decimals": 18,
    "symbol": "NI"
   },
+  "ni-8.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NI"
+  },
   "ni.cookinglabs.near": {
    "decimals": 18,
    "symbol": "NI"
@@ -21109,6 +21217,10 @@
   "ns.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NS"
+  },
+  "nsa.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NSA"
   },
   "nsai-2.cookinglabs.near": {
    "decimals": 18,
@@ -23342,6 +23454,10 @@
    "decimals": 18,
    "symbol": "PQC"
   },
+  "pqc.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "PQC"
+  },
   "pql.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "PQL"
@@ -23949,6 +24065,10 @@
    "decimals": 18,
    "symbol": "QBAT"
   },
+  "qbatman.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "QBATMAN"
+  },
   "qbonk.nearlytrade.near": {
    "decimals": 18,
    "symbol": "QBONK"
@@ -24054,6 +24174,10 @@
    "symbol": "QCAT"
   },
   "qcat-4.nearlydev.near": {
+   "decimals": 18,
+   "symbol": "QCAT"
+  },
+  "qcat-4.nearlytrade.near": {
    "decimals": 18,
    "symbol": "QCAT"
   },
@@ -24237,6 +24361,10 @@
    "decimals": 18,
    "symbol": "QGAT"
   },
+  "qgoat.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "QGOAT"
+  },
   "qhoot-2.nearlydev.near": {
    "decimals": 18,
    "symbol": "QHOOT"
@@ -24393,6 +24521,14 @@
    "decimals": 18,
    "symbol": "QNC"
   },
+  "qnear.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "QNEAR"
+  },
+  "qnear.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "QNEAR"
+  },
   "qnearkat.nearfitrade.near": {
    "decimals": 18,
    "symbol": "QNEARKAT"
@@ -24449,6 +24585,10 @@
    "decimals": 18,
    "symbol": "QRBITCOIN"
   },
+  "qrt.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "QRT"
+  },
   "qsem.nearfitrade.near": {
    "decimals": 18,
    "symbol": "QSEM"
@@ -24468,6 +24608,10 @@
   "qslum.nearlytrade.near": {
    "decimals": 18,
    "symbol": "QSLUM"
+  },
+  "qss.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "QSS"
   },
   "qstr.nearlytrade.near": {
    "decimals": 18,
@@ -24556,6 +24700,10 @@
   "qtc.token0nova.near": {
    "decimals": 18,
    "symbol": "QTC"
+  },
+  "qtcdog.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "QTCDOG"
   },
   "qtcinu.nearlytrade.near": {
    "decimals": 18,
@@ -24681,6 +24829,10 @@
    "decimals": 18,
    "symbol": "QUACK"
   },
+  "quanear.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "QUANEAR"
+  },
   "quant-2.nearlytrade.near": {
    "decimals": 18,
    "symbol": "QUANT"
@@ -24737,9 +24889,17 @@
    "decimals": 18,
    "symbol": "QUANTINALS"
   },
+  "quantinu.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "QUANTINU"
+  },
   "quants.nearlytrade.near": {
    "decimals": 18,
    "symbol": "QUANTS"
+  },
+  "quantum.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "QUANTUM"
   },
   "quantus-2.aidolsnova.near": {
    "decimals": 18,
@@ -29144,6 +29304,14 @@
    "decimals": 18,
    "symbol": "TEST"
   },
+  "test-118.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "test"
+  },
+  "test-119.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "test"
+  },
   "test-12.nearlytrade.near": {
    "decimals": 18,
    "symbol": "TEST"
@@ -29600,9 +29768,29 @@
    "decimals": 18,
    "symbol": "TEST13"
   },
+  "test14-2.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TEST14"
+  },
   "test14.nearlytrade.near": {
    "decimals": 18,
    "symbol": "TEST14"
+  },
+  "test15.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TEST15"
+  },
+  "test16.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TEST16"
+  },
+  "test17.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TEST17"
+  },
+  "test18.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TEST18"
   },
   "test2-61ce67.nearlytrade.near": {
    "decimals": 18,
