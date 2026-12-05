@@ -4537,6 +4537,8 @@ $('#end-up').addEventListener('click',()=>{scrollTo({top:0,behavior:LCC.reduce()
 $('#endnav').addEventListener('click',e=>{const b=e.target.closest('.end-copy');if(!b)return;const t=b.querySelector('.end-copy-t'),name=b.dataset.copy;
   const done=ok=>{t.textContent=ok?'Copied':name;b.classList.toggle('done',ok);if(ok)setTimeout(()=>{t.textContent=name;b.classList.remove('done')},1500)};
   (navigator.clipboard?navigator.clipboard.writeText(name):Promise.reject()).then(()=>done(true),()=>done(false))});
+/* The footer's Support row opens the same sheet as the heart in the header */
+$('#endnav').addEventListener('click',e=>{if(e.target.closest('.end-sup'))openSupport()});
 /* The site's pages that are not subjects, as the footer lists them, each under the icon the header gives it */
 const END_SITE=[
   ['chain','Chain, live',svg('<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>',16)],
@@ -4552,6 +4554,48 @@ const brandMark=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="curren
 const END_CONTACT=[
   {on:'X',name:'@Mo_DeFi',url:'https://x.com/Mo_DeFi',icon:brandMark('M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z')},
   {on:'Discord',name:'mo.defi',copy:'mo.defi',icon:brandMark('M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z')}];
+/* Support: where a reader can send a tip, one address a network. The heart in the header and the last row of the
+   footer's Contact list open one sheet that lists them, each with a copy button; nearhub.tech/#support opens it too.
+   An entry whose address is empty is left out, and with none filled the site shows no Support button at all. Each
+   address must pass its network's pattern, or it is left out and the console says why, so a mangled address is never shown. */
+const SUPPORT=[
+  {id:'near',name:'NEAR',what:'NEAR, or USDC and USDT on NEAR',addr:'',ok:/^(?:[a-z\d]+[-_])*[a-z\d]+(?:\.(?:[a-z\d]+[-_])*[a-z\d]+)*$|^[\da-f]{64}$/,
+    mark:'<path fill="#fff" d="M17.8 1.22 13.79 7.18a.43.43 0 0 0 .63.55l3.95-3.42a.16.16 0 0 1 .27.12v10.73a.16.16 0 0 1-.28.1L6.42.71A1.99 1.99 0 0 0 4.9 0h-.44a1.99 1.99 0 0 0-1.99 1.99v20.02a1.99 1.99 0 0 0 3.73.98l4.01-5.96a.43.43 0 0 0-.63-.55l-3.95 3.42a.16.16 0 0 1-.27-.12V8.84a.16.16 0 0 1 .28-.1l11.94 14.55A1.99 1.99 0 0 0 19.1 24h.44a1.99 1.99 0 0 0 1.99-1.99V1.99A1.99 1.99 0 0 0 19.54 0a1.99 1.99 0 0 0-1.74 1.22Z" transform="translate(8.2 8.2) scale(.65)"/>',bg:'#0c100f'},
+  {id:'evm',name:'Ethereum and EVM chains',what:'ETH or USDC on Ethereum, Base or Arbitrum',addr:'',ok:/^0x[\da-fA-F]{40}$/,
+    mark:'<g fill="#fff" transform="translate(8.2 8.2) scale(.65)"><path d="M11.94 17.97 4.58 13.62 11.94 24l7.37-10.38-7.37 4.35Z" opacity=".75"/><path d="M12.06 0 4.69 12.22l7.37 4.36 7.36-4.35L12.06 0Z"/></g>',bg:'#627eea'},
+  {id:'btc',name:'Bitcoin',what:'BTC on the Bitcoin network',addr:'',ok:/^(?:bc1[ac-hj-np-z02-9]{11,71}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/,
+    mark:'<path fill="#fff" fill-rule="evenodd" transform="rotate(14 16 16)" d="M13.4 8.6h1.5V10h1.3V8.6h1.5V10c2 .2 3.2 1.3 3.2 2.9 0 1-.5 1.8-1.4 2.2 1.3.4 2 1.3 2 2.6 0 1.9-1.4 3.2-3.8 3.3v1.4h-1.5V21h-1.3v1.4h-1.5V21h-2.3v-1.8h1.1V12.8h-1.1V11h2.3Zm1.5 4v2.4h2.5c.8 0 1.3-.5 1.3-1.2s-.5-1.2-1.3-1.2Zm0 4.1v2.5h2.9c.9 0 1.5-.5 1.5-1.25s-.6-1.25-1.5-1.25Z"/>',bg:'#f7931a'},
+  {id:'sol',name:'Solana',what:'SOL or USDC on Solana',addr:'',ok:/^[1-9A-HJ-NP-Za-km-z]{32,44}$/,
+    mark:'<defs><linearGradient id="sup-sol" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9945ff"/><stop offset="1" stop-color="#14f195"/></linearGradient></defs><g fill="url(#sup-sol)"><path d="M10.6 9h13.2l-2.6 2.9H8Z"/><path d="M8 14.55h13.2l2.6 2.9H10.6Z"/><path d="M10.6 20.1h13.2l-2.6 2.9H8Z"/></g>',bg:'#0c100f'}];
+const supList=SUPPORT.filter(s=>{if(!s.addr)return false;if(s.ok.test(s.addr))return true;console.warn(`Support: the ${s.name} address does not look like one, so it is left out`);return false});
+const I_HEART=(size=16,w=2)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+let supDlg=null;
+function supSheet(){
+  if(supDlg)return supDlg;
+  const cp=svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',15),ok=svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>',15);
+  supDlg=document.createElement('dialog');supDlg.className='sup';supDlg.setAttribute('aria-labelledby','sup-t');supDlg.setAttribute('aria-describedby','sup-lede');
+  supDlg.innerHTML=`<div class="sup-h"><span class="sup-hic">${I_HEART(18,2)}</span><b id="sup-t">Support NEAR Hub</b><button class="sup-x" type="button" aria-label="Close" data-sup="close">${svg('<path d="M6 6l12 12M18 6 6 18"/>',18)}</button></div>
+    <div class="sup-in"><p class="sup-lede" id="sup-lede">NEAR Hub is free to read, with no ads and no sign-up. One person builds it, and its data is rebuilt every night on a server the author pays for. If it is useful to you, a tip keeps it running.</p>
+    <ul class="sup-list">${supList.map(s=>`<li class="sup-row"><span class="sup-mk" style="--mk:${s.bg}"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">${s.mark}</svg></span><span class="sup-tx"><b>${s.name}</b><small>${s.what}</small><code class="sup-ad">${s.addr}</code></span><button type="button" class="sup-cp" data-copy="${s.addr}" aria-label="Copy the ${s.name} address">${cp.replace('<svg ','<svg class="i-cp" ')}${ok.replace('<svg ','<svg class="i-ok" ')}<span aria-live="polite">Copy</span></button></li>`).join('')}</ul>
+    <p class="sup-note">Send only on the network named above each address: coins sent on another network can be lost. A tip buys no say in the case: every claim is tested the same way, whoever pays.</p></div>`;
+  document.body.append(supDlg);
+  supDlg.addEventListener('click',e=>{
+    if(e.target===supDlg)return supDlg.close();
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.sup==='close')return supDlg.close();
+    if(b.dataset.copy){const t=b.querySelector('span'),done=k=>{t.textContent=k?'Copied':'Copy';b.classList.toggle('done',k);clearTimeout(b._t);if(k)b._t=setTimeout(()=>done(false),1600)};
+      (navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy):Promise.reject()).then(()=>done(true),()=>{
+        /* Where the clipboard is refused, the address is selected, so the reader can copy it by hand */
+        const ad=b.parentNode.querySelector('.sup-ad'),r=document.createRange();r.selectNodeContents(ad);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)})}
+  });
+  /* Closed, the sheet drops #support from the address, so the heart opens it again and a reload does not */
+  supDlg.addEventListener('close',()=>{if(location.hash==='#support'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
+  return supDlg;
+}
+const openSupport=()=>{if(!supList.length)return;const d=supSheet();if(!d.open)d.showModal()};
+(()=>{const b=$('#sup');if(!b)return;if(!supList.length){b.remove();return}b.onclick=openSupport})();
+const supHash=()=>{if(location.hash==='#support')openSupport()};
+addEventListener('hashchange',supHash);
 /* Addresses. Each page has its own address, nearhub.tech/intents/, so a search engine can list it and a shared link
    shows that page's title. A question is a place on its subject's page, named by its id: nearhub.tech/supply/#burn,
    and a chart in it by the question's id and the chart's: #net-issuance--scenarios. Inside the code a page keeps the
@@ -4675,7 +4719,7 @@ function paintTabs(){
   document.querySelectorAll('.tools a[data-t]').forEach(a=>{const on=a.dataset.t===h;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   /* The footer's map: every subject in open columns, the one being read lit in its colour, then the site's other pages and the author's contacts */
   const en=$('#endnav'),at=cur||h.startsWith('studio')?'':END_SITE.some(([k])=>k===h)?h:'overview';
-  if(en)en.innerHTML=`<div class="end-subj"><h2 id="en-s">Subjects</h2><ul aria-labelledby="en-s">${SUBJECTS.map(s=>`<li><a href="#s-${s.id}" style="--hue:${s.hue}"${cur===s.id?' aria-current="page"':''}><i aria-hidden="true"></i>${s.name}</a></li>`).join('')}</ul></div><div class="end-site"><h2 id="en-p">Site</h2><ul aria-labelledby="en-p">${END_SITE.map(([k,n,ic,u])=>`<li><a href="${u||'#'+k}"${at===k?' aria-current="page"':''}>${ic}${n}</a></li>`).join('')}</ul></div><div class="end-contact"><h2 id="en-c">Contact</h2><ul aria-labelledby="en-c">${END_CONTACT.map(c=>c.url?`<li><a href="${c.url}" target="_blank" rel="noopener" title="${c.name} on ${c.on}">${c.icon}<span class="sx-vh">${c.on}: </span>${c.name}</a></li>`:`<li><button type="button" class="end-copy" data-copy="${c.copy}" title="Copy this ${c.on} username">${c.icon}<span class="sx-vh">${c.on} username, press to copy: </span><span class="end-copy-t" aria-live="polite">${c.name}</span>${svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',13).replace('<svg ','<svg class="cp" ')}</button></li>`).join('')}</ul></div>`;
+  if(en)en.innerHTML=`<div class="end-subj"><h2 id="en-s">Subjects</h2><ul aria-labelledby="en-s">${SUBJECTS.map(s=>`<li><a href="#s-${s.id}" style="--hue:${s.hue}"${cur===s.id?' aria-current="page"':''}><i aria-hidden="true"></i>${s.name}</a></li>`).join('')}</ul></div><div class="end-site"><h2 id="en-p">Site</h2><ul aria-labelledby="en-p">${END_SITE.map(([k,n,ic,u])=>`<li><a href="${u||'#'+k}"${at===k?' aria-current="page"':''}>${ic}${n}</a></li>`).join('')}</ul></div><div class="end-contact"><h2 id="en-c">Contact</h2><ul aria-labelledby="en-c">${END_CONTACT.map(c=>c.url?`<li><a href="${c.url}" target="_blank" rel="noopener" title="${c.name} on ${c.on}">${c.icon}<span class="sx-vh">${c.on}: </span>${c.name}</a></li>`:`<li><button type="button" class="end-copy" data-copy="${c.copy}" title="Copy this ${c.on} username">${c.icon}<span class="sx-vh">${c.on} username, press to copy: </span><span class="end-copy-t" aria-live="polite">${c.name}</span>${svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',13).replace('<svg ','<svg class="cp" ')}</button></li>`).join('')}${supList.length?`<li><button type="button" class="end-sup" aria-haspopup="dialog">${I_HEART(16,1.8)}Support NEAR Hub</button></li>`:''}</ul></div>`;
   const end=$('.end');if(end)end.style.setProperty('--end-hue',cur&&subj(cur)?subj(cur).hue:'#00ec97');
   choPill(h);
   fitHead();
@@ -4878,6 +4922,7 @@ document.querySelectorAll('a[href]').forEach(fixLink);
 new MutationObserver(recs=>{for(const r of recs)for(const n of r.addedNodes){if(n.nodeType!==1)continue;if(n.tagName==='A')fixLink(n);else if(n.firstElementChild)n.querySelectorAll('a[href]').forEach(fixLink)}}).observe(document.body,{childList:true,subtree:true});
 main.removeAttribute('aria-busy');
 route();
+supHash();
 /* ECharts is the largest file the page loads and only the charts need it. It is fetched once the words and figures have
    drawn, so on a slow line it does not share the bandwidth with the data. Each chart draws once it is in view and
    ECharts has arrived (LCC.whenDrawable). */

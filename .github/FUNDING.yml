@@ -1,0 +1,3 @@
+# The Sponsor button on the repository opens the site's Support sheet, which lists one address a network.
+# The addresses live in one place, SUPPORT in site/shared/app.js.
+custom: ["https://nearhub.tech/#support"]

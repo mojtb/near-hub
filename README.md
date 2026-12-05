@@ -312,3 +312,7 @@ independent project, not affiliated with the NEAR Foundation, and nothing here i
 ## Contact
 
 [@Mo_DeFi](https://x.com/Mo_DeFi) on X, or open an issue on this repository.
+
+## Support
+
+NEAR Hub is free to read and has no ads. If it is useful to you, the heart in the site's header, or [nearhub.tech/#support](https://nearhub.tech/#support), lists an address on NEAR, Ethereum and its EVM chains, Bitcoin and Solana, each with the network to send on. A tip buys no say in the case: every claim is tested the same way, whoever pays.
