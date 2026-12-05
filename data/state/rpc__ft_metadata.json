@@ -2984,6 +2984,10 @@
    "decimals": 18,
    "symbol": "BATMAN"
   },
+  "batman.pad.pionearxyz.near": {
+   "decimals": 18,
+   "symbol": "BATMAN"
+  },
   "batman.tknport.near": {
    "decimals": 18,
    "symbol": "BATMAN"
@@ -5022,6 +5026,10 @@
   "cd.nearlytrade.near": {
    "decimals": 18,
    "symbol": "CD"
+  },
+  "cdoge.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "CDOGE"
   },
   "ce40a1ed9b9e202421e25dbb9a9710d77d0f44674b12091062cb2fbcc33055c4": {
    "error": "CONTRACT_EXECUTION_ERROR"
@@ -12040,6 +12048,10 @@
    "decimals": 18,
    "symbol": "INIMEG"
   },
+  "ininu.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "ININU"
+  },
   "inja.nearlytrade.near": {
    "decimals": 18,
    "symbol": "INJA"
@@ -14195,6 +14207,10 @@
   "mark.token0forge.near": {
    "decimals": 18,
    "symbol": "MARK"
+  },
+  "market.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "MARKET"
   },
   "markpenis.nearlytrade.near": {
    "decimals": 18,
@@ -21866,6 +21882,10 @@
    "decimals": 18,
    "symbol": "OBHV"
   },
+  "obob.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "OBOB"
+  },
   "obs.openbisea.near": {
    "decimals": 18,
    "symbol": "OBS"
@@ -22558,6 +22578,10 @@
    "decimals": 18,
    "symbol": "PCAT"
   },
+  "pcat.pad.pionearxyz.near": {
+   "decimals": 18,
+   "symbol": "PCAT"
+  },
   "pcat.prismfun.near": {
    "decimals": 18,
    "symbol": "PCAT"
@@ -23001,6 +23025,10 @@
   "pinu.prismpadfun.near": {
    "decimals": 18,
    "symbol": "PINU"
+  },
+  "pionear.pad.pionearxyz.near": {
+   "decimals": 18,
+   "symbol": "PIONEAR"
   },
   "pipecat-2.nearlytrade.near": {
    "decimals": 18,
@@ -24077,6 +24105,10 @@
    "decimals": 18,
    "symbol": "QBONK"
   },
+  "qbtc-2.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "QBTC"
+  },
   "qbtc.nearlytrade.near": {
    "decimals": 18,
    "symbol": "QBTC"
@@ -24441,6 +24473,10 @@
    "decimals": 18,
    "symbol": "QI"
   },
+  "qi.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "QI"
+  },
   "qinu-2.aidolsnova.near": {
    "decimals": 18,
    "symbol": "QINU"
@@ -24576,6 +24612,10 @@
   "qpepe.nearlytrade.near": {
    "decimals": 18,
    "symbol": "QPEPE"
+  },
+  "qpm.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "QPM"
   },
   "qptest.nearfitrade.near": {
    "decimals": 18,
