@@ -71,10 +71,10 @@ def columns(sql, digits=4):
 # that rest on fees read the newest day with fees (FEE_NEW), and the page marks them while it is past the settled day.
 # tools/horizon explains both. The Intents mix by chain and asset uses the window of the last hand reading of NEAR's
 # Dune dashboard, so it can sit beside that reading's confidential share.
-from tools.horizon import (break_even_on, break_even_sql, check_break_even, growth_on, horizon_on, horizon_sql,  # noqa: E402
-                           newest_days)
+from tools.horizon import (NEWEST_FULL_DAY, break_even_on, break_even_sql, check_break_even, growth_on,  # noqa: E402
+                           horizon_on, horizon_sql, newest_days)
 
-LAST_DAY = one("select max(date_day) d from gold.fct_supply_daily")["d"]
+LAST_DAY = one(f"select {NEWEST_FULL_DAY} d")["d"]
 FEE_DAY = one("select max(date_day) d from gold.fct_intents_daily where not is_fee_revenue_provisional")["d"]
 NEWEST = newest_days(con)
 NEW_DAY, FEE_NEW = NEWEST["dilution"], NEWEST["fees"]
