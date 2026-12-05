@@ -4559,13 +4559,13 @@ const END_CONTACT=[
    An entry whose address is empty is left out, and with none filled the site shows no Support button at all. Each
    address must pass its network's pattern, or it is left out and the console says why, so a mangled address is never shown. */
 const SUPPORT=[
-  {id:'near',name:'NEAR',what:'NEAR, or USDC and USDT on NEAR',addr:'',ok:/^(?:[a-z\d]+[-_])*[a-z\d]+(?:\.(?:[a-z\d]+[-_])*[a-z\d]+)*$|^[\da-f]{64}$/,
+  {id:'near',name:'NEAR',what:'NEAR, or USDC and USDT on NEAR',addr:'nearhubwiz.near',ok:/^(?:[a-z\d]+[-_])*[a-z\d]+(?:\.(?:[a-z\d]+[-_])*[a-z\d]+)*$|^[\da-f]{64}$/,
     mark:'<path fill="#fff" d="M17.8 1.22 13.79 7.18a.43.43 0 0 0 .63.55l3.95-3.42a.16.16 0 0 1 .27.12v10.73a.16.16 0 0 1-.28.1L6.42.71A1.99 1.99 0 0 0 4.9 0h-.44a1.99 1.99 0 0 0-1.99 1.99v20.02a1.99 1.99 0 0 0 3.73.98l4.01-5.96a.43.43 0 0 0-.63-.55l-3.95 3.42a.16.16 0 0 1-.27-.12V8.84a.16.16 0 0 1 .28-.1l11.94 14.55A1.99 1.99 0 0 0 19.1 24h.44a1.99 1.99 0 0 0 1.99-1.99V1.99A1.99 1.99 0 0 0 19.54 0a1.99 1.99 0 0 0-1.74 1.22Z" transform="translate(8.2 8.2) scale(.65)"/>',bg:'#0c100f'},
-  {id:'evm',name:'Ethereum and EVM chains',what:'ETH or USDC on Ethereum, Base or Arbitrum',addr:'',ok:/^0x[\da-fA-F]{40}$/,
+  {id:'evm',name:'Ethereum and EVM chains',what:'ETH or USDC on Ethereum, Base or Arbitrum',addr:'0xc0Eb52992D8aE561E3D3D326Bb6b0bD7735F0489',ok:/^0x[\da-fA-F]{40}$/,
     mark:'<g fill="#fff" transform="translate(8.2 8.2) scale(.65)"><path d="M11.94 17.97 4.58 13.62 11.94 24l7.37-10.38-7.37 4.35Z" opacity=".75"/><path d="M12.06 0 4.69 12.22l7.37 4.36 7.36-4.35L12.06 0Z"/></g>',bg:'#627eea'},
-  {id:'btc',name:'Bitcoin',what:'BTC on the Bitcoin network',addr:'',ok:/^(?:bc1[ac-hj-np-z02-9]{11,71}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/,
+  {id:'btc',name:'Bitcoin',what:'BTC on the Bitcoin network',addr:'bc1q0zmefsvm34zyhz3et4fu5awe7wy5x7fwg4g90k',ok:/^(?:bc1[ac-hj-np-z02-9]{11,71}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/,
     mark:'<path fill="#fff" fill-rule="evenodd" transform="rotate(14 16 16)" d="M13.4 8.6h1.5V10h1.3V8.6h1.5V10c2 .2 3.2 1.3 3.2 2.9 0 1-.5 1.8-1.4 2.2 1.3.4 2 1.3 2 2.6 0 1.9-1.4 3.2-3.8 3.3v1.4h-1.5V21h-1.3v1.4h-1.5V21h-2.3v-1.8h1.1V12.8h-1.1V11h2.3Zm1.5 4v2.4h2.5c.8 0 1.3-.5 1.3-1.2s-.5-1.2-1.3-1.2Zm0 4.1v2.5h2.9c.9 0 1.5-.5 1.5-1.25s-.6-1.25-1.5-1.25Z"/>',bg:'#f7931a'},
-  {id:'sol',name:'Solana',what:'SOL or USDC on Solana',addr:'',ok:/^[1-9A-HJ-NP-Za-km-z]{32,44}$/,
+  {id:'sol',name:'Solana',what:'SOL or USDC on Solana',addr:'13DbDpdrVVg23YrRHdiBdKctSEhQ5VNtz97VPHQCJnrm',ok:/^[1-9A-HJ-NP-Za-km-z]{32,44}$/,
     mark:'<defs><linearGradient id="sup-sol" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9945ff"/><stop offset="1" stop-color="#14f195"/></linearGradient></defs><g fill="url(#sup-sol)"><path d="M10.6 9h13.2l-2.6 2.9H8Z"/><path d="M8 14.55h13.2l2.6 2.9H10.6Z"/><path d="M10.6 20.1h13.2l-2.6 2.9H8Z"/></g>',bg:'#0c100f'}];
 const supList=SUPPORT.filter(s=>{if(!s.addr)return false;if(s.ok.test(s.addr))return true;console.warn(`Support: the ${s.name} address does not look like one, so it is left out`);return false});
 const I_HEART=(size=16,w=2)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
