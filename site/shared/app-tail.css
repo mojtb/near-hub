@@ -964,7 +964,7 @@ main:has(.soft-n) .soft-say{display:inline}
 @media (max-width:560px){.end-sup{min-height:38px;font-size:14px;gap:9px}}
 /* On the narrowest phones the header has no room for the heart beside the Chain pill; the footer's row stays */
 @media (max-width:349px){.sup-btn{display:none}}
-.sup{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);margin:auto;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.45);overflow:auto;font-family:var(--font)}
+.sup{width:min(600px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);margin:auto;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.45);overflow:auto;font-family:var(--font)}
 .sup::backdrop{background:rgba(5,9,8,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .sup[open]{animation:shs-in .26s cubic-bezier(.3,.7,.2,1)}
 .sup-h{display:flex;align-items:center;gap:11px;padding:16px 16px 14px 20px;border-bottom:1px solid var(--line)}
