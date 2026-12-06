@@ -1970,3 +1970,6 @@ snapshot_date,token,contract,price_near,token_supply,delegated_near,read_from
 2026-12-05,LiNEAR,linear-protocol.near,1.434667,8452591.636565,12126658.430042,archival
 2026-12-05,rNEAR,lst.rhealab.near,1.071918,17659777.363976,18929833.555029,archival
 2026-12-05,stNEAR,meta-pool.near,1.518418,14197839.858325,21558263.345532,archival
+2026-12-06,LiNEAR,linear-protocol.near,1.434808,8452993.157673,12128426.79988,archival
+2026-12-06,rNEAR,lst.rhealab.near,1.072064,17683726.655365,18958102.150396,archival
+2026-12-06,stNEAR,meta-pool.near,1.518596,14199933.734845,21563968.201758,archival

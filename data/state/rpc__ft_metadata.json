@@ -4622,6 +4622,10 @@
    "decimals": 18,
    "symbol": "BUSTERS"
   },
+  "busters2.wristory.near": {
+   "decimals": 18,
+   "symbol": "BUSTERS"
+  },
   "busya.nearlytrade.near": {
    "decimals": 18,
    "symbol": "BUSYA"
@@ -12572,6 +12576,10 @@
    "decimals": 18,
    "symbol": "JOCERR"
   },
+  "jojak.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "JOJAK"
+  },
   "joker-2.nearlytrade.near": {
    "decimals": 18,
    "symbol": "JOKER"
@@ -19658,6 +19666,10 @@
    "decimals": 4,
    "symbol": "NEXP"
   },
+  "nextfi.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NEXTFI"
+  },
   "nexusx.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NEXUSX"
@@ -23061,6 +23073,10 @@
   "pittipong.nearlytrade.near": {
    "decimals": 18,
    "symbol": "PITTIPONG"
+  },
+  "pixel-2.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "PIXEL"
   },
   "pixel.nearlytrade.near": {
    "decimals": 18,
@@ -33123,6 +33139,10 @@
   "znc.nearlytrade.near": {
    "decimals": 18,
    "symbol": "ZNC"
+  },
+  "znoir.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "ZNOIR"
   },
   "znpltn-1900.meme-cooking.near": {
    "decimals": 18,
