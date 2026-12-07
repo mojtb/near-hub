@@ -160,13 +160,13 @@ These lines are generated from the warehouse, and `make verify` fails if they st
 <!-- expected:start -->
 - Data through: **2026-12-06**, the last full UTC day before the pinned snapshot of 2026-12-07; `dq_freshness` lists any source that ends earlier
 - Gold tables and columns: **99** and **977**
-- Reconciliation: **106** comparisons agree, **19** differ, each with a written explanation
+- Reconciliation: **105** comparisons agree, **20** differ, each with a written explanation
 - Issuance over the last 30 days, from supply change plus burn: **2.49%** a year, against **2.50%** in the protocol config
 - Circulating supply, built from NEAR's lockup contracts: **1,311.71M** NEAR, **99.85%** of total supply; on 2025-08-26, the last day NearBlocks computed its own, **1,249.72M** against **1,249.65M**
 - Captured Intents revenue, all time: **$11.70M** per DefiLlama, **$11.64M** rebuilt from wallet transfers
-- Public Intents volume, all time through 2026-12-01, the last full day of the latest Dune reading: **$33.66B** per NearBlocks, **$33.62B** per NEAR's dashboard on Dune
+- Public Intents volume, all time through 2026-12-06, the last full day of the latest Dune reading: **$33.67B** per NearBlocks, **$33.63B** per NEAR's dashboard on Dune
 - Chain Signatures: **16** MPC participants with a threshold of **11**
-- Largest Intents fee channel, per NEAR's dashboard on Dune as read on 2026-12-02: **swapkit**, with **73%** of listed fees
+- Largest Intents fee channel, per NEAR's dashboard on Dune as read on 2026-12-07: **swapkit**, with **73%** of listed fees
 - Bitwise NEAR ETF shares outstanding: **5,190,000** per the fund, **5,190,000** counted on chain in whole baskets
 <!-- expected:end -->
 
@@ -304,7 +304,7 @@ independent project, not affiliated with the NEAR Foundation, and nothing here i
   separate submission; `tools/import_legacy_snapshot.py` records how.
 - **Libraries:** dbt-core, dbt-duckdb, DuckDB, requests and pytest, pinned in `requirements.lock`. The dashboard loads
   D3, ECharts and its fonts from a CDN.
-- **AI assistance:** written with Claude Code. The six readings of NEAR's dashboard on Dune were taken by an
+- **AI assistance:** written with Claude Code. The seven readings of NEAR's dashboard on Dune were taken by an
   AI-driven browser at the author's instruction; [DATA_NOTICE.md](DATA_NOTICE.md) says how.
 - **Self-reported data:** figures from NEAR's own dashboard on Dune and from revenue.near.org are NEAR's reports about
   itself. Every table built from them says so, and [DATA_NOTICE.md](DATA_NOTICE.md) says how each reading was taken.

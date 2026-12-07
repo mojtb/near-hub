@@ -1965,9 +1965,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 600,
+  "rows": 700,
   "first": "2026-11-01",
-  "last": "2026-12-02"
+  "last": "2026-12-07"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -1999,7 +1999,7 @@
     "name": "value_usd",
     "type": "DOUBLE",
     "unit": "USD",
-    "description": "The tile's value: as displayed, rounded to whole dollars, in the 2026-11-01 reading; the query's own value in later readings. A tile over a daily series shows its latest day, normally the day before the reading. The reading of 2026-12-02 mixes two of Dune's runs: its all-time tiles show 2026-12-01 and the others 2026-11-30."
+    "description": "The tile's value: as displayed, rounded to whole dollars, in the 2026-11-01 reading; the query's own value in later readings. A tile over a daily series shows its latest day, normally the day before the reading. The readings of 2026-12-02 and 2026-12-07 mix two of Dune's runs: their all-time tiles show the day before the reading and the others the day before that."
    },
    {
     "name": "derived_from",
@@ -2008,9 +2008,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 106,
+  "rows": 124,
   "first": "2026-11-01",
-  "last": "2026-12-02"
+  "last": "2026-12-07"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2057,9 +2057,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 35356,
+  "rows": 35841,
   "first": "2024-12-10",
-  "last": "2026-11-30"
+  "last": "2026-12-05"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2106,9 +2106,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 16130,
+  "rows": 16306,
   "first": "2024-12-10",
-  "last": "2026-11-30"
+  "last": "2026-12-05"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2149,9 +2149,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 721,
+  "rows": 726,
   "first": "2024-12-10",
-  "last": "2026-11-30"
+  "last": "2026-12-05"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2192,9 +2192,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 987,
+  "rows": 997,
   "first": "2025-01-01",
-  "last": "2026-11-30"
+  "last": "2026-12-05"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2241,9 +2241,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 52438,
+  "rows": 53223,
   "first": "2026-01-01",
-  "last": "2026-11-30"
+  "last": "2026-12-05"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2411,9 +2411,9 @@
     "description": "Credit to the dashboard and its creator, or to the query's creator for an API read."
    }
   ],
-  "rows": 529970,
+  "rows": 641515,
   "first": "2026-11-01",
-  "last": "2026-12-02"
+  "last": "2026-12-07"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -6293,7 +6293,7 @@
     "description": "total_usd over the month's all-route Intents volume, for the three volume cuts: how much of Intents the cut sees. Empty for channel_fees."
    }
   ],
-  "rows": 88,
+  "rows": 90,
   "first": "2024-12-01",
   "last": "2026-12-01"
  },
@@ -6968,7 +6968,7 @@
     "description": "Any change made before saving, such as trimming."
    }
   ],
-  "rows": 2854,
+  "rows": 2855,
   "first": "2026-10-28",
   "last": "2026-12-07"
  },

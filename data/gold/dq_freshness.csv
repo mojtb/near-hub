@@ -27,7 +27,7 @@ DefiLlama protocol list,stg_defillama__protocols,snapshot,2026-12-07,2026-12-07,
 DefiLlama stablecoins,stg_defillama__stablecoin_chain,daily,2026-12-07,2026-12-06,2026-12-07,1,3,false,435381
 DefiLlama stablecoins by asset,stg_defillama__stablecoin_assets,snapshot,2026-12-07,2026-12-07,2026-12-07,0,2,false,14556
 DefiLlama yield pools,stg_defillama__yield_pools,snapshot,2026-12-07,2026-12-07,2026-12-07,0,2,false,336
-"Dune dashboard Intents by asset, read in a browser on request",fct_dune_intents_asset_daily,daily,2026-12-02,2026-11-30,2026-12-07,7,,false,35356
+"Dune dashboard Intents by asset, read in a browser on request",fct_dune_intents_asset_daily,daily,2026-12-07,2026-12-05,2026-12-07,2,,false,35841
 FastNear token holders,stg_fastnear__ft_top_holders,snapshot,2026-12-07,2026-12-07,2026-12-07,0,2,false,38700
 FastNear wallet holdings,stg_fastnear__holdings,snapshot,2026-12-07,2026-12-07,2026-12-07,0,2,false,340950
 FastNear wallet transfers,stg_fastnear__transfers,daily,2026-12-07,2026-12-06,2026-12-07,1,3,false,13402
