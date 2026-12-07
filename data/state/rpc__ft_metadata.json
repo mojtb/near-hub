@@ -4419,6 +4419,10 @@
    "decimals": 18,
    "symbol": "BSINGURITY"
   },
+  "bt17.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "BT17"
+  },
   "btc-1.launch.intear.near": {
    "decimals": 24,
    "symbol": "btc"
@@ -4434,6 +4438,10 @@
   "btc.token0.near": {
    "decimals": 18,
    "symbol": "BTC"
+  },
+  "btcnear.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "BTCNEAR"
   },
   "btcrhea.nearlytrade.near": {
    "decimals": 18,
@@ -20914,6 +20922,10 @@
    "decimals": 18,
    "symbol": "NOWL"
   },
+  "nows.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NOWS"
+  },
   "np-2.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NP"
@@ -23510,6 +23522,10 @@
    "decimals": 18,
    "symbol": "PQL"
   },
+  "pqp.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "PQP"
+  },
   "pr.nearlytrade.near": {
    "decimals": 18,
    "symbol": "PR"
@@ -25305,6 +25321,10 @@
    "decimals": 18,
    "symbol": "RDTD"
   },
+  "rdx.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "RDX"
+  },
   "re.nearlytrade.near": {
    "decimals": 18,
    "symbol": "RE"
@@ -26406,6 +26426,10 @@
    "symbol": "RUST"
   },
   "rust-4.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "RUST"
+  },
+  "rust-5.nearlytrade.near": {
    "decimals": 18,
    "symbol": "RUST"
   },
@@ -28611,6 +28635,10 @@
   "stc.gra-fun.near": {
    "decimals": 24,
    "symbol": "STC"
+  },
+  "steve.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "STEVE"
   },
   "steve.rhea.meme-launchpad.near": {
    "decimals": 6,
@@ -32435,6 +32463,10 @@
   "xhams.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "XHAMS"
+  },
+  "xmas.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "XMAS"
   },
   "xmsft.desk.prismpad.near": {
    "decimals": 6,
