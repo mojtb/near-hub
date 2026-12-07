@@ -163,11 +163,11 @@ These lines are generated from the warehouse, and `make verify` fails if they st
 - Reconciliation: **105** comparisons agree, **20** differ, each with a written explanation
 - Issuance over the last 30 days, from supply change plus burn: **2.49%** a year, against **2.50%** in the protocol config
 - Circulating supply, built from NEAR's lockup contracts: **1,311.71M** NEAR, **99.85%** of total supply; on 2025-08-26, the last day NearBlocks computed its own, **1,249.72M** against **1,249.65M**
-- Captured Intents revenue, all time: **$11.70M** per DefiLlama, **$11.64M** rebuilt from wallet transfers
+- Captured Intents revenue, all time: **$11.69M** per DefiLlama, **$11.64M** rebuilt from wallet transfers
 - Public Intents volume, all time through 2026-12-06, the last full day of the latest Dune reading: **$33.67B** per NearBlocks, **$33.63B** per NEAR's dashboard on Dune
 - Chain Signatures: **16** MPC participants with a threshold of **11**
 - Largest Intents fee channel, per NEAR's dashboard on Dune as read on 2026-12-07: **swapkit**, with **73%** of listed fees
-- Bitwise NEAR ETF shares outstanding: **5,190,000** per the fund, **5,190,000** counted on chain in whole baskets
+- Bitwise NEAR ETF shares outstanding: **5,220,000** per the fund, **5,190,000** counted on chain in whole baskets
 <!-- expected:end -->
 
 ## The track's sample prompt, item by item
