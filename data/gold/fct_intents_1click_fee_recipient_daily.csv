@@ -1367,11 +1367,14 @@ date_day,recipient,entries,fee_usd,is_in_daily_run
 2026-12-03,(other),42647,960638.7725,true
 2026-12-03,fefundsadmin.sputnik-dao.near,3,2.1055,true
 2026-12-03,intents.near,18,17.1292,true
-2026-12-04,(other),37204,627361.4527,true
+2026-12-04,(other),37202,627361.3085,true
 2026-12-04,fefundsadmin.sputnik-dao.near,1,0.1779,true
 2026-12-04,intents.near,13,13.7322,true
-2026-12-05,(other),47567,981785.4057,true
+2026-12-05,(other),47568,981806.1623,true
 2026-12-05,intents.near,4,4.0911,true
 2026-12-06,(other),24235,399308.3742,true
 2026-12-06,fefundsadmin.sputnik-dao.near,1,0.5803,true
 2026-12-06,intents.near,13,12.4913,true
+2026-12-07,(other),26914,338236.4332,true
+2026-12-07,fefundsadmin.sputnik-dao.near,1,55.5885,true
+2026-12-07,intents.near,14,13.7441,true

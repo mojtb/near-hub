@@ -245,6 +245,10 @@
    "decimals": 18,
    "symbol": "20000"
   },
+  "2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "2027"
+  },
   "20usn-1089.meme-cooking.near": {
    "decimals": 18,
    "symbol": "20USN"
@@ -5813,6 +5817,10 @@
   "csperm-0b3684.nearpaid.near": {
    "decimals": 18,
    "symbol": "CSPERM"
+  },
+  "ctnear.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "CTNEAR"
   },
   "ctq-2.nearlytrade.near": {
    "decimals": 18,
@@ -11552,6 +11560,10 @@
    "decimals": 18,
    "symbol": "HYPE"
   },
+  "hypenear.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "HYPENEAR"
+  },
   "hyper.nearlytrade.near": {
    "decimals": 18,
    "symbol": "HYPER"
@@ -11879,6 +11891,10 @@
   "illiainu.nearlytrade.near": {
    "decimals": 18,
    "symbol": "ILLIAINU"
+  },
+  "illiajak.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "ILLIAJAK"
   },
   "illiakang-2.nearlytrade.near": {
    "decimals": 18,
@@ -13727,6 +13743,10 @@
   "ll.nearlytrade.near": {
    "decimals": 18,
    "symbol": "LL"
+  },
+  "llama.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "LLAMA"
   },
   "llang-1865.meme-cooking.near": {
    "decimals": 18,
@@ -23082,6 +23102,10 @@
    "decimals": 18,
    "symbol": "PHUBBER"
   },
+  "physicalai.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "PHYSICALAI"
+  },
   "pi.tkn.near": {
    "decimals": 18,
    "symbol": "Pi"
@@ -27276,6 +27300,10 @@
    "decimals": 18,
    "symbol": "SHIBAINU"
   },
+  "shibe.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "SHIBE"
+  },
   "shibu.nearlytrade.near": {
    "decimals": 18,
    "symbol": "SHIBU"
@@ -28572,6 +28600,10 @@
    "decimals": 18,
    "symbol": "SPEEDRUN"
   },
+  "spi.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "SPI"
+  },
   "spider-2.nearlytrade.near": {
    "decimals": 18,
    "symbol": "SPIDER"
@@ -29256,6 +29288,10 @@
    "decimals": 8,
    "symbol": "tBTC"
   },
+  "tburn.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TBURN"
+  },
   "tcat.nearlytrade.near": {
    "decimals": 18,
    "symbol": "TCAT"
@@ -29287,6 +29323,10 @@
   "te.nearlytrade.near": {
    "decimals": 18,
    "symbol": "TE"
+  },
+  "tea.tkn.near": {
+   "decimals": 18,
+   "symbol": "tea"
   },
   "teabag.nearlytrade.near": {
    "decimals": 18,
@@ -30805,6 +30845,10 @@
   "tree-de7af7.launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "TREE"
+  },
+  "treenear.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "TREENEAR"
   },
   "trench-3426e5.rhea.meme-launchpad.near": {
    "decimals": 18,
@@ -32655,6 +32699,10 @@
   "xrd.tkn.near": {
    "decimals": 18,
    "symbol": "XRD"
+  },
+  "xrhea.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "XRHEA"
   },
   "xrp.omft.near": {
    "decimals": 6,
