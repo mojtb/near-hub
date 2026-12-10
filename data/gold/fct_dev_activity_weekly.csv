@@ -987,7 +987,7 @@ week_start,repo,ecosystem,repo_group,commits_default_branch,authors_default_bran
 2026-11-22,near/near-sdk-rs,near,developer_tools,0,0
 2026-11-22,near/nearcore,near,protocol,40,15
 2026-11-22,nearai/cloud-api,near,ai,9,5
-2026-11-22,out-layer/outlayer,near,ai,24,1
+2026-11-22,out-layer/outlayer,near,ai,89,1
 2026-11-22,ton-blockchain/ton,ton,protocol,11,4
 2026-11-29,MystenLabs/sui,sui,protocol,45,11
 2026-11-29,NEAR-DevHub/trezu,near,ecosystem,11,5
@@ -1005,5 +1005,5 @@ week_start,repo,ecosystem,repo_group,commits_default_branch,authors_default_bran
 2026-11-29,near/near-sdk-rs,near,developer_tools,8,8
 2026-11-29,near/nearcore,near,protocol,57,10
 2026-11-29,nearai/cloud-api,near,ai,17,4
-2026-11-29,out-layer/outlayer,near,ai,2,1
+2026-11-29,out-layer/outlayer,near,ai,35,1
 2026-11-29,ton-blockchain/ton,ton,protocol,0,0

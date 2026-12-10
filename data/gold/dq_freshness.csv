@@ -1,65 +1,65 @@
 dataset,model,cadence,latest_snapshot,latest_data_day,as_of,days_behind,max_days_behind,is_stale,rows_all_snapshots
-1Click token list,stg_oneclick__tokens,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,8418
-Archival RPC daily block,stg_rpc__block_day,daily,2026-12-08,2026-12-08,2026-12-08,0,3,false,760
-"BigQuery actions and contracts per day, read where a Google key is set",stg_bigquery__actions_daily,daily,2026-12-08,2026-12-07,2026-12-08,1,,false,32314
-"BigQuery blocks per day, read where a Google key is set",stg_bigquery__blocks_daily,daily,2026-12-08,2026-12-07,2026-12-08,1,,false,3043
-"BigQuery transactions and receivers per day, read where a Google key is set",stg_bigquery__transactions_daily,daily,2026-12-08,2026-12-07,2026-12-08,1,,false,52023
-Bitwise NEAR ETF NAV and market price,stg_nrr_fund__prices,daily,2026-12-08,2026-12-07,2026-12-08,1,7,false,1209
-Bitwise NEAR ETF fund readings,stg_nrr_fund__readings,daily,2026-12-08,2026-12-07,2026-12-08,1,7,false,33
-Bitwise NEAR ETF wallets on chain,stg_rpc__nrr_pool_daily,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,9245
-CoinMetrics,stg_coinmetrics__asset_metrics,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,17274
-CoinMetrics prices of Intents pool assets,stg_coinmetrics__token_price,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,5385
-Coinbase candles,stg_coinbase__candles,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,2031
-"Contract views replayed by day: liquid staking, veNEAR, MPC",stg_rpc__contract_views_history,daily,2026-12-08,2026-12-08,2026-12-08,0,3,false,6026
-"Contract views: MPC, liquid staking, veNEAR",stg_rpc__contract_views,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,621
-DefiLlama DEX volume,stg_defillama__chain_dex_volume,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,489736
-DefiLlama Intents fees,stg_defillama__intents_fees,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,58134
-DefiLlama Intents volume,stg_defillama__intents_volume,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,26925
-DefiLlama chain TVL,stg_defillama__chain_tvl,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,507831
-DefiLlama chain fees,stg_defillama__chain_fees,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,842429
-DefiLlama chain gas fees,stg_defillama__chain_gas_fees,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,367750
-DefiLlama cross-chain swap services,stg_defillama__swap_service_volume,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,160198
-DefiLlama fees by protocol,stg_defillama__chain_fee_protocols,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,104231
-DefiLlama prices,stg_defillama__peer_price,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,17461
-DefiLlama prices of Intents pool assets,stg_defillama__token_price,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,1979
-DefiLlama protocol TVL,stg_defillama__protocol_tvl,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,851164
-DefiLlama protocol list,stg_defillama__protocols,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,1735
-DefiLlama stablecoins,stg_defillama__stablecoin_chain,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,447567
-DefiLlama stablecoins by asset,stg_defillama__stablecoin_assets,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,14986
-DefiLlama yield pools,stg_defillama__yield_pools,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,345
-"Dune dashboard Intents by asset, read in a browser on request",fct_dune_intents_asset_daily,daily,2026-12-07,2026-12-05,2026-12-08,3,,false,35841
-FastNear token holders,stg_fastnear__ft_top_holders,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,39900
-FastNear wallet holdings,stg_fastnear__holdings,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,350734
-FastNear wallet transfers,stg_fastnear__transfers,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,13454
-Foundation lockup balances on chain,stg_rpc__lockup_foundation_balances,daily,2026-12-08,2026-12-08,2026-12-08,0,3,false,547
-GitHub commits on the default branch,stg_github__weekly_commits_list,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,30294
-GitHub repositories,stg_github__repos,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,666
-Governance forum threads,stg_gov__topics,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,148
-House of Stake proposals,stg_rpc__hos_proposals,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,1115
-Intents Explorer daily tally,stg_intents_explorer__days,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,679
-Intents pool on chain: named tokens at month ends and on the newest day,stg_rpc__intents_pool_history,daily,2026-12-08,2026-12-07,2026-12-08,1,35,false,3223
-Lockup contracts on chain,stg_rpc__lockup_contract_views,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,1779
-NEAR Catalog projects,stg_nearcatalog__projects,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,12715
-NearBlocks Intents by asset,stg_nearblocks__intents_volume_by_asset,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,80702
-NearBlocks Intents by chain,stg_nearblocks__intents_volume_by_chain,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,23147
-NearBlocks Intents daily,stg_nearblocks__intents_daily,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,4199
-NearBlocks MPC operators,stg_nearblocks__mpc_operators,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,589
-NearBlocks daily accounts,stg_nearblocks__address_stats,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,882
-"NearBlocks daily blocks, gas and supply",stg_nearblocks__block_stats,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,869
-NearBlocks daily price,stg_nearblocks__price_stats,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,869
-NearBlocks daily transactions,stg_nearblocks__txn_stats,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,883
-"NearBlocks legacy daily charts, switched off on 2026-11-22",stg_nearblocks__charts_v1,daily,2026-11-21,2026-11-20,2026-12-08,18,,false,50674
-NearBlocks per-contract daily,stg_nearblocks__contract_txns,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,44287
-NearBlocks v1.signer daily,stg_nearblocks__signer_stats,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,869
-NearBlocks wallet balances,stg_nearblocks__wallet_balance,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,3942
-Neardata receiver sample,stg_neardata__receiver_sample,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,213487
-Protocol config,stg_rpc__protocol_config,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,38
-Registry accounts on chain,stg_rpc__accounts,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,2468
-Rhea token prices,stg_rhea__token_prices,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,184868
-Validator set,stg_rpc__validators,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,268136
-revenue.near.org capture rates,stg_revenue_page__capture_rates,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,444
-revenue.near.org confidential TVL,stg_revenue_page__confidential_tvl,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,10069
-revenue.near.org fees,stg_revenue_page__fees_daily,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,20577
-revenue.near.org monthly revenue,stg_revenue_page__revenue_monthly,snapshot,2026-12-08,2026-12-08,2026-12-08,0,2,false,599
-revenue.near.org revenue and emissions,stg_revenue_page__revenue_vs_emissions,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,11918
-revenue.near.org volume,stg_revenue_page__volume_daily,daily,2026-12-08,2026-12-07,2026-12-08,1,3,false,25165
+1Click token list,stg_oneclick__tokens,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,8652
+Archival RPC daily block,stg_rpc__block_day,daily,2026-12-09,2026-12-09,2026-12-09,0,3,false,761
+"BigQuery actions and contracts per day, read where a Google key is set",stg_bigquery__actions_daily,daily,2026-12-09,2026-12-08,2026-12-09,1,,false,33140
+"BigQuery blocks per day, read where a Google key is set",stg_bigquery__blocks_daily,daily,2026-12-09,2026-12-08,2026-12-09,1,,false,3058
+"BigQuery transactions and receivers per day, read where a Google key is set",stg_bigquery__transactions_daily,daily,2026-12-09,2026-12-08,2026-12-09,1,,false,52682
+Bitwise NEAR ETF NAV and market price,stg_nrr_fund__prices,daily,2026-12-09,2026-12-08,2026-12-09,1,7,false,1259
+Bitwise NEAR ETF fund readings,stg_nrr_fund__readings,daily,2026-12-09,2026-12-08,2026-12-09,1,7,false,34
+Bitwise NEAR ETF wallets on chain,stg_rpc__nrr_pool_daily,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,9495
+CoinMetrics,stg_coinmetrics__asset_metrics,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,17372
+CoinMetrics prices of Intents pool assets,stg_coinmetrics__token_price,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,5455
+Coinbase candles,stg_coinbase__candles,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,2045
+"Contract views replayed by day: liquid staking, veNEAR, MPC",stg_rpc__contract_views_history,daily,2026-12-09,2026-12-09,2026-12-09,0,3,false,6036
+"Contract views: MPC, liquid staking, veNEAR",stg_rpc__contract_views,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,638
+DefiLlama DEX volume,stg_defillama__chain_dex_volume,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,503060
+DefiLlama Intents fees,stg_defillama__intents_fees,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,59290
+DefiLlama Intents volume,stg_defillama__intents_volume,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,27654
+DefiLlama chain TVL,stg_defillama__chain_tvl,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,521644
+DefiLlama chain fees,stg_defillama__chain_fees,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,865453
+DefiLlama chain gas fees,stg_defillama__chain_gas_fees,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,380992
+DefiLlama cross-chain swap services,stg_defillama__swap_service_volume,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,166689
+DefiLlama fees by protocol,stg_defillama__chain_fee_protocols,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,107211
+DefiLlama prices,stg_defillama__peer_price,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,17566
+DefiLlama prices of Intents pool assets,stg_defillama__token_price,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,2024
+DefiLlama protocol TVL,stg_defillama__protocol_tvl,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,874665
+DefiLlama protocol list,stg_defillama__protocols,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,1782
+DefiLlama stablecoins,stg_defillama__stablecoin_chain,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,459760
+DefiLlama stablecoins by asset,stg_defillama__stablecoin_assets,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,15416
+DefiLlama yield pools,stg_defillama__yield_pools,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,354
+"Dune dashboard Intents by asset, read in a browser on request",fct_dune_intents_asset_daily,daily,2026-12-07,2026-12-05,2026-12-09,4,,false,35841
+FastNear token holders,stg_fastnear__ft_top_holders,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,41100
+FastNear wallet holdings,stg_fastnear__holdings,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,360526
+FastNear wallet transfers,stg_fastnear__transfers,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,13498
+Foundation lockup balances on chain,stg_rpc__lockup_foundation_balances,daily,2026-12-09,2026-12-09,2026-12-09,0,3,false,550
+GitHub commits on the default branch,stg_github__weekly_commits_list,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,31212
+GitHub repositories,stg_github__repos,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,684
+Governance forum threads,stg_gov__topics,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,152
+House of Stake proposals,stg_rpc__hos_proposals,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,1146
+Intents Explorer daily tally,stg_intents_explorer__days,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,682
+Intents pool on chain: named tokens at month ends and on the newest day,stg_rpc__intents_pool_history,daily,2026-12-09,2026-12-08,2026-12-09,1,35,false,3297
+Lockup contracts on chain,stg_rpc__lockup_contract_views,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,1815
+NEAR Catalog projects,stg_nearcatalog__projects,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,13061
+NearBlocks Intents by asset,stg_nearblocks__intents_volume_by_asset,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,81300
+NearBlocks Intents by chain,stg_nearblocks__intents_volume_by_chain,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,23376
+NearBlocks Intents daily,stg_nearblocks__intents_daily,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,4264
+NearBlocks MPC operators,stg_nearblocks__mpc_operators,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,605
+NearBlocks daily accounts,stg_nearblocks__address_stats,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,896
+"NearBlocks daily blocks, gas and supply",stg_nearblocks__block_stats,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,883
+NearBlocks daily price,stg_nearblocks__price_stats,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,883
+NearBlocks daily transactions,stg_nearblocks__txn_stats,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,897
+"NearBlocks legacy daily charts, switched off on 2026-11-22",stg_nearblocks__charts_v1,daily,2026-11-21,2026-11-20,2026-12-09,19,,false,50674
+NearBlocks per-contract daily,stg_nearblocks__contract_txns,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,45043
+NearBlocks v1.signer daily,stg_nearblocks__signer_stats,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,883
+NearBlocks wallet balances,stg_nearblocks__wallet_balance,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,4026
+Neardata receiver sample,stg_neardata__receiver_sample,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,213792
+Protocol config,stg_rpc__protocol_config,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,39
+Registry accounts on chain,stg_rpc__accounts,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,2540
+Rhea token prices,stg_rhea__token_prices,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,190151
+Validator set,stg_rpc__validators,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,268835
+revenue.near.org capture rates,stg_revenue_page__capture_rates,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,456
+revenue.near.org confidential TVL,stg_revenue_page__confidential_tvl,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,10361
+revenue.near.org fees,stg_revenue_page__fees_daily,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,21153
+revenue.near.org monthly revenue,stg_revenue_page__revenue_monthly,snapshot,2026-12-09,2026-12-09,2026-12-09,0,2,false,616
+revenue.near.org revenue and emissions,stg_revenue_page__revenue_vs_emissions,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,12260
+revenue.near.org volume,stg_revenue_page__volume_daily,daily,2026-12-09,2026-12-08,2026-12-09,1,3,false,25865

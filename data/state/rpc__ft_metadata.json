@@ -4515,6 +4515,10 @@
    "decimals": 18,
    "symbol": "BUG2"
   },
+  "buidl.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "BUIDL"
+  },
   "build-f68ed3.launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "BUILD"
@@ -6278,6 +6282,10 @@
   "dead.nearlytrade.near": {
    "decimals": 18,
    "symbol": "DEAD"
+  },
+  "deadcat.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "DEADCAT"
   },
   "deadkingscontracts.near": {
    "decimals": 24,
@@ -14595,6 +14603,10 @@
   "meme.fcnear.near": {
    "decimals": 24,
    "symbol": "FCNEAR"
+  },
+  "meme.gaypad.j1-racing.near": {
+   "decimals": 24,
+   "symbol": "MEME"
   },
   "meme.monoliso.near": {
    "decimals": 24,
@@ -23590,6 +23602,10 @@
    "decimals": 18,
    "symbol": "PORNHOOT"
   },
+  "possum.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "POSSUM"
+  },
   "pot.nearlytrade.near": {
    "decimals": 18,
    "symbol": "POT"
@@ -24276,6 +24292,10 @@
   "qbonk.nearlytrade.near": {
    "decimals": 18,
    "symbol": "QBONK"
+  },
+  "qbt.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "QBT"
   },
   "qbtc-2.nearlytrade.near": {
    "decimals": 18,
@@ -26461,6 +26481,10 @@
    "decimals": 18,
    "symbol": "RT"
   },
+  "rtai.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "RTAI"
+  },
   "rtard-2.nearlytrade.near": {
    "decimals": 18,
    "symbol": "RTARD"
@@ -27099,6 +27123,10 @@
   "shardy.nearlytrade.near": {
    "decimals": 18,
    "symbol": "SHARDY"
+  },
+  "shardyx.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "SHARDYX"
   },
   "shark.nearlytrade.near": {
    "decimals": 18,
@@ -33319,6 +33347,10 @@
   "zeus.token0.near": {
    "decimals": 18,
    "symbol": "ZEUS"
+  },
+  "zeuskid.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "ZEUSKID"
   },
   "zhou-2.nearlytrade.near": {
    "decimals": 18,

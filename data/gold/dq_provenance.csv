@@ -24,6 +24,7 @@ bigquery,actions_daily,2026-12-05,1,227675,823,https://bigquery.googleapis.com/b
 bigquery,actions_daily,2026-12-06,1,228003,824,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-06T18:02:28+00:00,2026-12-06T18:02:28+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,actions_daily,2026-12-07,1,227627,823,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-07T11:58:50+00:00,2026-12-07T11:58:50+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,actions_daily,2026-12-08,1,227681,823,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-08T21:20:05+00:00,2026-12-08T21:20:05+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
+bigquery,actions_daily,2026-12-09,1,228449,826,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-10T02:21:55+00:00,2026-12-10T02:21:55+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,blocks_daily,2026-11-12,2,700796,2681,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T13:18:17+00:00,2026-11-14T13:40:37+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,blocks_daily,2026-11-14,1,5874,16,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T16:49:21+00:00,2026-11-14T16:49:21+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,blocks_daily,2026-11-15,1,5612,15,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-15T10:49:44+00:00,2026-11-15T10:49:44+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
@@ -49,6 +50,7 @@ bigquery,blocks_daily,2026-12-05,1,5615,15,https://bigquery.googleapis.com/bigqu
 bigquery,blocks_daily,2026-12-06,1,5615,15,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-06T18:02:21+00:00,2026-12-06T18:02:21+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,blocks_daily,2026-12-07,1,5617,15,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-07T11:58:43+00:00,2026-12-07T11:58:43+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,blocks_daily,2026-12-08,1,5618,15,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-08T21:19:59+00:00,2026-12-08T21:19:59+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
+bigquery,blocks_daily,2026-12-09,1,5618,15,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-10T02:21:48+00:00,2026-12-10T02:21:48+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,callers_daily,2026-11-14,1,2024302,11235,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T19:41:08+00:00,2026-11-14T19:41:08+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,callers_daily,2026-11-15,1,138129,750,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-15T10:49:58+00:00,2026-11-15T10:49:58+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,callers_daily,2026-11-16,1,138188,750,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-16T08:52:59+00:00,2026-11-16T08:52:59+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
@@ -73,6 +75,7 @@ bigquery,callers_daily,2026-12-05,1,137408,750,https://bigquery.googleapis.com/b
 bigquery,callers_daily,2026-12-06,1,137471,750,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-06T18:02:34+00:00,2026-12-06T18:02:34+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,callers_daily,2026-12-07,1,137451,750,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-07T11:58:56+00:00,2026-12-07T11:58:56+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,callers_daily,2026-12-08,1,137489,750,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-08T21:20:10+00:00,2026-12-08T21:20:10+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
+bigquery,callers_daily,2026-12-09,1,137580,750,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-10T02:22:01+00:00,2026-12-10T02:22:01+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,circulating_supply,2026-11-12,1,294753,1414,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T13:40:28+00:00,2026-11-14T13:40:28+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,circulating_supply,2026-11-14,1,294753,1414,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T16:49:18+00:00,2026-11-14T16:49:18+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,circulating_supply,2026-11-15,1,294975,1415,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-15T10:49:42+00:00,2026-11-15T10:49:42+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
@@ -98,6 +101,7 @@ bigquery,circulating_supply,2026-12-05,1,299204,1435,https://bigquery.googleapis
 bigquery,circulating_supply,2026-12-06,1,299416,1436,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-06T18:02:20+00:00,2026-12-06T18:02:20+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,circulating_supply,2026-12-07,1,299628,1437,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-07T11:58:42+00:00,2026-12-07T11:58:42+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,circulating_supply,2026-12-08,1,299840,1438,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-08T21:19:57+00:00,2026-12-08T21:19:57+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
+bigquery,circulating_supply,2026-12-09,1,300262,1440,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-10T02:21:46+00:00,2026-12-10T02:21:46+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,partitions,2026-11-12,2,4032215,25635,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T13:40:23+00:00,2026-11-14T13:40:25+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,partitions,2026-11-14,2,4032217,25635,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T16:49:14+00:00,2026-11-14T16:49:15+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,partitions,2026-11-15,2,4034100,25647,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-15T10:49:41+00:00,2026-11-15T10:49:41+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
@@ -123,6 +127,7 @@ bigquery,partitions,2026-12-05,2,4071805,25887,https://bigquery.googleapis.com/b
 bigquery,partitions,2026-12-06,2,4073688,25899,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-06T18:02:18+00:00,2026-12-06T18:02:19+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,partitions,2026-12-07,2,4075569,25911,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-07T11:58:40+00:00,2026-12-07T11:58:41+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,partitions,2026-12-08,2,4077457,25923,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-08T21:19:56+00:00,2026-12-08T21:19:56+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
+bigquery,partitions,2026-12-09,2,4080901,25945,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-10T02:21:45+00:00,2026-12-10T02:21:45+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,signer_cohorts,2026-11-12,1,226081,3003,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T13:42:31+00:00,2026-11-14T13:42:31+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,signers_daily,2026-11-14,2,7974451,32130,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T19:41:01+00:00,2026-11-14T19:41:03+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,signers_daily,2026-11-15,1,191214,719,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-15T10:49:57+00:00,2026-11-15T10:49:57+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
@@ -148,6 +153,7 @@ bigquery,signers_daily,2026-12-05,1,193061,720,https://bigquery.googleapis.com/b
 bigquery,signers_daily,2026-12-06,1,193312,721,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-06T18:02:33+00:00,2026-12-06T18:02:33+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,signers_daily,2026-12-07,1,193616,722,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-07T11:58:54+00:00,2026-12-07T11:58:54+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,signers_daily,2026-12-08,1,194365,724,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-08T21:20:09+00:00,2026-12-08T21:20:09+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
+bigquery,signers_daily,2026-12-09,1,194687,725,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-10T02:22:00+00:00,2026-12-10T02:22:00+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,staking_balances_daily,2026-11-14,1,809214,1396,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T19:41:14+00:00,2026-11-14T19:41:14+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,staking_balances_daily,2026-11-15,1,12108,15,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-15T10:49:59+00:00,2026-11-15T10:49:59+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,staking_balances_daily,2026-11-16,1,12105,15,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-16T08:53:00+00:00,2026-11-16T08:53:00+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
@@ -172,6 +178,7 @@ bigquery,staking_balances_daily,2026-12-05,1,12254,15,https://bigquery.googleapi
 bigquery,staking_balances_daily,2026-12-06,1,12259,15,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-06T18:02:35+00:00,2026-12-06T18:02:35+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,staking_balances_daily,2026-12-07,1,12264,15,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-07T11:58:57+00:00,2026-12-07T11:58:57+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,staking_balances_daily,2026-12-08,1,12273,15,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-08T21:20:12+00:00,2026-12-08T21:20:12+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
+bigquery,staking_balances_daily,2026-12-09,1,12274,15,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-10T02:22:03+00:00,2026-12-10T02:22:03+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,tables,2026-11-12,1,4216,16,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T13:40:16+00:00,2026-11-14T13:40:16+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,tables,2026-11-14,1,4216,16,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T16:49:08+00:00,2026-11-14T16:49:08+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,tables,2026-11-15,1,4216,16,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-15T10:49:36+00:00,2026-11-15T10:49:36+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
@@ -197,6 +204,7 @@ bigquery,tables,2026-12-05,1,4216,16,https://bigquery.googleapis.com/bigquery/v2
 bigquery,tables,2026-12-06,1,4216,16,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-06T18:02:13+00:00,2026-12-06T18:02:13+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,tables,2026-12-07,1,4216,16,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-07T11:58:36+00:00,2026-12-07T11:58:36+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,tables,2026-12-08,1,4216,16,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-08T21:19:51+00:00,2026-12-08T21:19:51+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
+bigquery,tables,2026-12-09,1,4216,16,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-10T02:21:40+00:00,2026-12-10T02:21:40+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,transactions_daily,2026-11-12,3,6666674,36104,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T13:19:15+00:00,2026-11-14T13:42:14+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,transactions_daily,2026-11-14,1,133026,709,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-14T16:49:30+00:00,2026-11-14T16:49:30+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,transactions_daily,2026-11-15,1,124489,663,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-11-15T10:49:49+00:00,2026-11-15T10:49:49+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
@@ -222,6 +230,7 @@ bigquery,transactions_daily,2026-12-05,1,123751,657,https://bigquery.googleapis.
 bigquery,transactions_daily,2026-12-06,1,124021,658,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-06T18:02:26+00:00,2026-12-06T18:02:26+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,transactions_daily,2026-12-07,1,123974,658,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-07T11:58:48+00:00,2026-12-07T11:58:48+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 bigquery,transactions_daily,2026-12-08,1,124083,658,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-08T21:20:03+00:00,2026-12-08T21:20:03+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
+bigquery,transactions_daily,2026-12-09,1,124337,659,https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries,2026-12-10T02:21:53+00:00,2026-12-10T02:21:53+00:00,"Assembled from BigQuery's reply: rows keyed by the column names in its schema, values as the text BigQuery sent, and the job and project ids left out"
 coinbase,candles,2026-11-01,6,73665,,https://api.exchange.coinbase.com/products/NEAR-USD/candles,2026-11-01T20:23:07+00:00,2026-11-01T20:23:10+00:00,""
 coinbase,candles,2026-11-02,1,785,,https://api.exchange.coinbase.com/products/NEAR-USD/candles,2026-11-02T07:59:18+00:00,2026-11-02T07:59:18+00:00,""
 coinbase,candles,2026-11-03,1,784,,https://api.exchange.coinbase.com/products/NEAR-USD/candles,2026-11-03T09:02:08+00:00,2026-11-03T09:02:08+00:00,""
@@ -259,6 +268,7 @@ coinbase,candles,2026-12-05,1,787,,https://api.exchange.coinbase.com/products/NE
 coinbase,candles,2026-12-06,1,787,,https://api.exchange.coinbase.com/products/NEAR-USD/candles,2026-12-06T17:31:31+00:00,2026-12-06T17:31:31+00:00,""
 coinbase,candles,2026-12-07,1,786,,https://api.exchange.coinbase.com/products/NEAR-USD/candles,2026-12-07T11:27:07+00:00,2026-12-07T11:27:07+00:00,""
 coinbase,candles,2026-12-08,1,789,,https://api.exchange.coinbase.com/products/NEAR-USD/candles,2026-12-08T20:49:34+00:00,2026-12-08T20:49:34+00:00,""
+coinbase,candles,2026-12-09,1,782,,https://api.exchange.coinbase.com/products/NEAR-USD/candles,2026-12-09T23:43:37+00:00,2026-12-09T23:43:37+00:00,""
 coinmetrics,asset_metrics,2026-11-01,7,2234521,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-11-01T20:23:12+00:00,2026-11-01T20:23:49+00:00,""
 coinmetrics,asset_metrics,2026-11-02,7,15569,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-11-02T07:59:19+00:00,2026-11-02T07:59:58+00:00,""
 coinmetrics,asset_metrics,2026-11-03,7,15571,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-11-03T09:02:08+00:00,2026-11-03T09:02:47+00:00,""
@@ -296,6 +306,7 @@ coinmetrics,asset_metrics,2026-12-05,7,18232,,https://community-api.coinmetrics.
 coinmetrics,asset_metrics,2026-12-06,7,18229,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-12-06T17:31:32+00:00,2026-12-06T17:32:10+00:00,""
 coinmetrics,asset_metrics,2026-12-07,7,18231,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-12-07T11:27:08+00:00,2026-12-07T11:27:47+00:00,""
 coinmetrics,asset_metrics,2026-12-08,7,18225,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-12-08T20:49:35+00:00,2026-12-08T20:50:14+00:00,""
+coinmetrics,asset_metrics,2026-12-09,7,18227,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-12-09T23:43:37+00:00,2026-12-09T23:44:16+00:00,""
 coinmetrics,token_price,2026-11-12,5,319407,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-11-13T01:21:09+00:00,2026-11-13T01:21:34+00:00,""
 coinmetrics,token_price,2026-11-14,5,6079,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-11-14T10:27:52+00:00,2026-11-14T10:28:18+00:00,""
 coinmetrics,token_price,2026-11-15,5,6077,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-11-15T08:10:34+00:00,2026-11-15T08:11:00+00:00,""
@@ -321,6 +332,7 @@ coinmetrics,token_price,2026-12-05,5,6075,,https://community-api.coinmetrics.io/
 coinmetrics,token_price,2026-12-06,5,6075,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-12-06T17:32:17+00:00,2026-12-06T17:32:43+00:00,""
 coinmetrics,token_price,2026-12-07,5,6075,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-12-07T11:27:53+00:00,2026-12-07T11:28:19+00:00,""
 coinmetrics,token_price,2026-12-08,5,6075,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-12-08T20:50:20+00:00,2026-12-08T20:50:46+00:00,""
+coinmetrics,token_price,2026-12-09,5,6074,,https://community-api.coinmetrics.io/v4/timeseries/asset-metrics,2026-12-09T23:44:23+00:00,2026-12-09T23:44:49+00:00,""
 defillama,chain_dex_volume,2026-10-28,1,84252,,https://api.llama.fi/overview/dexs/near,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:25:32+00:00)"
 defillama,chain_dex_volume,2026-11-01,7,976538,,https://api.llama.fi/overview/dexs/Aptos,2026-11-01T20:18:13+00:00,2026-11-01T20:18:19+00:00,""
 defillama,chain_dex_volume,2026-11-02,7,980994,,https://api.llama.fi/overview/dexs/Aptos,2026-11-02T07:46:58+00:00,2026-11-02T07:47:01+00:00,""
@@ -359,6 +371,7 @@ defillama,chain_dex_volume,2026-12-05,7,1079097,,https://api.llama.fi/overview/d
 defillama,chain_dex_volume,2026-12-06,7,1085342,,https://api.llama.fi/overview/dexs/Aptos,2026-12-06T17:15:24+00:00,2026-12-06T17:15:29+00:00,""
 defillama,chain_dex_volume,2026-12-07,7,1084379,,https://api.llama.fi/overview/dexs/Aptos,2026-12-07T11:12:06+00:00,2026-12-07T11:12:11+00:00,""
 defillama,chain_dex_volume,2026-12-08,7,1092352,,https://api.llama.fi/overview/dexs/Aptos,2026-12-08T20:34:11+00:00,2026-12-08T20:34:14+00:00,""
+defillama,chain_dex_volume,2026-12-09,7,1100999,,https://api.llama.fi/overview/dexs/Aptos,2026-12-09T23:31:23+00:00,2026-12-09T23:31:28+00:00,""
 defillama,chain_fees,2026-10-28,1,58855,,https://api.llama.fi/overview/fees/near,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:25:30+00:00)"
 defillama,chain_fees,2026-11-01,14,5196489,,https://api.llama.fi/overview/fees/Aptos,2026-11-01T20:17:53+00:00,2026-11-01T20:18:12+00:00,""
 defillama,chain_fees,2026-11-02,14,5210737,,https://api.llama.fi/overview/fees/Aptos,2026-11-02T07:46:42+00:00,2026-11-02T07:46:57+00:00,""
@@ -397,6 +410,7 @@ defillama,chain_fees,2026-12-05,14,6283303,,https://api.llama.fi/overview/fees/A
 defillama,chain_fees,2026-12-06,14,6292047,,https://api.llama.fi/overview/fees/Aptos,2026-12-06T17:15:02+00:00,2026-12-06T17:15:18+00:00,""
 defillama,chain_fees,2026-12-07,14,6312934,,https://api.llama.fi/overview/fees/Aptos,2026-12-07T11:11:44+00:00,2026-12-07T11:11:58+00:00,""
 defillama,chain_fees,2026-12-08,14,6498960,,https://api.llama.fi/overview/fees/Aptos,2026-12-08T20:34:00+00:00,2026-12-08T20:34:07+00:00,""
+defillama,chain_fees,2026-12-09,14,6649484,,https://api.llama.fi/overview/fees/Aptos,2026-12-09T23:31:02+00:00,2026-12-09T23:31:14+00:00,""
 defillama,chain_gas_fees,2026-11-10,7,801256,,https://api.llama.fi/summary/fees/aptos,2026-11-10T08:40:00+00:00,2026-11-10T08:40:03+00:00,""
 defillama,chain_gas_fees,2026-11-11,7,801664,,https://api.llama.fi/summary/fees/aptos,2026-11-11T07:49:08+00:00,2026-11-11T07:49:12+00:00,""
 defillama,chain_gas_fees,2026-11-12,7,802077,,https://api.llama.fi/summary/fees/aptos,2026-11-12T08:26:59+00:00,2026-11-12T08:27:02+00:00,""
@@ -425,6 +439,7 @@ defillama,chain_gas_fees,2026-12-05,7,813555,,https://api.llama.fi/summary/fees/
 defillama,chain_gas_fees,2026-12-06,7,813959,,https://api.llama.fi/summary/fees/aptos,2026-12-06T17:15:18+00:00,2026-12-06T17:15:23+00:00,""
 defillama,chain_gas_fees,2026-12-07,7,814350,,https://api.llama.fi/summary/fees/aptos,2026-12-07T11:11:59+00:00,2026-12-07T11:12:05+00:00,""
 defillama,chain_gas_fees,2026-12-08,7,814730,,https://api.llama.fi/summary/fees/aptos,2026-12-08T20:34:07+00:00,2026-12-08T20:34:11+00:00,""
+defillama,chain_gas_fees,2026-12-09,7,815162,,https://api.llama.fi/summary/fees/aptos,2026-12-09T23:31:15+00:00,2026-12-09T23:31:22+00:00,""
 defillama,chain_tvl,2026-10-28,1,90245,,https://api.llama.fi/v2/historicalChainTvl/Near,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:25:27+00:00)"
 defillama,chain_tvl,2026-11-01,7,491676,,https://api.llama.fi/v2/historicalChainTvl/Aptos,2026-11-01T20:17:47+00:00,2026-11-01T20:17:50+00:00,""
 defillama,chain_tvl,2026-11-02,7,491929,,https://api.llama.fi/v2/historicalChainTvl/Aptos,2026-11-02T07:46:38+00:00,2026-11-02T07:46:41+00:00,""
@@ -463,6 +478,7 @@ defillama,chain_tvl,2026-12-05,7,500284,,https://api.llama.fi/v2/historicalChain
 defillama,chain_tvl,2026-12-06,7,500537,,https://api.llama.fi/v2/historicalChainTvl/Aptos,2026-12-06T17:14:57+00:00,2026-12-06T17:15:02+00:00,""
 defillama,chain_tvl,2026-12-07,7,500790,,https://api.llama.fi/v2/historicalChainTvl/Aptos,2026-12-07T11:11:38+00:00,2026-12-07T11:11:42+00:00,""
 defillama,chain_tvl,2026-12-08,7,501043,,https://api.llama.fi/v2/historicalChainTvl/Aptos,2026-12-08T20:33:56+00:00,2026-12-08T20:33:59+00:00,""
+defillama,chain_tvl,2026-12-09,7,501296,,https://api.llama.fi/v2/historicalChainTvl/Aptos,2026-12-09T23:30:57+00:00,2026-12-09T23:31:01+00:00,""
 defillama,chains,2026-11-01,1,57828,,https://api.llama.fi/v2/chains,2026-11-01T20:17:47+00:00,2026-11-01T20:17:47+00:00,""
 defillama,chains,2026-11-02,1,57895,,https://api.llama.fi/v2/chains,2026-11-02T07:46:37+00:00,2026-11-02T07:46:37+00:00,""
 defillama,chains,2026-11-03,1,57856,,https://api.llama.fi/v2/chains,2026-11-03T08:00:18+00:00,2026-11-03T08:00:18+00:00,""
@@ -510,6 +526,7 @@ defillama,intents_fees,2026-12-05,2,78721,,https://api.llama.fi/summary/fees/nea
 defillama,intents_fees,2026-12-06,2,78862,,https://api.llama.fi/summary/fees/near-intents,2026-12-06T17:15:36+00:00,2026-12-06T17:15:36+00:00,""
 defillama,intents_fees,2026-12-07,2,78981,,https://api.llama.fi/summary/fees/near-intents,2026-12-07T11:12:18+00:00,2026-12-07T11:12:19+00:00,""
 defillama,intents_fees,2026-12-08,2,79110,,https://api.llama.fi/summary/fees/near-intents,2026-12-08T20:34:19+00:00,2026-12-08T20:34:19+00:00,""
+defillama,intents_fees,2026-12-09,2,79241,,https://api.llama.fi/summary/fees/near-intents,2026-12-09T23:31:34+00:00,2026-12-09T23:31:34+00:00,""
 defillama,intents_volume,2026-10-28,1,84105,,https://api.llama.fi/summary/dexs/near-intents,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:25:16+00:00)"
 defillama,intents_volume,2026-11-01,1,49768,,https://api.llama.fi/summary/dexs/near-intents,2026-11-01T20:18:20+00:00,2026-11-01T20:18:20+00:00,""
 defillama,intents_volume,2026-11-02,1,49831,,https://api.llama.fi/summary/dexs/near-intents,2026-11-02T07:47:01+00:00,2026-11-02T07:47:01+00:00,""
@@ -548,6 +565,7 @@ defillama,intents_volume,2026-12-05,1,52242,,https://api.llama.fi/summary/dexs/n
 defillama,intents_volume,2026-12-06,1,52308,,https://api.llama.fi/summary/dexs/near-intents,2026-12-06T17:15:30+00:00,2026-12-06T17:15:30+00:00,""
 defillama,intents_volume,2026-12-07,1,52383,,https://api.llama.fi/summary/dexs/near-intents,2026-12-07T11:12:11+00:00,2026-12-07T11:12:11+00:00,""
 defillama,intents_volume,2026-12-08,1,52454,,https://api.llama.fi/summary/dexs/near-intents,2026-12-08T20:34:15+00:00,2026-12-08T20:34:15+00:00,""
+defillama,intents_volume,2026-12-09,1,52524,,https://api.llama.fi/summary/dexs/near-intents,2026-12-09T23:31:28+00:00,2026-12-09T23:31:28+00:00,""
 defillama,peer_price,2026-11-01,49,634114,,https://coins.llama.fi/chart/coingecko:aptos,2026-11-01T20:42:59+00:00,2026-11-01T20:43:49+00:00,""
 defillama,peer_price,2026-11-02,7,5950,,https://coins.llama.fi/chart/coingecko:aptos,2026-11-02T07:48:22+00:00,2026-11-02T07:48:25+00:00,""
 defillama,peer_price,2026-11-03,7,5949,,https://coins.llama.fi/chart/coingecko:aptos,2026-11-03T08:01:06+00:00,2026-11-03T08:01:09+00:00,""
@@ -585,6 +603,7 @@ defillama,peer_price,2026-12-05,7,5862,,https://coins.llama.fi/chart/coingecko:a
 defillama,peer_price,2026-12-06,7,5859,,https://coins.llama.fi/chart/coingecko:aptos,2026-12-06T17:16:16+00:00,2026-12-06T17:16:20+00:00,""
 defillama,peer_price,2026-12-07,7,5867,,https://coins.llama.fi/chart/coingecko:aptos,2026-12-07T11:13:08+00:00,2026-12-07T11:13:12+00:00,""
 defillama,peer_price,2026-12-08,7,5868,,https://coins.llama.fi/chart/coingecko:aptos,2026-12-08T20:35:05+00:00,2026-12-08T20:35:09+00:00,""
+defillama,peer_price,2026-12-09,7,5859,,https://coins.llama.fi/chart/coingecko:aptos,2026-12-09T23:32:32+00:00,2026-12-09T23:32:35+00:00,""
 defillama,protocol_tvl,2026-11-01,25,1106738,22601,https://api.llama.fi/protocol/allstake,2026-11-01T20:18:52+00:00,2026-11-01T20:22:29+00:00,trimmed: metadata plus the chainTvls.Near.tvl series
 defillama,protocol_tvl,2026-11-02,25,1107946,22626,https://api.llama.fi/protocol/allstake,2026-11-02T07:47:13+00:00,2026-11-02T07:48:18+00:00,trimmed: metadata plus the chainTvls.Near.tvl series
 defillama,protocol_tvl,2026-11-03,25,1109152,22651,https://api.llama.fi/protocol/allstake,2026-11-03T08:00:39+00:00,2026-11-03T08:01:02+00:00,trimmed: metadata plus the chainTvls.Near.tvl series
@@ -622,6 +641,7 @@ defillama,protocol_tvl,2026-12-05,25,1148896,23451,https://api.llama.fi/protocol
 defillama,protocol_tvl,2026-12-06,25,1150102,23476,https://api.llama.fi/protocol/allstake,2026-12-06T17:15:38+00:00,2026-12-06T17:16:09+00:00,trimmed: metadata plus the chainTvls.Near.tvl series
 defillama,protocol_tvl,2026-12-07,25,1151307,23501,https://api.llama.fi/protocol/allstake,2026-12-07T11:12:20+00:00,2026-12-07T11:13:00+00:00,trimmed: metadata plus the chainTvls.Near.tvl series
 defillama,protocol_tvl,2026-12-08,25,1152614,23526,https://api.llama.fi/protocol/allstake,2026-12-08T20:34:21+00:00,2026-12-08T20:34:58+00:00,trimmed: metadata plus the chainTvls.Near.tvl series
+defillama,protocol_tvl,2026-12-09,25,1153819,23551,https://api.llama.fi/protocol/allstake,2026-12-09T23:31:36+00:00,2026-12-09T23:32:27+00:00,trimmed: metadata plus the chainTvls.Near.tvl series
 defillama,protocols,2026-11-01,1,74154,46,https://api.llama.fi/protocols,2026-11-01T20:18:30+00:00,2026-11-01T20:18:30+00:00,trimmed: only protocols listing Near in chains
 defillama,protocols,2026-11-02,1,74182,46,https://api.llama.fi/protocols,2026-11-02T07:47:06+00:00,2026-11-02T07:47:06+00:00,trimmed: only protocols listing Near in chains
 defillama,protocols,2026-11-03,1,74339,46,https://api.llama.fi/protocols,2026-11-03T08:00:38+00:00,2026-11-03T08:00:38+00:00,trimmed: only protocols listing Near in chains
@@ -659,6 +679,7 @@ defillama,protocols,2026-12-05,1,80436,47,https://api.llama.fi/protocols,2026-12
 defillama,protocols,2026-12-06,1,80373,47,https://api.llama.fi/protocols,2026-12-06T17:15:37+00:00,2026-12-06T17:15:37+00:00,trimmed: only protocols listing Near in chains
 defillama,protocols,2026-12-07,1,80396,47,https://api.llama.fi/protocols,2026-12-07T11:12:19+00:00,2026-12-07T11:12:19+00:00,trimmed: only protocols listing Near in chains
 defillama,protocols,2026-12-08,1,80748,47,https://api.llama.fi/protocols,2026-12-08T20:34:20+00:00,2026-12-08T20:34:20+00:00,trimmed: only protocols listing Near in chains
+defillama,protocols,2026-12-09,1,80726,47,https://api.llama.fi/protocols,2026-12-09T23:31:34+00:00,2026-12-09T23:31:34+00:00,trimmed: only protocols listing Near in chains
 defillama,stablecoin_assets,2026-11-01,1,106960,269,https://stablecoins.llama.fi/stablecoins,2026-11-01T20:22:35+00:00,2026-11-01T20:22:35+00:00,trimmed: chainCirculating limited to peer chains
 defillama,stablecoin_assets,2026-11-02,1,106980,269,https://stablecoins.llama.fi/stablecoins,2026-11-02T07:48:21+00:00,2026-11-02T07:48:21+00:00,trimmed: chainCirculating limited to peer chains
 defillama,stablecoin_assets,2026-11-03,1,108231,274,https://stablecoins.llama.fi/stablecoins,2026-11-03T08:01:06+00:00,2026-11-03T08:01:06+00:00,trimmed: chainCirculating limited to peer chains
@@ -696,6 +717,7 @@ defillama,stablecoin_assets,2026-12-05,1,117076,303,https://stablecoins.llama.fi
 defillama,stablecoin_assets,2026-12-06,1,117144,303,https://stablecoins.llama.fi/stablecoins,2026-12-06T17:16:15+00:00,2026-12-06T17:16:15+00:00,trimmed: chainCirculating limited to peer chains
 defillama,stablecoin_assets,2026-12-07,1,117274,303,https://stablecoins.llama.fi/stablecoins,2026-12-07T11:13:07+00:00,2026-12-07T11:13:07+00:00,trimmed: chainCirculating limited to peer chains
 defillama,stablecoin_assets,2026-12-08,1,117753,304,https://stablecoins.llama.fi/stablecoins,2026-12-08T20:35:04+00:00,2026-12-08T20:35:04+00:00,trimmed: chainCirculating limited to peer chains
+defillama,stablecoin_assets,2026-12-09,1,117922,304,https://stablecoins.llama.fi/stablecoins,2026-12-09T23:32:31+00:00,2026-12-09T23:32:31+00:00,trimmed: chainCirculating limited to peer chains
 defillama,stablecoin_chain,2026-10-28,1,470131,,https://stablecoins.llama.fi/stablecoincharts/Near,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:25:35+00:00)"
 defillama,stablecoin_chain,2026-11-01,7,4270829,,https://stablecoins.llama.fi/stablecoincharts/Aptos,2026-11-01T20:22:31+00:00,2026-11-01T20:22:35+00:00,""
 defillama,stablecoin_chain,2026-11-02,7,4274765,,https://stablecoins.llama.fi/stablecoincharts/Aptos,2026-11-02T07:48:18+00:00,2026-11-02T07:48:21+00:00,""
@@ -734,6 +756,7 @@ defillama,stablecoin_chain,2026-12-05,7,4428837,,https://stablecoins.llama.fi/st
 defillama,stablecoin_chain,2026-12-06,7,4433174,,https://stablecoins.llama.fi/stablecoincharts/Aptos,2026-12-06T17:16:10+00:00,2026-12-06T17:16:14+00:00,""
 defillama,stablecoin_chain,2026-12-07,7,4437514,,https://stablecoins.llama.fi/stablecoincharts/Aptos,2026-12-07T11:13:01+00:00,2026-12-07T11:13:07+00:00,""
 defillama,stablecoin_chain,2026-12-08,7,4441829,,https://stablecoins.llama.fi/stablecoincharts/Aptos,2026-12-08T20:34:59+00:00,2026-12-08T20:35:04+00:00,""
+defillama,stablecoin_chain,2026-12-09,7,4446193,,https://stablecoins.llama.fi/stablecoincharts/Aptos,2026-12-09T23:32:28+00:00,2026-12-09T23:32:31+00:00,""
 defillama,swap_service_volume,2026-11-12,6,203241,,https://api.llama.fi/summary/bridges/across,2026-11-13T00:12:23+00:00,2026-11-13T00:12:26+00:00,""
 defillama,swap_service_volume,2026-11-14,6,203282,,https://api.llama.fi/summary/bridges/across,2026-11-14T10:11:20+00:00,2026-11-14T10:11:24+00:00,""
 defillama,swap_service_volume,2026-11-15,6,203467,,https://api.llama.fi/summary/bridges/across,2026-11-15T07:58:00+00:00,2026-11-15T07:58:03+00:00,""
@@ -759,6 +782,7 @@ defillama,swap_service_volume,2026-12-05,6,208998,,https://api.llama.fi/summary/
 defillama,swap_service_volume,2026-12-06,6,208235,,https://api.llama.fi/summary/bridges/across,2026-12-06T17:15:31+00:00,2026-12-06T17:15:35+00:00,""
 defillama,swap_service_volume,2026-12-07,6,208914,,https://api.llama.fi/summary/bridges/across,2026-12-07T11:12:13+00:00,2026-12-07T11:12:17+00:00,""
 defillama,swap_service_volume,2026-12-08,6,209163,,https://api.llama.fi/summary/bridges/across,2026-12-08T20:34:15+00:00,2026-12-08T20:34:18+00:00,""
+defillama,swap_service_volume,2026-12-09,6,209167,,https://api.llama.fi/summary/bridges/across,2026-12-09T23:31:29+00:00,2026-12-09T23:31:33+00:00,""
 defillama,token_price,2026-11-12,9,42958,,https://coins.llama.fi/chart/coingecko:quantus,2026-11-13T01:21:04+00:00,2026-11-13T01:21:08+00:00,""
 defillama,token_price,2026-11-14,3,2588,,https://coins.llama.fi/chart/coingecko:quantus,2026-11-14T10:14:25+00:00,2026-11-14T10:14:26+00:00,""
 defillama,token_price,2026-11-15,3,2589,,https://coins.llama.fi/chart/coingecko:quantus,2026-11-15T07:58:45+00:00,2026-11-15T07:58:46+00:00,""
@@ -784,6 +808,7 @@ defillama,token_price,2026-12-05,3,2604,,https://coins.llama.fi/chart/coingecko:
 defillama,token_price,2026-12-06,3,2604,,https://coins.llama.fi/chart/coingecko:quantus,2026-12-06T17:16:20+00:00,2026-12-06T17:16:22+00:00,""
 defillama,token_price,2026-12-07,3,2604,,https://coins.llama.fi/chart/coingecko:quantus,2026-12-07T11:13:12+00:00,2026-12-07T11:13:13+00:00,""
 defillama,token_price,2026-12-08,3,2603,,https://coins.llama.fi/chart/coingecko:quantus,2026-12-08T20:35:09+00:00,2026-12-08T20:35:11+00:00,""
+defillama,token_price,2026-12-09,3,2601,,https://coins.llama.fi/chart/coingecko:quantus,2026-12-09T23:32:36+00:00,2026-12-09T23:32:37+00:00,""
 defillama,yield_pools,2026-11-01,1,7341,10,https://yields.llama.fi/pools,2026-11-01T20:22:41+00:00,2026-11-01T20:22:41+00:00,trimmed: only pools with chain Near
 defillama,yield_pools,2026-11-02,1,7351,10,https://yields.llama.fi/pools,2026-11-02T07:48:25+00:00,2026-11-02T07:48:25+00:00,trimmed: only pools with chain Near
 defillama,yield_pools,2026-11-03,1,7328,10,https://yields.llama.fi/pools,2026-11-03T08:01:09+00:00,2026-11-03T08:01:09+00:00,trimmed: only pools with chain Near
@@ -821,6 +846,7 @@ defillama,yield_pools,2026-12-05,1,6560,9,https://yields.llama.fi/pools,2026-12-
 defillama,yield_pools,2026-12-06,1,6538,9,https://yields.llama.fi/pools,2026-12-06T17:16:22+00:00,2026-12-06T17:16:22+00:00,trimmed: only pools with chain Near
 defillama,yield_pools,2026-12-07,1,6539,9,https://yields.llama.fi/pools,2026-12-07T11:13:14+00:00,2026-12-07T11:13:14+00:00,trimmed: only pools with chain Near
 defillama,yield_pools,2026-12-08,1,6585,9,https://yields.llama.fi/pools,2026-12-08T20:35:11+00:00,2026-12-08T20:35:11+00:00,trimmed: only pools with chain Near
+defillama,yield_pools,2026-12-09,1,6548,9,https://yields.llama.fi/pools,2026-12-09T23:32:38+00:00,2026-12-09T23:32:38+00:00,trimmed: only pools with chain Near
 dune_public,near_intents_dashboard,2026-11-01,1,5778,118,https://dune.com/near/near-intents,2026-11-01T20:46:52+00:00,2026-11-01T20:46:52+00:00,"read once from the public page by an AI-driven browser at the repository owner's request; not through the API; tile values are as displayed, rounded to whole dollars"
 dune_public,query_results,2026-11-01,1,184996,2541,https://dune.com/public/execution,2026-11-01T23:22:13+00:00,2026-11-01T23:22:13+00:00,"Derived from the NEAR Intents dashboard on Dune by @near, https://dune.com/near/near-intents. Read by hand: the repository's owner opened the query's public page in their own browser without logging in and copied the request and response from the Network tab; not through the API"
 dune_public,query_results,2026-11-10,34,7123624,101974,https://dune.com/public/execution,2026-11-10T22:51:35+00:00,2026-11-10T22:51:35+00:00,"Derived from the NEAR Intents dashboard on Dune by @near, https://dune.com/near/near-intents. Read at the repository owner's request by an AI-driven browser (Claude Code's built-in browser), without logging in: every widget loaded and the fee table was paged through, while a script in the page copied the dashboard's own requests and responses into a HAR file. Three headline tiles loaded before copying began and are not kept as widgets of their own; not through the API; partial, 25 of 100 rows"
@@ -867,6 +893,7 @@ fastnear,account_full,2026-12-05,15,1271924,,https://api.fastnear.com/v1/account
 fastnear,account_full,2026-12-06,15,1272544,,https://api.fastnear.com/v1/account/1csfundsadmin.sputnik-dao.near/full,2026-12-06T17:19:35+00:00,2026-12-06T17:19:39+00:00,""
 fastnear,account_full,2026-12-07,15,1273575,,https://api.fastnear.com/v1/account/1csfundsadmin.sputnik-dao.near/full,2026-12-07T11:16:44+00:00,2026-12-07T11:16:49+00:00,""
 fastnear,account_full,2026-12-08,15,1284341,,https://api.fastnear.com/v1/account/1csfundsadmin.sputnik-dao.near/full,2026-12-08T20:38:34+00:00,2026-12-08T20:38:37+00:00,""
+fastnear,account_full,2026-12-09,15,1285262,,https://api.fastnear.com/v1/account/1csfundsadmin.sputnik-dao.near/full,2026-12-09T23:36:06+00:00,2026-12-09T23:36:09+00:00,""
 fastnear,ft_top_holders,2026-11-01,7,62452,,https://api.fastnear.com/v1/ft/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/top,2026-11-01T20:48:47+00:00,2026-11-01T20:49:24+00:00,""
 fastnear,ft_top_holders,2026-11-02,7,62467,,https://api.fastnear.com/v1/ft/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/top,2026-11-02T07:50:56+00:00,2026-11-02T07:51:35+00:00,""
 fastnear,ft_top_holders,2026-11-03,7,62514,,https://api.fastnear.com/v1/ft/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/top,2026-11-03T08:03:00+00:00,2026-11-03T08:03:01+00:00,""
@@ -904,6 +931,7 @@ fastnear,ft_top_holders,2026-12-05,12,103182,,https://api.fastnear.com/v1/ft/172
 fastnear,ft_top_holders,2026-12-06,12,103123,,https://api.fastnear.com/v1/ft/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/top,2026-12-06T17:19:39+00:00,2026-12-06T17:19:41+00:00,""
 fastnear,ft_top_holders,2026-12-07,12,102978,,https://api.fastnear.com/v1/ft/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/top,2026-12-07T11:16:49+00:00,2026-12-07T11:16:52+00:00,""
 fastnear,ft_top_holders,2026-12-08,12,103120,,https://api.fastnear.com/v1/ft/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/top,2026-12-08T20:38:37+00:00,2026-12-08T20:38:39+00:00,""
+fastnear,ft_top_holders,2026-12-09,12,103019,,https://api.fastnear.com/v1/ft/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/top,2026-12-09T23:36:09+00:00,2026-12-09T23:36:11+00:00,""
 fastnear,transfers,2026-11-01,131,8728221,12134,https://transfers.main.fastnear.com/v0/transfers,2026-11-01T20:31:32+00:00,2026-11-01T21:01:04+00:00,""
 fastnear,transfers,2026-11-02,6,188536,248,https://transfers.main.fastnear.com/v0/transfers,2026-11-02T07:58:44+00:00,2026-11-02T07:59:16+00:00,""
 fastnear,transfers,2026-11-03,6,209359,276,https://transfers.main.fastnear.com/v0/transfers,2026-11-03T08:03:35+00:00,2026-11-03T08:03:36+00:00,""
@@ -941,6 +969,7 @@ fastnear,transfers,2026-12-05,9,394035,521,https://transfers.main.fastnear.com/v
 fastnear,transfers,2026-12-06,6,220797,293,https://transfers.main.fastnear.com/v0/transfers,2026-12-06T17:20:02+00:00,2026-12-06T17:20:04+00:00,""
 fastnear,transfers,2026-12-07,6,246272,327,https://transfers.main.fastnear.com/v0/transfers,2026-12-07T11:17:14+00:00,2026-12-07T11:17:15+00:00,""
 fastnear,transfers,2026-12-08,7,299662,398,https://transfers.main.fastnear.com/v0/transfers,2026-12-08T20:38:59+00:00,2026-12-08T20:39:00+00:00,""
+fastnear,transfers,2026-12-09,6,257661,343,https://transfers.main.fastnear.com/v0/transfers,2026-12-09T23:36:32+00:00,2026-12-09T23:36:34+00:00,""
 fastnear,tx_counts,2026-11-01,1,2632,47,https://tx.main.fastnear.com/v0/account,2026-11-01T20:31:29+00:00,2026-11-01T20:31:29+00:00,assembled: txs_count from one call per registry account
 fastnear,tx_counts,2026-11-02,1,2687,48,https://tx.main.fastnear.com/v0/account,2026-11-02T07:58:43+00:00,2026-11-02T07:58:43+00:00,assembled: txs_count from one call per registry account
 fastnear,tx_counts,2026-11-03,1,2687,48,https://tx.main.fastnear.com/v0/account,2026-11-03T08:03:35+00:00,2026-11-03T08:03:35+00:00,assembled: txs_count from one call per registry account
@@ -978,6 +1007,7 @@ fastnear,tx_counts,2026-12-05,1,4061,72,https://tx.main.fastnear.com/v0/account,
 fastnear,tx_counts,2026-12-06,1,4061,72,https://tx.main.fastnear.com/v0/account,2026-12-06T17:20:01+00:00,2026-12-06T17:20:01+00:00,assembled: txs_count from one call per registry account
 fastnear,tx_counts,2026-12-07,1,4061,72,https://tx.main.fastnear.com/v0/account,2026-12-07T11:17:13+00:00,2026-12-07T11:17:13+00:00,assembled: txs_count from one call per registry account
 fastnear,tx_counts,2026-12-08,1,4061,72,https://tx.main.fastnear.com/v0/account,2026-12-08T20:38:58+00:00,2026-12-08T20:38:58+00:00,assembled: txs_count from one call per registry account
+fastnear,tx_counts,2026-12-09,1,4061,72,https://tx.main.fastnear.com/v0/account,2026-12-09T23:36:31+00:00,2026-12-09T23:36:31+00:00,assembled: txs_count from one call per registry account
 github,commit_activity,2026-11-01,18,50629,,https://api.github.com/repos/MystenLabs/sui/stats/commit_activity,2026-11-01T20:29:00+00:00,2026-11-01T20:29:34+00:00,""
 github,commit_activity,2026-11-02,18,50629,,https://api.github.com/repos/MystenLabs/sui/stats/commit_activity,2026-11-02T07:48:39+00:00,2026-11-02T07:48:52+00:00,""
 github,commit_activity,2026-11-03,18,50638,,https://api.github.com/repos/MystenLabs/sui/stats/commit_activity,2026-11-03T08:01:24+00:00,2026-11-03T08:02:13+00:00,""
@@ -1015,6 +1045,7 @@ github,commit_activity,2026-12-05,18,50673,,https://api.github.com/repos/MystenL
 github,commit_activity,2026-12-06,18,50655,,https://api.github.com/repos/MystenLabs/sui/stats/commit_activity,2026-12-06T17:16:36+00:00,2026-12-06T17:16:59+00:00,""
 github,commit_activity,2026-12-07,18,50655,,https://api.github.com/repos/MystenLabs/sui/stats/commit_activity,2026-12-07T11:13:28+00:00,2026-12-07T11:14:09+00:00,""
 github,commit_activity,2026-12-08,18,50666,,https://api.github.com/repos/MystenLabs/sui/stats/commit_activity,2026-12-08T20:35:25+00:00,2026-12-08T20:35:55+00:00,""
+github,commit_activity,2026-12-09,18,50681,,https://api.github.com/repos/MystenLabs/sui/stats/commit_activity,2026-12-09T23:32:52+00:00,2026-12-09T23:33:26+00:00,""
 github,commits_weekly,2026-11-05,18,40046,936,https://api.github.com/repos/MystenLabs/sui/commits,2026-11-05T19:54:29+00:00,2026-11-05T19:58:10+00:00,"assembled: 968 commits on the default branch from the commits list, counted per week by committer date, with authors reduced to a count per week"
 github,commits_weekly,2026-11-06,18,40047,936,https://api.github.com/repos/MystenLabs/sui/commits,2026-11-06T08:03:49+00:00,2026-11-06T08:06:07+00:00,"assembled: 970 commits on the default branch from the commits list, counted per week by committer date, with authors reduced to a count per week"
 github,commits_weekly,2026-11-07,18,40049,936,https://api.github.com/repos/MystenLabs/sui/commits,2026-11-07T07:23:27+00:00,2026-11-07T07:25:45+00:00,"assembled: 971 commits on the default branch from the commits list, counted per week by committer date, with authors reduced to a count per week"
@@ -1048,6 +1079,7 @@ github,commits_weekly,2026-12-05,18,40059,936,https://api.github.com/repos/Myste
 github,commits_weekly,2026-12-06,18,40043,936,https://api.github.com/repos/MystenLabs/sui/commits,2026-12-06T17:17:11+00:00,2026-12-06T17:19:27+00:00,"assembled: 976 commits on the default branch from the commits list, counted per week by committer date, with authors reduced to a count per week"
 github,commits_weekly,2026-12-07,18,40043,936,https://api.github.com/repos/MystenLabs/sui/commits,2026-12-07T11:14:20+00:00,2026-12-07T11:16:37+00:00,"assembled: 976 commits on the default branch from the commits list, counted per week by committer date, with authors reduced to a count per week"
 github,commits_weekly,2026-12-08,18,40049,936,https://api.github.com/repos/MystenLabs/sui/commits,2026-12-08T20:36:07+00:00,2026-12-08T20:38:25+00:00,"assembled: 979 commits on the default branch from the commits list, counted per week by committer date, with authors reduced to a count per week"
+github,commits_weekly,2026-12-09,18,40057,936,https://api.github.com/repos/MystenLabs/sui/commits,2026-12-09T23:33:38+00:00,2026-12-09T23:35:57+00:00,"assembled: 987 commits on the default branch from the commits list, counted per week by committer date, with authors reduced to a count per week"
 github,contributors,2026-11-01,18,749751,,https://api.github.com/repos/MystenLabs/sui/stats/contributors,2026-11-01T20:29:56+00:00,2026-11-01T20:55:40+00:00,""
 github,contributors,2026-11-02,18,749843,2585,https://api.github.com/repos/MystenLabs/sui/stats/contributors,2026-11-02T07:48:54+00:00,2026-11-02T07:49:21+00:00,trimmed: author identities and empty weeks removed
 github,contributors,2026-11-03,18,750674,2585,https://api.github.com/repos/MystenLabs/sui/stats/contributors,2026-11-03T08:02:15+00:00,2026-11-03T08:02:40+00:00,trimmed: author identities and empty weeks removed
@@ -1094,6 +1126,7 @@ github,repos,2026-12-05,18,124798,,https://api.github.com/repos/MystenLabs/sui,2
 github,repos,2026-12-06,18,124798,,https://api.github.com/repos/MystenLabs/sui,2026-12-06T17:16:23+00:00,2026-12-06T17:16:35+00:00,""
 github,repos,2026-12-07,18,124813,,https://api.github.com/repos/MystenLabs/sui,2026-12-07T11:13:15+00:00,2026-12-07T11:13:27+00:00,""
 github,repos,2026-12-08,18,124813,,https://api.github.com/repos/MystenLabs/sui,2026-12-08T20:35:12+00:00,2026-12-08T20:35:24+00:00,""
+github,repos,2026-12-09,18,124813,,https://api.github.com/repos/MystenLabs/sui,2026-12-09T23:32:39+00:00,2026-12-09T23:32:51+00:00,""
 gov,topics,2026-11-01,4,916,,https://gov.near.org/t/41140.json,2026-11-01T20:22:55+00:00,2026-11-01T20:23:01+00:00,"trimmed: thread-level fields only; posts, authors and avatars removed before publication"
 gov,topics,2026-11-02,4,916,,https://gov.near.org/t/41140.json,2026-11-02T07:49:32+00:00,2026-11-02T07:49:38+00:00,"trimmed: thread-level fields only; posts, authors and avatars removed before publication"
 gov,topics,2026-11-03,4,917,,https://gov.near.org/t/41140.json,2026-11-03T08:02:52+00:00,2026-11-03T08:02:58+00:00,"trimmed: thread-level fields only; posts, authors and avatars removed before publication"
@@ -1131,6 +1164,7 @@ gov,topics,2026-12-05,4,917,4,https://gov.near.org/t/41140.json,2026-12-05T17:23
 gov,topics,2026-12-06,4,917,4,https://gov.near.org/t/41140.json,2026-12-06T17:19:29+00:00,2026-12-06T17:19:34+00:00,"trimmed: thread-level fields only; posts, authors and avatars are not kept"
 gov,topics,2026-12-07,4,917,4,https://gov.near.org/t/41140.json,2026-12-07T11:16:38+00:00,2026-12-07T11:16:44+00:00,"trimmed: thread-level fields only; posts, authors and avatars are not kept"
 gov,topics,2026-12-08,4,917,4,https://gov.near.org/t/41140.json,2026-12-08T20:38:27+00:00,2026-12-08T20:38:33+00:00,"trimmed: thread-level fields only; posts, authors and avatars are not kept"
+gov,topics,2026-12-09,4,917,4,https://gov.near.org/t/41140.json,2026-12-09T23:36:00+00:00,2026-12-09T23:36:05+00:00,"trimmed: thread-level fields only; posts, authors and avatars are not kept"
 intents_explorer,daily_tally,2026-11-03,34,3543191,574841,https://explorer.near-intents.org/api/v0/transactions,2026-11-03T08:04:57+00:00,2026-11-03T09:01:19+00:00,assembled: counted from this UTC day's rows; no row or wallet address is kept
 intents_explorer,daily_tally,2026-11-04,27,3434026,578474,https://explorer.near-intents.org/api/v0/transactions,2026-11-04T07:40:44+00:00,2026-11-04T08:36:42+00:00,assembled: counted from this UTC day's rows; no row or wallet address is kept
 intents_explorer,daily_tally,2026-11-05,32,3010959,569439,https://explorer.near-intents.org/api/v0/transactions,2026-11-05T08:06:00+00:00,2026-11-05T09:01:11+00:00,assembled: counted from this UTC day's rows; no row or wallet address is kept
@@ -1166,6 +1200,7 @@ intents_explorer,daily_tally,2026-12-05,3,496099,98827,https://explorer.near-int
 intents_explorer,daily_tally,2026-12-06,3,561358,121332,https://explorer.near-intents.org/api/v0/transactions,2026-12-06T17:24:14+00:00,2026-12-06T17:31:31+00:00,assembled: counted from this UTC day's rows; no row or wallet address is kept
 intents_explorer,daily_tally,2026-12-07,3,505113,104666,https://explorer.near-intents.org/api/v0/transactions,2026-12-07T11:19:28+00:00,2026-12-07T11:27:07+00:00,assembled: counted from this UTC day's rows; no row or wallet address is kept
 intents_explorer,daily_tally,2026-12-08,3,470453,94927,https://explorer.near-intents.org/api/v0/transactions,2026-12-08T20:42:09+00:00,2026-12-08T20:49:34+00:00,assembled: counted from this UTC day's rows; no row or wallet address is kept
+intents_explorer,daily_tally,2026-12-09,3,405963,74892,https://explorer.near-intents.org/api/v0/transactions,2026-12-09T23:38:52+00:00,2026-12-09T23:43:37+00:00,assembled: counted from this UTC day's rows; no row or wallet address is kept
 metapool,metrics,2026-11-01,1,6465,,https://validators.narwallets.com/metrics,2026-11-01T20:28:45+00:00,2026-11-01T20:28:45+00:00,""
 metapool,metrics,2026-11-02,1,6488,,https://validators.narwallets.com/metrics,2026-11-02T07:46:37+00:00,2026-11-02T07:46:37+00:00,""
 metapool,metrics,2026-11-03,1,6487,,https://validators.narwallets.com/metrics,2026-11-03T08:00:18+00:00,2026-11-03T08:00:18+00:00,""
@@ -1222,6 +1257,7 @@ nearblocks,address_stats,2026-12-05,1,1839,,https://api.nearblocks.io/v3/address
 nearblocks,address_stats,2026-12-06,1,1839,,https://api.nearblocks.io/v3/address-stats,2026-12-06T17:34:16+00:00,2026-12-06T17:34:16+00:00,""
 nearblocks,address_stats,2026-12-07,1,1839,,https://api.nearblocks.io/v3/address-stats,2026-12-07T11:29:51+00:00,2026-12-07T11:29:51+00:00,""
 nearblocks,address_stats,2026-12-08,1,1840,,https://api.nearblocks.io/v3/address-stats,2026-12-08T20:52:17+00:00,2026-12-08T20:52:17+00:00,""
+nearblocks,address_stats,2026-12-09,1,1839,,https://api.nearblocks.io/v3/address-stats,2026-12-09T23:46:20+00:00,2026-12-09T23:46:20+00:00,""
 nearblocks,block_stats,2026-11-01,1,88472,,https://api.nearblocks.io/v3/block-stats,2026-11-01T20:24:52+00:00,2026-11-01T20:24:52+00:00,""
 nearblocks,block_stats,2026-11-02,1,3400,,https://api.nearblocks.io/v3/block-stats,2026-11-02T08:34:33+00:00,2026-11-02T08:34:33+00:00,""
 nearblocks,block_stats,2026-11-03,1,3400,,https://api.nearblocks.io/v3/block-stats,2026-11-03T09:04:24+00:00,2026-11-03T09:04:24+00:00,""
@@ -1259,6 +1295,7 @@ nearblocks,block_stats,2026-12-05,1,3410,,https://api.nearblocks.io/v3/block-sta
 nearblocks,block_stats,2026-12-06,1,3410,,https://api.nearblocks.io/v3/block-stats,2026-12-06T17:34:28+00:00,2026-12-06T17:34:28+00:00,""
 nearblocks,block_stats,2026-12-07,1,3412,,https://api.nearblocks.io/v3/block-stats,2026-12-07T11:30:03+00:00,2026-12-07T11:30:03+00:00,""
 nearblocks,block_stats,2026-12-08,1,3412,,https://api.nearblocks.io/v3/block-stats,2026-12-08T20:52:29+00:00,2026-12-08T20:52:29+00:00,""
+nearblocks,block_stats,2026-12-09,1,3410,,https://api.nearblocks.io/v3/block-stats,2026-12-09T23:46:32+00:00,2026-12-09T23:46:32+00:00,""
 nearblocks,blocks_24h,2026-10-28,1,204,,https://api.nearblocks.io/v3/blocks/stats,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:26:19+00:00)"
 nearblocks,blocks_24h,2026-11-01,1,178,,https://api.nearblocks.io/v3/blocks/stats,2026-11-01T20:23:17+00:00,2026-11-01T20:23:17+00:00,""
 nearblocks,blocks_24h,2026-11-02,1,178,,https://api.nearblocks.io/v3/blocks/stats,2026-11-02T08:32:58+00:00,2026-11-02T08:32:58+00:00,""
@@ -1297,6 +1334,7 @@ nearblocks,blocks_24h,2026-12-05,1,180,,https://api.nearblocks.io/v3/blocks/stat
 nearblocks,blocks_24h,2026-12-06,1,179,,https://api.nearblocks.io/v3/blocks/stats,2026-12-06T17:32:55+00:00,2026-12-06T17:32:55+00:00,""
 nearblocks,blocks_24h,2026-12-07,1,179,,https://api.nearblocks.io/v3/blocks/stats,2026-12-07T11:28:31+00:00,2026-12-07T11:28:31+00:00,""
 nearblocks,blocks_24h,2026-12-08,1,178,,https://api.nearblocks.io/v3/blocks/stats,2026-12-08T20:50:58+00:00,2026-12-08T20:50:58+00:00,""
+nearblocks,blocks_24h,2026-12-09,1,179,,https://api.nearblocks.io/v3/blocks/stats,2026-12-09T23:45:01+00:00,2026-12-09T23:45:01+00:00,""
 nearblocks,charts_v1,2026-10-28,1,1775995,,https://api.nearblocks.io/v1/charts,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:26:52+00:00)"
 nearblocks,charts_v1,2026-11-01,1,1535940,,https://api.nearblocks.io/v1/charts,2026-11-01T20:26:38+00:00,2026-11-01T20:26:38+00:00,legacy endpoint; full daily history from 2020-07-21
 nearblocks,charts_v1,2026-11-02,1,1536612,,https://api.nearblocks.io/v1/charts,2026-11-02T08:36:20+00:00,2026-11-02T08:36:20+00:00,legacy endpoint; full daily history from 2020-07-21
@@ -1357,6 +1395,7 @@ nearblocks,contract_txns,2026-12-05,54,88582,,https://api.nearblocks.io/v3/accou
 nearblocks,contract_txns,2026-12-06,54,88581,,https://api.nearblocks.io/v3/accounts/0-relay.hot.tg/stats/txns,2026-12-06T17:39:15+00:00,2026-12-06T17:46:08+00:00,""
 nearblocks,contract_txns,2026-12-07,54,88587,,https://api.nearblocks.io/v3/accounts/0-relay.hot.tg/stats/txns,2026-12-07T11:34:19+00:00,2026-12-07T11:41:13+00:00,""
 nearblocks,contract_txns,2026-12-08,54,88588,,https://api.nearblocks.io/v3/accounts/0-relay.hot.tg/stats/txns,2026-12-08T20:57:18+00:00,2026-12-08T21:04:08+00:00,""
+nearblocks,contract_txns,2026-12-09,54,88587,,https://api.nearblocks.io/v3/accounts/0-relay.hot.tg/stats/txns,2026-12-09T23:51:20+00:00,2026-12-09T23:58:16+00:00,""
 nearblocks,ft_transfer_stats,2026-11-10,12,882111,,https://api.nearblocks.io/v3/fts/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/stats/transfers,2026-11-10T08:42:30+00:00,2026-11-10T08:44:40+00:00,""
 nearblocks,ft_transfer_stats,2026-11-11,12,33990,,https://api.nearblocks.io/v3/fts/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/stats/transfers,2026-11-11T08:06:12+00:00,2026-11-11T08:08:19+00:00,""
 nearblocks,ft_transfer_stats,2026-11-12,12,33997,,https://api.nearblocks.io/v3/fts/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/stats/transfers,2026-11-12T08:43:49+00:00,2026-11-12T08:45:58+00:00,""
@@ -1385,6 +1424,7 @@ nearblocks,ft_transfer_stats,2026-12-05,12,33888,,https://api.nearblocks.io/v3/f
 nearblocks,ft_transfer_stats,2026-12-06,12,33888,,https://api.nearblocks.io/v3/fts/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/stats/transfers,2026-12-06T17:37:00+00:00,2026-12-06T17:39:09+00:00,""
 nearblocks,ft_transfer_stats,2026-12-07,12,33901,,https://api.nearblocks.io/v3/fts/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/stats/transfers,2026-12-07T11:32:03+00:00,2026-12-07T11:34:13+00:00,""
 nearblocks,ft_transfer_stats,2026-12-08,12,33914,,https://api.nearblocks.io/v3/fts/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/stats/transfers,2026-12-08T20:55:02+00:00,2026-12-08T20:57:12+00:00,""
+nearblocks,ft_transfer_stats,2026-12-09,12,33909,,https://api.nearblocks.io/v3/fts/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1/stats/transfers,2026-12-09T23:49:04+00:00,2026-12-09T23:51:14+00:00,""
 nearblocks,intents_accounts,2026-10-28,1,19732,,https://api.nearblocks.io/v3/intents/account-stats?limit=365,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:27:53+00:00)"
 nearblocks,intents_accounts,2026-11-01,1,539,,https://api.nearblocks.io/v3/intents/account-stats,2026-11-01T20:25:44+00:00,2026-11-01T20:25:44+00:00,""
 nearblocks,intents_accounts,2026-11-02,1,538,,https://api.nearblocks.io/v3/intents/account-stats,2026-11-02T08:35:26+00:00,2026-11-02T08:35:26+00:00,""
@@ -1423,6 +1463,7 @@ nearblocks,intents_accounts,2026-12-05,1,517,,https://api.nearblocks.io/v3/inten
 nearblocks,intents_accounts,2026-12-06,1,516,,https://api.nearblocks.io/v3/intents/account-stats,2026-12-06T17:34:58+00:00,2026-12-06T17:34:58+00:00,""
 nearblocks,intents_accounts,2026-12-07,1,515,,https://api.nearblocks.io/v3/intents/account-stats,2026-12-07T11:30:33+00:00,2026-12-07T11:30:33+00:00,""
 nearblocks,intents_accounts,2026-12-08,1,514,,https://api.nearblocks.io/v3/intents/account-stats,2026-12-08T20:52:59+00:00,2026-12-08T20:52:59+00:00,""
+nearblocks,intents_accounts,2026-12-09,1,514,,https://api.nearblocks.io/v3/intents/account-stats,2026-12-09T23:47:02+00:00,2026-12-09T23:47:02+00:00,""
 nearblocks,intents_chains,2026-11-01,1,12785,,https://api.nearblocks.io/v3/intents/blockchain-stats,2026-11-01T20:26:06+00:00,2026-11-01T20:26:06+00:00,""
 nearblocks,intents_chains,2026-11-02,1,500,,https://api.nearblocks.io/v3/intents/blockchain-stats,2026-11-02T08:35:47+00:00,2026-11-02T08:35:47+00:00,""
 nearblocks,intents_chains,2026-11-03,1,500,,https://api.nearblocks.io/v3/intents/blockchain-stats,2026-11-03T09:05:06+00:00,2026-11-03T09:05:06+00:00,""
@@ -1460,6 +1501,7 @@ nearblocks,intents_chains,2026-12-05,1,500,,https://api.nearblocks.io/v3/intents
 nearblocks,intents_chains,2026-12-06,1,500,,https://api.nearblocks.io/v3/intents/blockchain-stats,2026-12-06T17:35:10+00:00,2026-12-06T17:35:10+00:00,""
 nearblocks,intents_chains,2026-12-07,1,500,,https://api.nearblocks.io/v3/intents/blockchain-stats,2026-12-07T11:30:45+00:00,2026-12-07T11:30:45+00:00,""
 nearblocks,intents_chains,2026-12-08,1,500,,https://api.nearblocks.io/v3/intents/blockchain-stats,2026-12-08T20:53:11+00:00,2026-12-08T20:53:11+00:00,""
+nearblocks,intents_chains,2026-12-09,1,500,,https://api.nearblocks.io/v3/intents/blockchain-stats,2026-12-09T23:47:14+00:00,2026-12-09T23:47:14+00:00,""
 nearblocks,intents_swaps,2026-10-28,1,30361,,https://api.nearblocks.io/v3/intents/swap-stats?limit=365,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:27:43+00:00)"
 nearblocks,intents_swaps,2026-11-01,1,878,,https://api.nearblocks.io/v3/intents/swap-stats,2026-11-01T20:25:34+00:00,2026-11-01T20:25:34+00:00,""
 nearblocks,intents_swaps,2026-11-02,1,877,,https://api.nearblocks.io/v3/intents/swap-stats,2026-11-02T08:35:15+00:00,2026-11-02T08:35:15+00:00,""
@@ -1498,6 +1540,7 @@ nearblocks,intents_swaps,2026-12-05,1,865,,https://api.nearblocks.io/v3/intents/
 nearblocks,intents_swaps,2026-12-06,1,864,,https://api.nearblocks.io/v3/intents/swap-stats,2026-12-06T17:34:52+00:00,2026-12-06T17:34:52+00:00,""
 nearblocks,intents_swaps,2026-12-07,1,863,,https://api.nearblocks.io/v3/intents/swap-stats,2026-12-07T11:30:27+00:00,2026-12-07T11:30:27+00:00,""
 nearblocks,intents_swaps,2026-12-08,1,863,,https://api.nearblocks.io/v3/intents/swap-stats,2026-12-08T20:52:53+00:00,2026-12-08T20:52:53+00:00,""
+nearblocks,intents_swaps,2026-12-09,1,864,,https://api.nearblocks.io/v3/intents/swap-stats,2026-12-09T23:46:56+00:00,2026-12-09T23:46:56+00:00,""
 nearblocks,intents_tokens,2026-11-01,1,13057,,https://api.nearblocks.io/v3/intents/token-stats,2026-11-01T20:25:55+00:00,2026-11-01T20:25:55+00:00,""
 nearblocks,intents_tokens,2026-11-02,1,513,,https://api.nearblocks.io/v3/intents/token-stats,2026-11-02T08:35:36+00:00,2026-11-02T08:35:36+00:00,""
 nearblocks,intents_tokens,2026-11-03,1,513,,https://api.nearblocks.io/v3/intents/token-stats,2026-11-03T09:05:00+00:00,2026-11-03T09:05:00+00:00,""
@@ -1535,6 +1578,7 @@ nearblocks,intents_tokens,2026-12-05,1,501,,https://api.nearblocks.io/v3/intents
 nearblocks,intents_tokens,2026-12-06,1,501,,https://api.nearblocks.io/v3/intents/token-stats,2026-12-06T17:35:04+00:00,2026-12-06T17:35:04+00:00,""
 nearblocks,intents_tokens,2026-12-07,1,500,,https://api.nearblocks.io/v3/intents/token-stats,2026-12-07T11:30:39+00:00,2026-12-07T11:30:39+00:00,""
 nearblocks,intents_tokens,2026-12-08,1,500,,https://api.nearblocks.io/v3/intents/token-stats,2026-12-08T20:53:05+00:00,2026-12-08T20:53:05+00:00,""
+nearblocks,intents_tokens,2026-12-09,1,500,,https://api.nearblocks.io/v3/intents/token-stats,2026-12-09T23:47:08+00:00,2026-12-09T23:47:08+00:00,""
 nearblocks,intents_totals,2026-10-28,1,324,,https://api.nearblocks.io/v3/intents/stats,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:26:41+00:00)"
 nearblocks,intents_totals,2026-11-01,1,277,,https://api.nearblocks.io/v3/intents/stats,2026-11-01T20:23:39+00:00,2026-11-01T20:23:39+00:00,""
 nearblocks,intents_totals,2026-11-02,1,277,,https://api.nearblocks.io/v3/intents/stats,2026-11-02T08:33:20+00:00,2026-11-02T08:33:20+00:00,""
@@ -1573,6 +1617,7 @@ nearblocks,intents_totals,2026-12-05,1,272,,https://api.nearblocks.io/v3/intents
 nearblocks,intents_totals,2026-12-06,1,272,,https://api.nearblocks.io/v3/intents/stats,2026-12-06T17:33:07+00:00,2026-12-06T17:33:07+00:00,""
 nearblocks,intents_totals,2026-12-07,1,271,,https://api.nearblocks.io/v3/intents/stats,2026-12-07T11:28:43+00:00,2026-12-07T11:28:43+00:00,""
 nearblocks,intents_totals,2026-12-08,1,271,,https://api.nearblocks.io/v3/intents/stats,2026-12-08T20:51:10+00:00,2026-12-08T20:51:10+00:00,""
+nearblocks,intents_totals,2026-12-09,1,270,,https://api.nearblocks.io/v3/intents/stats,2026-12-09T23:45:13+00:00,2026-12-09T23:45:13+00:00,""
 nearblocks,intents_volume,2026-10-28,1,42000,,https://api.nearblocks.io/v3/intents/volume-stats?limit=365,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:27:33+00:00)"
 nearblocks,intents_volume,2026-11-01,1,1326,,https://api.nearblocks.io/v3/intents/volume-stats,2026-11-01T20:25:23+00:00,2026-11-01T20:25:23+00:00,""
 nearblocks,intents_volume,2026-11-02,1,1326,,https://api.nearblocks.io/v3/intents/volume-stats,2026-11-02T08:35:05+00:00,2026-11-02T08:35:05+00:00,""
@@ -1611,6 +1656,7 @@ nearblocks,intents_volume,2026-12-05,1,1307,,https://api.nearblocks.io/v3/intent
 nearblocks,intents_volume,2026-12-06,1,1305,,https://api.nearblocks.io/v3/intents/volume-stats,2026-12-06T17:34:46+00:00,2026-12-06T17:34:46+00:00,""
 nearblocks,intents_volume,2026-12-07,1,1303,,https://api.nearblocks.io/v3/intents/volume-stats,2026-12-07T11:30:21+00:00,2026-12-07T11:30:21+00:00,""
 nearblocks,intents_volume,2026-12-08,1,1300,,https://api.nearblocks.io/v3/intents/volume-stats,2026-12-08T20:52:47+00:00,2026-12-08T20:52:47+00:00,""
+nearblocks,intents_volume,2026-12-09,1,1300,,https://api.nearblocks.io/v3/intents/volume-stats,2026-12-09T23:46:50+00:00,2026-12-09T23:46:50+00:00,""
 nearblocks,intents_volume_by_asset,2026-11-01,1,8192855,,https://api.nearblocks.io/v3/intents/volume-stats/assets,2026-11-01T20:26:29+00:00,2026-11-01T20:26:29+00:00,""
 nearblocks,intents_volume_by_asset,2026-11-02,1,337495,,https://api.nearblocks.io/v3/intents/volume-stats/assets,2026-11-02T08:36:09+00:00,2026-11-02T08:36:09+00:00,""
 nearblocks,intents_volume_by_asset,2026-11-03,1,340130,,https://api.nearblocks.io/v3/intents/volume-stats/assets,2026-11-03T09:05:50+00:00,2026-11-03T09:05:50+00:00,""
@@ -1648,6 +1694,7 @@ nearblocks,intents_volume_by_asset,2026-12-05,1,164370,,https://api.nearblocks.i
 nearblocks,intents_volume_by_asset,2026-12-06,1,153287,,https://api.nearblocks.io/v3/intents/volume-stats/assets,2026-12-06T17:35:54+00:00,2026-12-06T17:35:54+00:00,""
 nearblocks,intents_volume_by_asset,2026-12-07,1,140541,,https://api.nearblocks.io/v3/intents/volume-stats/assets,2026-12-07T11:30:57+00:00,2026-12-07T11:30:57+00:00,""
 nearblocks,intents_volume_by_asset,2026-12-08,1,130660,,https://api.nearblocks.io/v3/intents/volume-stats/assets,2026-12-08T20:53:56+00:00,2026-12-08T20:53:56+00:00,""
+nearblocks,intents_volume_by_asset,2026-12-09,1,128668,,https://api.nearblocks.io/v3/intents/volume-stats/assets,2026-12-09T23:47:58+00:00,2026-12-09T23:47:58+00:00,""
 nearblocks,intents_volume_by_chain,2026-10-28,1,1167412,,https://api.nearblocks.io/v3/intents/volume-stats/blockchains?limit=365,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:28:05+00:00)"
 nearblocks,intents_volume_by_chain,2026-11-01,1,36993,,https://api.nearblocks.io/v3/intents/volume-stats/blockchains,2026-11-01T20:26:16+00:00,2026-11-01T20:26:16+00:00,""
 nearblocks,intents_volume_by_chain,2026-11-02,1,37081,,https://api.nearblocks.io/v3/intents/volume-stats/blockchains,2026-11-02T08:35:58+00:00,2026-11-02T08:35:58+00:00,""
@@ -1686,6 +1733,7 @@ nearblocks,intents_volume_by_chain,2026-12-05,1,23386,,https://api.nearblocks.io
 nearblocks,intents_volume_by_chain,2026-12-06,1,22324,,https://api.nearblocks.io/v3/intents/volume-stats/blockchains,2026-12-06T17:35:48+00:00,2026-12-06T17:35:48+00:00,""
 nearblocks,intents_volume_by_chain,2026-12-07,1,21333,,https://api.nearblocks.io/v3/intents/volume-stats/blockchains,2026-12-07T11:30:51+00:00,2026-12-07T11:30:51+00:00,""
 nearblocks,intents_volume_by_chain,2026-12-08,1,20197,,https://api.nearblocks.io/v3/intents/volume-stats/blockchains,2026-12-08T20:53:50+00:00,2026-12-08T20:53:50+00:00,""
+nearblocks,intents_volume_by_chain,2026-12-09,1,20194,,https://api.nearblocks.io/v3/intents/volume-stats/blockchains,2026-12-09T23:47:52+00:00,2026-12-09T23:47:52+00:00,""
 nearblocks,mpc_operators,2026-11-01,1,3713,,https://api.nearblocks.io/v3/multichain/mpcs,2026-11-01T20:23:49+00:00,2026-11-01T20:23:49+00:00,""
 nearblocks,mpc_operators,2026-11-02,1,3713,,https://api.nearblocks.io/v3/multichain/mpcs,2026-11-02T08:33:30+00:00,2026-11-02T08:33:30+00:00,""
 nearblocks,mpc_operators,2026-11-03,1,3713,,https://api.nearblocks.io/v3/multichain/mpcs,2026-11-03T09:03:17+00:00,2026-11-03T09:03:17+00:00,""
@@ -1723,6 +1771,7 @@ nearblocks,mpc_operators,2026-12-05,1,3713,,https://api.nearblocks.io/v3/multich
 nearblocks,mpc_operators,2026-12-06,1,3713,,https://api.nearblocks.io/v3/multichain/mpcs,2026-12-06T17:33:13+00:00,2026-12-06T17:33:13+00:00,""
 nearblocks,mpc_operators,2026-12-07,1,3713,,https://api.nearblocks.io/v3/multichain/mpcs,2026-12-07T11:28:49+00:00,2026-12-07T11:28:49+00:00,""
 nearblocks,mpc_operators,2026-12-08,1,3713,,https://api.nearblocks.io/v3/multichain/mpcs,2026-12-08T20:51:16+00:00,2026-12-08T20:51:16+00:00,""
+nearblocks,mpc_operators,2026-12-09,1,3713,,https://api.nearblocks.io/v3/multichain/mpcs,2026-12-09T23:45:19+00:00,2026-12-09T23:45:19+00:00,""
 nearblocks,price_stats,2026-11-01,1,41255,,https://api.nearblocks.io/v3/price-stats,2026-11-01T20:25:02+00:00,2026-11-01T20:25:02+00:00,""
 nearblocks,price_stats,2026-11-02,1,1592,,https://api.nearblocks.io/v3/price-stats,2026-11-02T08:34:44+00:00,2026-11-02T08:34:44+00:00,""
 nearblocks,price_stats,2026-11-03,1,1592,,https://api.nearblocks.io/v3/price-stats,2026-11-03T09:04:30+00:00,2026-11-03T09:04:30+00:00,""
@@ -1760,6 +1809,7 @@ nearblocks,price_stats,2026-12-05,1,1592,,https://api.nearblocks.io/v3/price-sta
 nearblocks,price_stats,2026-12-06,1,1592,,https://api.nearblocks.io/v3/price-stats,2026-12-06T17:34:34+00:00,2026-12-06T17:34:34+00:00,""
 nearblocks,price_stats,2026-12-07,1,1592,,https://api.nearblocks.io/v3/price-stats,2026-12-07T11:30:09+00:00,2026-12-07T11:30:09+00:00,""
 nearblocks,price_stats,2026-12-08,1,1592,,https://api.nearblocks.io/v3/price-stats,2026-12-08T20:52:35+00:00,2026-12-08T20:52:35+00:00,""
+nearblocks,price_stats,2026-12-09,1,1592,,https://api.nearblocks.io/v3/price-stats,2026-12-09T23:46:38+00:00,2026-12-09T23:46:38+00:00,""
 nearblocks,signatures_24h,2026-11-01,1,62,,https://api.nearblocks.io/v3/multichain/signatures/stats,2026-11-01T20:23:59+00:00,2026-11-01T20:23:59+00:00,""
 nearblocks,signatures_24h,2026-11-02,1,62,,https://api.nearblocks.io/v3/multichain/signatures/stats,2026-11-02T08:33:41+00:00,2026-11-02T08:33:41+00:00,""
 nearblocks,signatures_24h,2026-11-03,1,62,,https://api.nearblocks.io/v3/multichain/signatures/stats,2026-11-03T09:03:23+00:00,2026-11-03T09:03:23+00:00,""
@@ -1797,6 +1847,7 @@ nearblocks,signatures_24h,2026-12-05,1,64,,https://api.nearblocks.io/v3/multicha
 nearblocks,signatures_24h,2026-12-06,1,63,,https://api.nearblocks.io/v3/multichain/signatures/stats,2026-12-06T17:33:19+00:00,2026-12-06T17:33:19+00:00,""
 nearblocks,signatures_24h,2026-12-07,1,62,,https://api.nearblocks.io/v3/multichain/signatures/stats,2026-12-07T11:28:55+00:00,2026-12-07T11:28:55+00:00,""
 nearblocks,signatures_24h,2026-12-08,1,62,,https://api.nearblocks.io/v3/multichain/signatures/stats,2026-12-08T20:51:22+00:00,2026-12-08T20:51:22+00:00,""
+nearblocks,signatures_24h,2026-12-09,1,63,,https://api.nearblocks.io/v3/multichain/signatures/stats,2026-12-09T23:45:25+00:00,2026-12-09T23:45:25+00:00,""
 nearblocks,signer_stats,2026-11-01,1,29433,,https://api.nearblocks.io/v3/signer-stats,2026-11-01T20:24:41+00:00,2026-11-01T20:24:41+00:00,""
 nearblocks,signer_stats,2026-11-02,1,1158,,https://api.nearblocks.io/v3/signer-stats,2026-11-02T08:34:23+00:00,2026-11-02T08:34:23+00:00,""
 nearblocks,signer_stats,2026-11-03,1,1158,,https://api.nearblocks.io/v3/signer-stats,2026-11-03T09:04:18+00:00,2026-11-03T09:04:18+00:00,""
@@ -1834,6 +1885,7 @@ nearblocks,signer_stats,2026-12-05,1,1145,,https://api.nearblocks.io/v3/signer-s
 nearblocks,signer_stats,2026-12-06,1,1145,,https://api.nearblocks.io/v3/signer-stats,2026-12-06T17:34:22+00:00,2026-12-06T17:34:22+00:00,""
 nearblocks,signer_stats,2026-12-07,1,1145,,https://api.nearblocks.io/v3/signer-stats,2026-12-07T11:29:57+00:00,2026-12-07T11:29:57+00:00,""
 nearblocks,signer_stats,2026-12-08,1,1145,,https://api.nearblocks.io/v3/signer-stats,2026-12-08T20:52:23+00:00,2026-12-08T20:52:23+00:00,""
+nearblocks,signer_stats,2026-12-09,1,1145,,https://api.nearblocks.io/v3/signer-stats,2026-12-09T23:46:26+00:00,2026-12-09T23:46:26+00:00,""
 nearblocks,signer_totals,2026-11-01,1,64,,https://api.nearblocks.io/v3/signer-stats/total,2026-11-01T20:24:10+00:00,2026-11-01T20:24:10+00:00,""
 nearblocks,signer_totals,2026-11-02,1,64,,https://api.nearblocks.io/v3/signer-stats/total,2026-11-02T08:33:51+00:00,2026-11-02T08:33:51+00:00,""
 nearblocks,signer_totals,2026-11-03,1,64,,https://api.nearblocks.io/v3/signer-stats/total,2026-11-03T09:03:29+00:00,2026-11-03T09:03:29+00:00,""
@@ -1871,6 +1923,7 @@ nearblocks,signer_totals,2026-12-05,1,64,,https://api.nearblocks.io/v3/signer-st
 nearblocks,signer_totals,2026-12-06,1,64,,https://api.nearblocks.io/v3/signer-stats/total,2026-12-06T17:33:25+00:00,2026-12-06T17:33:25+00:00,""
 nearblocks,signer_totals,2026-12-07,1,64,,https://api.nearblocks.io/v3/signer-stats/total,2026-12-07T11:29:01+00:00,2026-12-07T11:29:01+00:00,""
 nearblocks,signer_totals,2026-12-08,1,64,,https://api.nearblocks.io/v3/signer-stats/total,2026-12-08T20:51:28+00:00,2026-12-08T20:51:28+00:00,""
+nearblocks,signer_totals,2026-12-09,1,64,,https://api.nearblocks.io/v3/signer-stats/total,2026-12-09T23:45:31+00:00,2026-12-09T23:45:31+00:00,""
 nearblocks,stats,2026-10-28,1,428,,https://api.nearblocks.io/v3/stats,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:25:58+00:00)"
 nearblocks,stats,2026-11-01,1,375,,https://api.nearblocks.io/v3/stats,2026-11-01T20:22:57+00:00,2026-11-01T20:22:57+00:00,""
 nearblocks,stats,2026-11-02,1,375,,https://api.nearblocks.io/v3/stats,2026-11-02T08:32:38+00:00,2026-11-02T08:32:38+00:00,""
@@ -1909,6 +1962,7 @@ nearblocks,stats,2026-12-05,1,378,,https://api.nearblocks.io/v3/stats,2026-12-05
 nearblocks,stats,2026-12-06,1,374,,https://api.nearblocks.io/v3/stats,2026-12-06T17:32:43+00:00,2026-12-06T17:32:43+00:00,""
 nearblocks,stats,2026-12-07,1,375,,https://api.nearblocks.io/v3/stats,2026-12-07T11:28:20+00:00,2026-12-07T11:28:20+00:00,""
 nearblocks,stats,2026-12-08,1,374,,https://api.nearblocks.io/v3/stats,2026-12-08T20:50:47+00:00,2026-12-08T20:50:47+00:00,""
+nearblocks,stats,2026-12-09,1,375,,https://api.nearblocks.io/v3/stats,2026-12-09T23:44:49+00:00,2026-12-09T23:44:49+00:00,""
 nearblocks,stats_v1,2026-10-28,1,575,,https://api.nearblocks.io/v1/stats,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:26:09+00:00)"
 nearblocks,stats_v1,2026-11-01,1,479,,https://api.nearblocks.io/v1/stats,2026-11-01T20:23:07+00:00,2026-11-01T20:23:07+00:00,""
 nearblocks,stats_v1,2026-11-02,1,479,,https://api.nearblocks.io/v1/stats,2026-11-02T08:32:48+00:00,2026-11-02T08:32:48+00:00,""
@@ -1947,6 +2001,7 @@ nearblocks,stats_v1,2026-12-05,1,439,,https://api.nearblocks.io/v1/stats,2026-12
 nearblocks,stats_v1,2026-12-06,1,436,,https://api.nearblocks.io/v1/stats,2026-12-06T17:32:49+00:00,2026-12-06T17:32:49+00:00,""
 nearblocks,stats_v1,2026-12-07,1,437,,https://api.nearblocks.io/v1/stats,2026-12-07T11:28:25+00:00,2026-12-07T11:28:25+00:00,""
 nearblocks,stats_v1,2026-12-08,1,436,,https://api.nearblocks.io/v1/stats,2026-12-08T20:50:52+00:00,2026-12-08T20:50:52+00:00,""
+nearblocks,stats_v1,2026-12-09,1,437,,https://api.nearblocks.io/v1/stats,2026-12-09T23:44:55+00:00,2026-12-09T23:44:55+00:00,""
 nearblocks,tvl_stats,2026-10-28,1,26309,,https://api.nearblocks.io/v3/tvl-stats?limit=365,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:27:23+00:00)"
 nearblocks,tvl_stats,2026-11-01,1,794,,https://api.nearblocks.io/v3/tvl-stats,2026-11-01T20:25:13+00:00,2026-11-01T20:25:13+00:00,""
 nearblocks,tvl_stats,2026-11-02,1,794,,https://api.nearblocks.io/v3/tvl-stats,2026-11-02T08:34:54+00:00,2026-11-02T08:34:54+00:00,""
@@ -1985,6 +2040,7 @@ nearblocks,tvl_stats,2026-12-05,1,794,,https://api.nearblocks.io/v3/tvl-stats,20
 nearblocks,tvl_stats,2026-12-06,1,794,,https://api.nearblocks.io/v3/tvl-stats,2026-12-06T17:34:40+00:00,2026-12-06T17:34:40+00:00,""
 nearblocks,tvl_stats,2026-12-07,1,794,,https://api.nearblocks.io/v3/tvl-stats,2026-12-07T11:30:15+00:00,2026-12-07T11:30:15+00:00,""
 nearblocks,tvl_stats,2026-12-08,1,794,,https://api.nearblocks.io/v3/tvl-stats,2026-12-08T20:52:41+00:00,2026-12-08T20:52:41+00:00,""
+nearblocks,tvl_stats,2026-12-09,1,794,,https://api.nearblocks.io/v3/tvl-stats,2026-12-09T23:46:44+00:00,2026-12-09T23:46:44+00:00,""
 nearblocks,txn_stats,2026-10-28,1,67093,,https://api.nearblocks.io/v3/txn-stats?limit=365,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:27:01+00:00)"
 nearblocks,txn_stats,2026-11-01,1,2055,,https://api.nearblocks.io/v3/txn-stats,2026-11-01T20:24:20+00:00,2026-11-01T20:24:20+00:00,""
 nearblocks,txn_stats,2026-11-02,1,2055,,https://api.nearblocks.io/v3/txn-stats,2026-11-02T08:34:02+00:00,2026-11-02T08:34:02+00:00,""
@@ -2023,6 +2079,7 @@ nearblocks,txn_stats,2026-12-05,1,2061,,https://api.nearblocks.io/v3/txn-stats,2
 nearblocks,txn_stats,2026-12-06,1,2062,,https://api.nearblocks.io/v3/txn-stats,2026-12-06T17:33:37+00:00,2026-12-06T17:33:37+00:00,""
 nearblocks,txn_stats,2026-12-07,1,2062,,https://api.nearblocks.io/v3/txn-stats,2026-12-07T11:29:13+00:00,2026-12-07T11:29:13+00:00,""
 nearblocks,txn_stats,2026-12-08,1,2062,,https://api.nearblocks.io/v3/txn-stats,2026-12-08T20:51:40+00:00,2026-12-08T20:51:40+00:00,""
+nearblocks,txn_stats,2026-12-09,1,2063,,https://api.nearblocks.io/v3/txn-stats,2026-12-09T23:45:43+00:00,2026-12-09T23:45:43+00:00,""
 nearblocks,txns_24h,2026-10-28,1,163,,https://api.nearblocks.io/v3/txns/stats,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:26:30+00:00)"
 nearblocks,txns_24h,2026-11-01,1,141,,https://api.nearblocks.io/v3/txns/stats,2026-11-01T20:23:28+00:00,2026-11-01T20:23:28+00:00,""
 nearblocks,txns_24h,2026-11-02,1,141,,https://api.nearblocks.io/v3/txns/stats,2026-11-02T08:33:09+00:00,2026-11-02T08:33:09+00:00,""
@@ -2061,6 +2118,7 @@ nearblocks,txns_24h,2026-12-05,1,144,,https://api.nearblocks.io/v3/txns/stats,20
 nearblocks,txns_24h,2026-12-06,1,141,,https://api.nearblocks.io/v3/txns/stats,2026-12-06T17:33:01+00:00,2026-12-06T17:33:01+00:00,""
 nearblocks,txns_24h,2026-12-07,1,141,,https://api.nearblocks.io/v3/txns/stats,2026-12-07T11:28:37+00:00,2026-12-07T11:28:37+00:00,""
 nearblocks,txns_24h,2026-12-08,1,141,,https://api.nearblocks.io/v3/txns/stats,2026-12-08T20:51:04+00:00,2026-12-08T20:51:04+00:00,""
+nearblocks,txns_24h,2026-12-09,1,141,,https://api.nearblocks.io/v3/txns/stats,2026-12-09T23:45:07+00:00,2026-12-09T23:45:07+00:00,""
 nearblocks,validators,2026-11-10,1,589241,862,https://api.nearblocks.io/v3/validators,2026-11-10T08:41:51+00:00,2026-11-10T08:41:51+00:00,"assembled: every page of the list; trimmed: operators' contact details, links and free text are left out"
 nearblocks,validators,2026-11-11,1,590131,862,https://api.nearblocks.io/v3/validators,2026-11-11T08:06:06+00:00,2026-11-11T08:06:06+00:00,"assembled: every page of the list; trimmed: operators' contact details, links and free text are left out"
 nearblocks,validators,2026-11-12,1,589625,862,https://api.nearblocks.io/v3/validators,2026-11-12T08:43:43+00:00,2026-11-12T08:43:43+00:00,"assembled: every page of the list; trimmed: operators' contact details, links and free text are left out"
@@ -2089,6 +2147,7 @@ nearblocks,validators,2026-12-05,1,589583,863,https://api.nearblocks.io/v3/valid
 nearblocks,validators,2026-12-06,1,590490,863,https://api.nearblocks.io/v3/validators,2026-12-06T17:36:54+00:00,2026-12-06T17:36:54+00:00,"assembled: every page of the list; trimmed: operators' contact details, links and free text are left out"
 nearblocks,validators,2026-12-07,1,589584,863,https://api.nearblocks.io/v3/validators,2026-12-07T11:31:57+00:00,2026-12-07T11:31:57+00:00,"assembled: every page of the list; trimmed: operators' contact details, links and free text are left out"
 nearblocks,validators,2026-12-08,1,589724,863,https://api.nearblocks.io/v3/validators,2026-12-08T20:54:56+00:00,2026-12-08T20:54:56+00:00,"assembled: every page of the list; trimmed: operators' contact details, links and free text are left out"
+nearblocks,validators,2026-12-09,1,581157,863,https://api.nearblocks.io/v3/validators,2026-12-09T23:48:58+00:00,2026-12-09T23:48:58+00:00,"assembled: every page of the list; trimmed: operators' contact details, links and free text are left out"
 nearblocks,validators_info,2026-11-10,1,550,,https://api.nearblocks.io/v3/validators/info,2026-11-10T08:40:58+00:00,2026-11-10T08:40:58+00:00,""
 nearblocks,validators_info,2026-11-11,1,550,,https://api.nearblocks.io/v3/validators/info,2026-11-11T08:02:14+00:00,2026-11-11T08:02:14+00:00,""
 nearblocks,validators_info,2026-11-12,1,550,,https://api.nearblocks.io/v3/validators/info,2026-11-12T08:39:51+00:00,2026-11-12T08:39:51+00:00,""
@@ -2117,6 +2176,7 @@ nearblocks,validators_info,2026-12-05,1,550,,https://api.nearblocks.io/v3/valida
 nearblocks,validators_info,2026-12-06,1,550,,https://api.nearblocks.io/v3/validators/info,2026-12-06T17:33:31+00:00,2026-12-06T17:33:31+00:00,""
 nearblocks,validators_info,2026-12-07,1,550,,https://api.nearblocks.io/v3/validators/info,2026-12-07T11:29:07+00:00,2026-12-07T11:29:07+00:00,""
 nearblocks,validators_info,2026-12-08,1,550,,https://api.nearblocks.io/v3/validators/info,2026-12-08T20:51:34+00:00,2026-12-08T20:51:34+00:00,""
+nearblocks,validators_info,2026-12-09,1,550,,https://api.nearblocks.io/v3/validators/info,2026-12-09T23:45:37+00:00,2026-12-09T23:45:37+00:00,""
 nearblocks,wallet_balance,2026-10-28,2,71216,,https://api.nearblocks.io/v3/accounts/buybacks.multisignature.near/stats/balance?limit=365,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:28:37+00:00)"
 nearblocks,wallet_balance,2026-11-01,5,73277,,https://api.nearblocks.io/v3/accounts/1csfundsadmin.sputnik-dao.near/stats/balance,2026-11-01T20:33:38+00:00,2026-11-01T20:34:31+00:00,""
 nearblocks,wallet_balance,2026-11-02,6,12536,,https://api.nearblocks.io/v3/accounts/1csfundsadmin.sputnik-dao.near/stats/balance,2026-11-02T08:43:20+00:00,2026-11-02T08:44:12+00:00,""
@@ -2155,6 +2215,7 @@ nearblocks,wallet_balance,2026-12-05,6,12131,,https://api.nearblocks.io/v3/accou
 nearblocks,wallet_balance,2026-12-06,6,12131,,https://api.nearblocks.io/v3/accounts/1csfundsadmin.sputnik-dao.near/stats/balance,2026-12-06T17:46:14+00:00,2026-12-06T17:46:44+00:00,""
 nearblocks,wallet_balance,2026-12-07,6,12131,,https://api.nearblocks.io/v3/accounts/1csfundsadmin.sputnik-dao.near/stats/balance,2026-12-07T11:41:53+00:00,2026-12-07T11:42:23+00:00,""
 nearblocks,wallet_balance,2026-12-08,6,12131,,https://api.nearblocks.io/v3/accounts/1csfundsadmin.sputnik-dao.near/stats/balance,2026-12-08T21:04:14+00:00,2026-12-08T21:04:44+00:00,""
+nearblocks,wallet_balance,2026-12-09,6,12131,,https://api.nearblocks.io/v3/accounts/1csfundsadmin.sputnik-dao.near/stats/balance,2026-12-09T23:58:55+00:00,2026-12-09T23:59:25+00:00,""
 nearcatalog,projects,2026-11-01,1,158219,,https://api.nearcatalog.xyz/projects,2026-11-01T20:22:44+00:00,2026-11-01T20:22:44+00:00,""
 nearcatalog,projects,2026-11-02,1,158219,,https://api.nearcatalog.xyz/projects,2026-11-02T07:49:22+00:00,2026-11-02T07:49:22+00:00,""
 nearcatalog,projects,2026-11-03,1,158219,,https://api.nearcatalog.xyz/projects,2026-11-03T08:02:41+00:00,2026-11-03T08:02:41+00:00,""
@@ -2192,6 +2253,7 @@ nearcatalog,projects,2026-12-05,1,159901,,https://api.nearcatalog.xyz/projects,2
 nearcatalog,projects,2026-12-06,1,159901,,https://api.nearcatalog.xyz/projects,2026-12-06T17:19:28+00:00,2026-12-06T17:19:28+00:00,""
 nearcatalog,projects,2026-12-07,1,160851,,https://api.nearcatalog.xyz/projects,2026-12-07T11:16:38+00:00,2026-12-07T11:16:38+00:00,""
 nearcatalog,projects,2026-12-08,1,160851,,https://api.nearcatalog.xyz/projects,2026-12-08T20:38:27+00:00,2026-12-08T20:38:27+00:00,""
+nearcatalog,projects,2026-12-09,1,160855,,https://api.nearcatalog.xyz/projects,2026-12-09T23:35:59+00:00,2026-12-09T23:35:59+00:00,""
 neardata,receiver_sample,2026-11-01,1,48363,,neardata/receiver_sample,2026-11-01T21:04:22+00:00,2026-11-01T21:04:22+00:00,"manifest line rebuilt before the first commit, after a concurrent-write bug during the first run; fetch time is the file's modified time"
 neardata,receiver_sample,2026-11-02,13,317370,2138,https://mainnet.neardata.xyz/v0/block,2026-11-02T08:07:24+00:00,2026-11-02T08:32:37+00:00,aggregated from 96 evenly spaced blocks; raw blocks discarded
 neardata,receiver_sample,2026-11-03,22,738307,4938,https://mainnet.neardata.xyz/v0/block,2026-11-03T09:21:17+00:00,2026-11-03T10:11:32+00:00,aggregated from 96 evenly spaced blocks; raw blocks discarded
@@ -2229,6 +2291,7 @@ neardata,receiver_sample,2026-12-05,1,56036,369,https://mainnet.neardata.xyz/v0/
 neardata,receiver_sample,2026-12-06,1,56584,371,https://mainnet.neardata.xyz/v0/block,2026-12-06T17:58:15+00:00,2026-12-06T17:58:15+00:00,aggregated from 96 evenly spaced blocks; raw blocks discarded
 neardata,receiver_sample,2026-12-07,1,54751,363,https://mainnet.neardata.xyz/v0/block,2026-12-07T11:54:37+00:00,2026-12-07T11:54:37+00:00,aggregated from 96 evenly spaced blocks; raw blocks discarded
 neardata,receiver_sample,2026-12-08,1,48192,320,https://mainnet.neardata.xyz/v0/block,2026-12-08T21:16:01+00:00,2026-12-08T21:16:01+00:00,aggregated from 96 evenly spaced blocks; raw blocks discarded
+neardata,receiver_sample,2026-12-09,1,45938,305,https://mainnet.neardata.xyz/v0/block,2026-12-10T02:17:50+00:00,2026-12-10T02:17:50+00:00,aggregated from 96 evenly spaced blocks; raw blocks discarded
 nrr_fund,figures,2026-11-02,1,11436,77,https://nrretf.com/,2026-11-02T13:53:18+00:00,2026-11-02T13:53:18+00:00,assembled: figures read from the page's embedded data; the page itself is not kept
 nrr_fund,figures,2026-11-03,1,11503,77,https://nrretf.com/,2026-11-03T09:13:16+00:00,2026-11-03T09:13:16+00:00,assembled: figures read from the page's embedded data; the page itself is not kept
 nrr_fund,figures,2026-11-04,1,11571,77,https://nrretf.com/,2026-11-04T08:48:26+00:00,2026-11-04T08:48:26+00:00,assembled: figures read from the page's embedded data; the page itself is not kept
@@ -2262,6 +2325,7 @@ nrr_fund,figures,2026-12-05,1,16173,101,https://www.bitwiseetfs.com/single-asset
 nrr_fund,figures,2026-12-06,1,16174,101,https://www.bitwiseetfs.com/single-asset/nrr,2026-12-06T17:50:46+00:00,2026-12-06T17:50:46+00:00,assembled: figures read from the page's embedded data; the page itself is not kept
 nrr_fund,figures,2026-12-07,1,16175,101,https://www.bitwiseetfs.com/single-asset/nrr,2026-12-07T11:46:06+00:00,2026-12-07T11:46:06+00:00,assembled: figures read from the page's embedded data; the page itself is not kept
 nrr_fund,figures,2026-12-08,1,16282,101,https://www.bitwiseetfs.com/single-asset/nrr,2026-12-08T21:08:31+00:00,2026-12-08T21:08:31+00:00,assembled: figures read from the page's embedded data; the page itself is not kept
+nrr_fund,figures,2026-12-09,1,16381,101,https://www.bitwiseetfs.com/single-asset/nrr,2026-12-10T00:03:03+00:00,2026-12-10T00:03:03+00:00,assembled: figures read from the page's embedded data; the page itself is not kept
 oneclick,tokens,2026-11-01,1,53346,,https://1click.chaindefuser.com/v0/tokens,2026-11-01T20:23:03+00:00,2026-11-01T20:23:03+00:00,""
 oneclick,tokens,2026-11-02,1,53377,,https://1click.chaindefuser.com/v0/tokens,2026-11-02T07:59:17+00:00,2026-11-02T07:59:17+00:00,""
 oneclick,tokens,2026-11-03,1,53381,,https://1click.chaindefuser.com/v0/tokens,2026-11-03T08:03:36+00:00,2026-11-03T08:03:36+00:00,""
@@ -2299,6 +2363,7 @@ oneclick,tokens,2026-12-05,1,59716,,https://1click.chaindefuser.com/v0/tokens,20
 oneclick,tokens,2026-12-06,1,59705,,https://1click.chaindefuser.com/v0/tokens,2026-12-06T17:20:04+00:00,2026-12-06T17:20:04+00:00,""
 oneclick,tokens,2026-12-07,1,59697,,https://1click.chaindefuser.com/v0/tokens,2026-12-07T11:17:16+00:00,2026-12-07T11:17:16+00:00,""
 oneclick,tokens,2026-12-08,1,59679,,https://1click.chaindefuser.com/v0/tokens,2026-12-08T20:39:00+00:00,2026-12-08T20:39:00+00:00,""
+oneclick,tokens,2026-12-09,1,59679,,https://1click.chaindefuser.com/v0/tokens,2026-12-09T23:36:34+00:00,2026-12-09T23:36:34+00:00,""
 revenue_page,html,2026-11-01,1,488949,,https://revenue.near.org/,2026-11-01T20:23:05+00:00,2026-11-01T20:23:05+00:00,""
 revenue_page,html,2026-11-02,1,490674,,https://revenue.near.org/,2026-11-02T07:59:18+00:00,2026-11-02T07:59:18+00:00,""
 revenue_page,html,2026-11-03,1,491120,,https://revenue.near.org/,2026-11-03T08:03:38+00:00,2026-11-03T08:03:38+00:00,""
@@ -2336,6 +2401,7 @@ revenue_page,html,2026-12-05,1,518666,,https://revenue.near.org/,2026-12-05T17:2
 revenue_page,html,2026-12-06,1,519552,,https://revenue.near.org/,2026-12-06T17:20:05+00:00,2026-12-06T17:20:05+00:00,""
 revenue_page,html,2026-12-07,1,520608,,https://revenue.near.org/,2026-12-07T11:17:17+00:00,2026-12-07T11:17:17+00:00,""
 revenue_page,html,2026-12-08,1,521244,,https://revenue.near.org/,2026-12-08T20:39:01+00:00,2026-12-08T20:39:01+00:00,""
+revenue_page,html,2026-12-09,1,522015,,https://revenue.near.org/,2026-12-09T23:36:35+00:00,2026-12-09T23:36:35+00:00,""
 revenue_page,parsed,2026-11-01,1,289697,,https://revenue.near.org/,2026-11-01T20:23:05+00:00,2026-11-01T20:23:05+00:00,derived from html/page by ingest/parsers/revenue_page.py
 revenue_page,parsed,2026-11-02,1,290973,,https://revenue.near.org/,2026-11-02T07:59:18+00:00,2026-11-02T07:59:18+00:00,derived from html/page by ingest/parsers/revenue_page.py
 revenue_page,parsed,2026-11-03,1,291367,,https://revenue.near.org/,2026-11-03T08:03:38+00:00,2026-11-03T08:03:38+00:00,derived from html/page by ingest/parsers/revenue_page.py
@@ -2373,6 +2439,7 @@ revenue_page,parsed,2026-12-05,1,311578,,https://revenue.near.org/,2026-12-05T17
 revenue_page,parsed,2026-12-06,1,312245,,https://revenue.near.org/,2026-12-06T17:20:05+00:00,2026-12-06T17:20:05+00:00,derived from html/page by ingest/parsers/revenue_page.py
 revenue_page,parsed,2026-12-07,1,313022,,https://revenue.near.org/,2026-12-07T11:17:17+00:00,2026-12-07T11:17:17+00:00,derived from html/page by ingest/parsers/revenue_page.py
 revenue_page,parsed,2026-12-08,1,313492,,https://revenue.near.org/,2026-12-08T20:39:02+00:00,2026-12-08T20:39:02+00:00,derived from html/page by ingest/parsers/revenue_page.py
+revenue_page,parsed,2026-12-09,1,314041,,https://revenue.near.org/,2026-12-09T23:36:35+00:00,2026-12-09T23:36:35+00:00,derived from html/page by ingest/parsers/revenue_page.py
 rhea,token_prices,2026-11-01,1,631643,,https://indexer.ref.finance/list-token-price,2026-11-01T20:17:37+00:00,2026-11-01T20:17:37+00:00,""
 rhea,token_prices,2026-11-02,1,631763,,https://indexer.ref.finance/list-token-price,2026-11-02T07:46:36+00:00,2026-11-02T07:46:36+00:00,""
 rhea,token_prices,2026-11-03,1,638092,,https://indexer.ref.finance/list-token-price,2026-11-03T08:00:18+00:00,2026-11-03T08:00:18+00:00,""
@@ -2410,6 +2477,7 @@ rhea,token_prices,2026-12-05,1,714372,,https://indexer.ref.finance/list-token-pr
 rhea,token_prices,2026-12-06,1,715087,,https://indexer.ref.finance/list-token-price,2026-12-06T17:14:57+00:00,2026-12-06T17:14:57+00:00,""
 rhea,token_prices,2026-12-07,1,716185,,https://indexer.ref.finance/list-token-price,2026-12-07T11:11:37+00:00,2026-12-07T11:11:37+00:00,""
 rhea,token_prices,2026-12-08,1,723071,,https://indexer.ref.finance/list-token-price,2026-12-08T20:33:55+00:00,2026-12-08T20:33:55+00:00,""
+rhea,token_prices,2026-12-09,1,724110,,https://indexer.ref.finance/list-token-price,2026-12-09T23:30:57+00:00,2026-12-09T23:30:57+00:00,""
 rhea,top_pools,2026-11-01,1,1257721,,https://api.ref.finance/list-top-pools,2026-11-01T20:17:32+00:00,2026-11-01T20:17:32+00:00,""
 rhea,top_pools,2026-11-02,1,1258403,,https://api.ref.finance/list-top-pools,2026-11-02T07:46:35+00:00,2026-11-02T07:46:35+00:00,""
 rhea,top_pools,2026-11-03,1,1258658,,https://api.ref.finance/list-top-pools,2026-11-03T08:00:15+00:00,2026-11-03T08:00:15+00:00,""
@@ -2447,6 +2515,7 @@ rhea,top_pools,2026-12-05,1,1269731,,https://api.ref.finance/list-top-pools,2026
 rhea,top_pools,2026-12-06,1,1270297,,https://api.ref.finance/list-top-pools,2026-12-06T17:14:55+00:00,2026-12-06T17:14:55+00:00,""
 rhea,top_pools,2026-12-07,1,1271924,,https://api.ref.finance/list-top-pools,2026-12-07T11:11:35+00:00,2026-12-07T11:11:35+00:00,""
 rhea,top_pools,2026-12-08,1,1309304,,https://api.ref.finance/list-top-pools,2026-12-08T20:33:53+00:00,2026-12-08T20:33:53+00:00,""
+rhea,top_pools,2026-12-09,1,1309327,,https://api.ref.finance/list-top-pools,2026-12-09T23:30:55+00:00,2026-12-09T23:30:55+00:00,""
 rpc,accounts,2026-11-01,1,14228,48,https://free.rpc.fastnear.com,2026-11-01T20:54:05+00:00,2026-11-01T20:54:05+00:00,assembled: one view_account call per registry account
 rpc,accounts,2026-11-02,1,14228,48,https://free.rpc.fastnear.com,2026-11-02T13:50:07+00:00,2026-11-02T13:50:07+00:00,assembled: one view_account call per registry account
 rpc,accounts,2026-11-03,1,14227,48,https://free.rpc.fastnear.com,2026-11-03T09:12:11+00:00,2026-11-03T09:12:11+00:00,assembled: one view_account call per registry account
@@ -2484,6 +2553,7 @@ rpc,accounts,2026-12-05,1,21473,72,https://free.rpc.fastnear.com,2026-12-05T17:4
 rpc,accounts,2026-12-06,1,21675,72,https://free.rpc.fastnear.com,2026-12-06T17:46:58+00:00,2026-12-06T17:46:58+00:00,assembled: one view_account call per registry account
 rpc,accounts,2026-12-07,1,21678,72,https://free.rpc.fastnear.com,2026-12-07T11:42:37+00:00,2026-12-07T11:42:37+00:00,assembled: one view_account call per registry account
 rpc,accounts,2026-12-08,1,21678,72,https://free.rpc.fastnear.com,2026-12-08T21:04:59+00:00,2026-12-08T21:04:59+00:00,assembled: one view_account call per registry account
+rpc,accounts,2026-12-09,1,21678,72,https://free.rpc.fastnear.com,2026-12-09T23:59:40+00:00,2026-12-09T23:59:40+00:00,assembled: one view_account call per registry account
 rpc,block_day,2026-11-01,3,83698,297,https://archival-rpc.mainnet.fastnear.com,2026-11-01T20:48:17+00:00,2026-11-01T21:05:42+00:00,"assembled: header fields of one block per UTC day, within 120 s after 00:00"
 rpc,block_day,2026-11-02,2,120374,427,https://archival-rpc.mainnet.fastnear.com,2026-11-02T09:31:55+00:00,2026-11-02T13:52:18+00:00,"assembled: header fields of one block per UTC day, within 120 s after 00:00"
 rpc,block_day,2026-11-03,1,282,1,https://archival-rpc.mainnet.fastnear.com,2026-11-03T09:12:16+00:00,2026-11-03T09:12:16+00:00,"assembled: header fields of one block per UTC day, within 120 s after 00:00"
@@ -2521,6 +2591,7 @@ rpc,block_day,2026-12-05,1,283,1,https://archival-rpc.mainnet.fastnear.com,2026-
 rpc,block_day,2026-12-06,1,283,1,https://archival-rpc.mainnet.fastnear.com,2026-12-06T17:47:08+00:00,2026-12-06T17:47:08+00:00,"assembled: header fields of one block per UTC day, within 120 s after 00:00"
 rpc,block_day,2026-12-07,1,283,1,https://archival-rpc.mainnet.fastnear.com,2026-12-07T11:42:45+00:00,2026-12-07T11:42:45+00:00,"assembled: header fields of one block per UTC day, within 120 s after 00:00"
 rpc,block_day,2026-12-08,1,283,1,https://archival-rpc.mainnet.fastnear.com,2026-12-08T21:05:09+00:00,2026-12-08T21:05:09+00:00,"assembled: header fields of one block per UTC day, within 120 s after 00:00"
+rpc,block_day,2026-12-09,1,283,1,https://archival-rpc.mainnet.fastnear.com,2026-12-09T23:59:49+00:00,2026-12-09T23:59:49+00:00,"assembled: header fields of one block per UTC day, within 120 s after 00:00"
 rpc,contract_views,2026-10-28,1,3930,,https://free.rpc.fastnear.com,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:25:14+00:00)"
 rpc,contract_views,2026-11-01,16,21667,,https://free.rpc.fastnear.com,2026-11-01T20:52:59+00:00,2026-11-01T20:53:14+00:00,result bytes decoded to JSON
 rpc,contract_views,2026-11-02,16,21667,,https://free.rpc.fastnear.com,2026-11-02T13:49:57+00:00,2026-11-02T13:49:59+00:00,result bytes decoded to JSON
@@ -2559,6 +2630,7 @@ rpc,contract_views,2026-12-05,17,23761,,https://free.rpc.fastnear.com,2026-12-05
 rpc,contract_views,2026-12-06,17,23708,,https://free.rpc.fastnear.com,2026-12-06T17:46:45+00:00,2026-12-06T17:46:47+00:00,result bytes decoded to JSON
 rpc,contract_views,2026-12-07,17,23710,,https://free.rpc.fastnear.com,2026-12-07T11:42:23+00:00,2026-12-07T11:42:26+00:00,result bytes decoded to JSON
 rpc,contract_views,2026-12-08,17,23737,,https://free.rpc.fastnear.com,2026-12-08T21:04:45+00:00,2026-12-08T21:04:48+00:00,result bytes decoded to JSON
+rpc,contract_views,2026-12-09,17,23711,,https://free.rpc.fastnear.com,2026-12-09T23:59:26+00:00,2026-12-09T23:59:28+00:00,result bytes decoded to JSON
 rpc,contract_views_history,2026-11-10,732,3683202,5746,https://archival-rpc.mainnet.fastnear.com,2026-11-10T09:16:39+00:00,2026-11-10T11:46:52+00:00,assembled: contract views replayed at the first block of this UTC day; result bytes decoded to JSON
 rpc,contract_views_history,2026-11-11,1,6531,10,https://archival-rpc.mainnet.fastnear.com,2026-11-11T08:18:01+00:00,2026-11-11T08:18:01+00:00,assembled: contract views replayed at the first block of this UTC day; result bytes decoded to JSON
 rpc,contract_views_history,2026-11-12,1,11578,10,https://archival-rpc.mainnet.fastnear.com,2026-11-12T08:55:11+00:00,2026-11-12T08:55:11+00:00,assembled: contract views replayed at the first block of this UTC day; result bytes decoded to JSON
@@ -2587,6 +2659,7 @@ rpc,contract_views_history,2026-12-05,1,8334,10,https://archival-rpc.mainnet.fas
 rpc,contract_views_history,2026-12-06,1,8306,10,https://archival-rpc.mainnet.fastnear.com,2026-12-06T17:47:23+00:00,2026-12-06T17:47:23+00:00,assembled: contract views replayed at the first block of this UTC day; result bytes decoded to JSON
 rpc,contract_views_history,2026-12-07,1,8305,10,https://archival-rpc.mainnet.fastnear.com,2026-12-07T11:43:00+00:00,2026-12-07T11:43:00+00:00,assembled: contract views replayed at the first block of this UTC day; result bytes decoded to JSON
 rpc,contract_views_history,2026-12-08,1,8307,10,https://archival-rpc.mainnet.fastnear.com,2026-12-08T21:05:24+00:00,2026-12-08T21:05:24+00:00,assembled: contract views replayed at the first block of this UTC day; result bytes decoded to JSON
+rpc,contract_views_history,2026-12-09,1,8307,10,https://archival-rpc.mainnet.fastnear.com,2026-12-10T00:00:04+00:00,2026-12-10T00:00:04+00:00,assembled: contract views replayed at the first block of this UTC day; result bytes decoded to JSON
 rpc,ft_metadata,2026-11-06,1,276517,2000,https://free.rpc.fastnear.com,2026-11-06T09:22:59+00:00,2026-11-06T09:22:59+00:00,"assembled: one ft_metadata view per token, read once; icon and reference dropped, spec, name and symbol cut to printable characters and 32, 128 and 64 characters"
 rpc,ft_metadata,2026-11-07,1,268906,2000,https://free.rpc.fastnear.com,2026-11-07T08:48:37+00:00,2026-11-07T08:48:37+00:00,"assembled: one ft_metadata view per token, read once; icon and reference dropped, spec, name and symbol cut to printable characters and 32, 128 and 64 characters"
 rpc,ft_metadata,2026-11-08,1,270662,2000,https://free.rpc.fastnear.com,2026-11-08T08:54:02+00:00,2026-11-08T08:54:02+00:00,"assembled: one ft_metadata view per token, read once; icon and reference dropped, spec, name and symbol cut to printable characters and 32, 128 and 64 characters"
@@ -2617,6 +2690,7 @@ rpc,ft_metadata,2026-12-05,1,1362,10,https://free.rpc.fastnear.com,2026-12-05T17
 rpc,ft_metadata,2026-12-06,1,686,5,https://free.rpc.fastnear.com,2026-12-06T17:47:28+00:00,2026-12-06T17:47:28+00:00,"assembled: one ft_metadata view per token, read once; icon and reference dropped, spec, name and symbol cut to printable characters and 32, 128 and 64 characters"
 rpc,ft_metadata,2026-12-07,1,1058,8,https://free.rpc.fastnear.com,2026-12-07T11:43:06+00:00,2026-12-07T11:43:06+00:00,"assembled: one ft_metadata view per token, read once; icon and reference dropped, spec, name and symbol cut to printable characters and 32, 128 and 64 characters"
 rpc,ft_metadata,2026-12-08,1,6723,50,https://free.rpc.fastnear.com,2026-12-08T21:05:36+00:00,2026-12-08T21:05:36+00:00,"assembled: one ft_metadata view per token, read once; icon and reference dropped, spec, name and symbol cut to printable characters and 32, 128 and 64 characters"
+rpc,ft_metadata,2026-12-09,1,1047,8,https://free.rpc.fastnear.com,2026-12-10T00:00:09+00:00,2026-12-10T00:00:09+00:00,"assembled: one ft_metadata view per token, read once; icon and reference dropped, spec, name and symbol cut to printable characters and 32, 128 and 64 characters"
 rpc,gas_price,2026-10-28,1,78,,https://free.rpc.fastnear.com,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:25:12+00:00)"
 rpc,gas_price,2026-11-01,1,71,,https://free.rpc.fastnear.com,2026-11-01T20:52:57+00:00,2026-11-01T20:52:57+00:00,""
 rpc,gas_price,2026-11-02,1,71,,https://free.rpc.fastnear.com,2026-11-02T13:49:57+00:00,2026-11-02T13:49:57+00:00,""
@@ -2655,6 +2729,7 @@ rpc,gas_price,2026-12-05,1,68,,https://free.rpc.fastnear.com,2026-12-05T17:48:25
 rpc,gas_price,2026-12-06,1,68,,https://free.rpc.fastnear.com,2026-12-06T17:46:44+00:00,2026-12-06T17:46:44+00:00,""
 rpc,gas_price,2026-12-07,1,68,,https://free.rpc.fastnear.com,2026-12-07T11:42:23+00:00,2026-12-07T11:42:23+00:00,""
 rpc,gas_price,2026-12-08,1,68,,https://free.rpc.fastnear.com,2026-12-08T21:04:45+00:00,2026-12-08T21:04:45+00:00,""
+rpc,gas_price,2026-12-09,1,68,,https://free.rpc.fastnear.com,2026-12-09T23:59:25+00:00,2026-12-09T23:59:25+00:00,""
 rpc,hos_proposals,2026-11-01,1,169528,30,https://free.rpc.fastnear.com,2026-11-01T20:53:18+00:00,2026-11-01T20:53:18+00:00,assembled from get_proposals pages; result bytes decoded to JSON
 rpc,hos_proposals,2026-11-02,1,169528,30,https://free.rpc.fastnear.com,2026-11-02T13:50:00+00:00,2026-11-02T13:50:00+00:00,assembled from get_proposals pages; result bytes decoded to JSON
 rpc,hos_proposals,2026-11-03,1,169530,30,https://free.rpc.fastnear.com,2026-11-03T09:12:04+00:00,2026-11-03T09:12:04+00:00,assembled from get_proposals pages; result bytes decoded to JSON
@@ -2692,6 +2767,7 @@ rpc,hos_proposals,2026-12-05,1,200547,31,https://free.rpc.fastnear.com,2026-12-0
 rpc,hos_proposals,2026-12-06,1,200547,31,https://free.rpc.fastnear.com,2026-12-06T17:46:48+00:00,2026-12-06T17:46:48+00:00,assembled from get_proposals pages; result bytes decoded to JSON
 rpc,hos_proposals,2026-12-07,1,200547,31,https://free.rpc.fastnear.com,2026-12-07T11:42:26+00:00,2026-12-07T11:42:26+00:00,assembled from get_proposals pages; result bytes decoded to JSON
 rpc,hos_proposals,2026-12-08,1,200547,31,https://free.rpc.fastnear.com,2026-12-08T21:04:49+00:00,2026-12-08T21:04:49+00:00,assembled from get_proposals pages; result bytes decoded to JSON
+rpc,hos_proposals,2026-12-09,1,200549,31,https://free.rpc.fastnear.com,2026-12-09T23:59:29+00:00,2026-12-09T23:59:29+00:00,assembled from get_proposals pages; result bytes decoded to JSON
 rpc,intents_pool_history,2026-11-12,25,352643,1347,https://archival-rpc.mainnet.fastnear.com,2026-11-13T01:13:13+00:00,2026-11-13T01:34:39+00:00,"assembled: intents.near's balance of wNEAR, of each dollar token and of each token of the pool's other main assets at the first block of the next UTC day, read from the token contracts with ft_balance_of, and for balances inside a multi-token contract with mt_batch_balance_of or mt_balance_of; result bytes decoded to JSON; symbol and decimals as the registry and the 1Click token list gave them on the day of the read; tokens added to the list of those read are added to a day's file"
 rpc,intents_pool_history,2026-11-14,8,22259,84,https://archival-rpc.mainnet.fastnear.com,2026-11-14T10:56:57+00:00,2026-11-14T10:57:28+00:00,"assembled: intents.near's balance of wNEAR, of each dollar token and of each token of the pool's other main assets at the first block of the next UTC day, read from the token contracts with ft_balance_of, and for balances inside a multi-token contract with mt_batch_balance_of or mt_balance_of; result bytes decoded to JSON; symbol and decimals as the registry and the 1Click token list gave them on the day of the read; tokens added to the list of those read are added to a day's file"
 rpc,intents_pool_history,2026-11-15,1,19877,76,https://archival-rpc.mainnet.fastnear.com,2026-11-15T10:49:34+00:00,2026-11-15T10:49:34+00:00,"assembled: intents.near's balance of wNEAR, of each dollar token and of each token of the pool's other main assets at the first block of the next UTC day, read from the token contracts with ft_balance_of, and for balances inside a multi-token contract with mt_batch_balance_of or mt_balance_of; result bytes decoded to JSON; symbol and decimals as the registry and the 1Click token list gave them on the day of the read; tokens added to the list of those read are added to a day's file"
@@ -2717,6 +2793,7 @@ rpc,intents_pool_history,2026-12-05,1,19859,76,https://archival-rpc.mainnet.fast
 rpc,intents_pool_history,2026-12-06,1,19867,76,https://archival-rpc.mainnet.fastnear.com,2026-12-06T18:02:11+00:00,2026-12-06T18:02:11+00:00,"assembled: intents.near's balance of wNEAR, of each dollar token and of each token of the pool's other main assets at the first block of the next UTC day, read from the token contracts with ft_balance_of, and for balances inside a multi-token contract with mt_batch_balance_of or mt_balance_of; result bytes decoded to JSON; symbol and decimals as the registry and the 1Click token list gave them on the day of the read; tokens added to the list of those read are added to a day's file"
 rpc,intents_pool_history,2026-12-07,1,19859,76,https://archival-rpc.mainnet.fastnear.com,2026-12-07T11:58:34+00:00,2026-12-07T11:58:34+00:00,"assembled: intents.near's balance of wNEAR, of each dollar token and of each token of the pool's other main assets at the first block of the next UTC day, read from the token contracts with ft_balance_of, and for balances inside a multi-token contract with mt_batch_balance_of or mt_balance_of; result bytes decoded to JSON; symbol and decimals as the registry and the 1Click token list gave them on the day of the read; tokens added to the list of those read are added to a day's file"
 rpc,intents_pool_history,2026-12-08,1,19442,74,https://archival-rpc.mainnet.fastnear.com,2026-12-08T21:19:49+00:00,2026-12-08T21:19:49+00:00,"assembled: intents.near's balance of wNEAR, of each dollar token and of each token of the pool's other main assets at the first block of the next UTC day, read from the token contracts with ft_balance_of, and for balances inside a multi-token contract with mt_batch_balance_of or mt_balance_of; result bytes decoded to JSON; symbol and decimals as the registry and the 1Click token list gave them on the day of the read; tokens added to the list of those read are added to a day's file"
+rpc,intents_pool_history,2026-12-09,1,19426,74,https://archival-rpc.mainnet.fastnear.com,2026-12-10T02:21:38+00:00,2026-12-10T02:21:38+00:00,"assembled: intents.near's balance of wNEAR, of each dollar token and of each token of the pool's other main assets at the first block of the next UTC day, read from the token contracts with ft_balance_of, and for balances inside a multi-token contract with mt_batch_balance_of or mt_balance_of; result bytes decoded to JSON; symbol and decimals as the registry and the 1Click token list gave them on the day of the read; tokens added to the list of those read are added to a day's file"
 rpc,lockups,2026-11-05,3,3080351,6660,https://archival-rpc.mainnet.fastnear.com,2026-11-05T15:57:26+00:00,2026-11-05T16:10:41+00:00,"assembled: the end-of-day running balance per day with a native transfer, plus one view_account read per account; transfers themselves are not kept"
 rpc,lockups,2026-11-06,2,4632,29,https://archival-rpc.mainnet.fastnear.com,2026-11-06T09:24:12+00:00,2026-11-06T09:25:30+00:00,"assembled: the end-of-day running balance per day with a native transfer, plus one view_account read per account; transfers themselves are not kept"
 rpc,lockups,2026-11-07,2,4631,29,https://archival-rpc.mainnet.fastnear.com,2026-11-07T08:49:47+00:00,2026-11-07T08:51:05+00:00,"assembled: the end-of-day running balance per day with a native transfer, plus one view_account read per account; transfers themselves are not kept"
@@ -2750,6 +2827,7 @@ rpc,lockups,2026-12-05,2,6285,39,https://archival-rpc.mainnet.fastnear.com,2026-
 rpc,lockups,2026-12-06,2,6285,39,https://archival-rpc.mainnet.fastnear.com,2026-12-06T17:48:58+00:00,2026-12-06T17:50:46+00:00,"assembled: the end-of-day running balance per day with a native transfer, plus one view_account read per account; transfers themselves are not kept"
 rpc,lockups,2026-12-07,2,6285,39,https://archival-rpc.mainnet.fastnear.com,2026-12-07T11:44:17+00:00,2026-12-07T11:46:05+00:00,"assembled: the end-of-day running balance per day with a native transfer, plus one view_account read per account; transfers themselves are not kept"
 rpc,lockups,2026-12-08,2,6285,39,https://archival-rpc.mainnet.fastnear.com,2026-12-08T21:06:42+00:00,2026-12-08T21:08:31+00:00,"assembled: the end-of-day running balance per day with a native transfer, plus one view_account read per account; transfers themselves are not kept"
+rpc,lockups,2026-12-09,2,6285,39,https://archival-rpc.mainnet.fastnear.com,2026-12-10T00:01:14+00:00,2026-12-10T00:03:03+00:00,"assembled: the end-of-day running balance per day with a native transfer, plus one view_account read per account; transfers themselves are not kept"
 rpc,nrr_pool_daily,2026-11-01,1,262394,35,https://archival-rpc.mainnet.fastnear.com,2026-11-02T13:45:09+00:00,2026-11-02T13:45:09+00:00,"assembled: the wallets Bitwise lists for NRR at the first block of each UTC day, read at past blocks; other delegators kept only as a total"
 rpc,nrr_pool_daily,2026-11-02,1,30349,3,https://archival-rpc.mainnet.fastnear.com,2026-11-02T13:53:22+00:00,2026-11-02T13:53:22+00:00,"assembled: the wallets Bitwise lists for NRR at the first block of each UTC day, read at past blocks; other delegators kept only as a total"
 rpc,nrr_pool_daily,2026-11-03,1,29938,3,https://archival-rpc.mainnet.fastnear.com,2026-11-03T09:13:20+00:00,2026-11-03T09:13:20+00:00,"assembled: the wallets Bitwise lists for NRR at the first block of each UTC day, read at past blocks; other delegators kept only as a total"
@@ -2787,6 +2865,7 @@ rpc,nrr_pool_daily,2026-12-05,1,33148,3,https://archival-rpc.mainnet.fastnear.co
 rpc,nrr_pool_daily,2026-12-06,1,35371,3,https://archival-rpc.mainnet.fastnear.com,2026-12-06T17:50:51+00:00,2026-12-06T17:50:51+00:00,"assembled: the wallets Bitwise lists for NRR at the first block of each UTC day, read at past blocks; other delegators kept only as a total"
 rpc,nrr_pool_daily,2026-12-07,1,35371,3,https://archival-rpc.mainnet.fastnear.com,2026-12-07T11:46:10+00:00,2026-12-07T11:46:10+00:00,"assembled: the wallets Bitwise lists for NRR at the first block of each UTC day, read at past blocks; other delegators kept only as a total"
 rpc,nrr_pool_daily,2026-12-08,1,35371,3,https://archival-rpc.mainnet.fastnear.com,2026-12-08T21:08:35+00:00,2026-12-08T21:08:35+00:00,"assembled: the wallets Bitwise lists for NRR at the first block of each UTC day, read at past blocks; other delegators kept only as a total"
+rpc,nrr_pool_daily,2026-12-09,1,35096,3,https://archival-rpc.mainnet.fastnear.com,2026-12-10T00:03:07+00:00,2026-12-10T00:03:07+00:00,"assembled: the wallets Bitwise lists for NRR at the first block of each UTC day, read at past blocks; other delegators kept only as a total"
 rpc,protocol_config,2026-10-28,1,12217,,https://free.rpc.fastnear.com,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:25:08+00:00)"
 rpc,protocol_config,2026-11-01,1,9638,,https://free.rpc.fastnear.com,2026-11-01T20:52:56+00:00,2026-11-01T20:52:56+00:00,""
 rpc,protocol_config,2026-11-02,1,9638,,https://free.rpc.fastnear.com,2026-11-02T13:49:57+00:00,2026-11-02T13:49:57+00:00,""
@@ -2825,6 +2904,7 @@ rpc,protocol_config,2026-12-05,1,9657,,https://free.rpc.fastnear.com,2026-12-05T
 rpc,protocol_config,2026-12-06,1,9657,,https://free.rpc.fastnear.com,2026-12-06T17:46:44+00:00,2026-12-06T17:46:44+00:00,""
 rpc,protocol_config,2026-12-07,1,9657,,https://free.rpc.fastnear.com,2026-12-07T11:42:23+00:00,2026-12-07T11:42:23+00:00,""
 rpc,protocol_config,2026-12-08,1,9657,,https://free.rpc.fastnear.com,2026-12-08T21:04:44+00:00,2026-12-08T21:04:44+00:00,""
+rpc,protocol_config,2026-12-09,1,9657,,https://free.rpc.fastnear.com,2026-12-09T23:59:25+00:00,2026-12-09T23:59:25+00:00,""
 rpc,status,2026-10-28,1,6403,,https://free.rpc.fastnear.com,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:25:06+00:00)"
 rpc,status,2026-11-01,1,4869,,https://free.rpc.fastnear.com,2026-11-01T20:52:56+00:00,2026-11-01T20:52:56+00:00,""
 rpc,status,2026-11-02,1,4875,,https://free.rpc.fastnear.com,2026-11-02T13:49:57+00:00,2026-11-02T13:49:57+00:00,""
@@ -2863,6 +2943,7 @@ rpc,status,2026-12-05,1,4867,,https://free.rpc.fastnear.com,2026-12-05T17:48:24+
 rpc,status,2026-12-06,1,4867,,https://free.rpc.fastnear.com,2026-12-06T17:46:44+00:00,2026-12-06T17:46:44+00:00,""
 rpc,status,2026-12-07,1,4866,,https://free.rpc.fastnear.com,2026-12-07T11:42:23+00:00,2026-12-07T11:42:23+00:00,""
 rpc,status,2026-12-08,1,4865,,https://free.rpc.fastnear.com,2026-12-08T21:04:44+00:00,2026-12-08T21:04:44+00:00,""
+rpc,status,2026-12-09,1,4865,,https://free.rpc.fastnear.com,2026-12-09T23:59:25+00:00,2026-12-09T23:59:25+00:00,""
 rpc,validators_current,2026-10-28,1,131048,,https://free.rpc.fastnear.com,2026-11-01T20:18:23+00:00,2026-11-01T20:18:23+00:00,"imported from the near-deflation-clock scaffold (re-serialised JSON, original fetch time 2026-10-28T23:25:10+00:00); trimmed: per-shard arrays and public keys dropped"
 rpc,validators_current,2026-11-01,1,130394,375,https://free.rpc.fastnear.com,2026-11-01T20:52:58+00:00,2026-11-01T20:52:58+00:00,trimmed: per-shard arrays and public keys dropped
 rpc,validators_current,2026-11-02,1,129292,372,https://free.rpc.fastnear.com,2026-11-02T13:49:57+00:00,2026-11-02T13:49:57+00:00,trimmed: per-shard arrays and public keys dropped
@@ -2901,6 +2982,7 @@ rpc,validators_current,2026-12-05,1,121088,349,https://free.rpc.fastnear.com,202
 rpc,validators_current,2026-12-06,1,121347,350,https://free.rpc.fastnear.com,2026-12-06T17:46:44+00:00,2026-12-06T17:46:44+00:00,trimmed: per-shard arrays and public keys dropped
 rpc,validators_current,2026-12-07,1,118821,341,https://free.rpc.fastnear.com,2026-12-07T11:42:23+00:00,2026-12-07T11:42:23+00:00,trimmed: per-shard arrays and public keys dropped
 rpc,validators_current,2026-12-08,1,121084,350,https://free.rpc.fastnear.com,2026-12-08T21:04:45+00:00,2026-12-08T21:04:45+00:00,trimmed: per-shard arrays and public keys dropped
+rpc,validators_current,2026-12-09,1,120006,349,https://free.rpc.fastnear.com,2026-12-09T23:59:26+00:00,2026-12-09T23:59:26+00:00,trimmed: per-shard arrays and public keys dropped
 rpc,validators_epoch,2026-11-02,80,11404029,32757,https://archival-rpc.mainnet.fastnear.com,2026-11-02T09:31:57+00:00,2026-11-02T13:53:18+00:00,trimmed: per-shard arrays and public keys dropped
 rpc,validators_epoch,2026-11-03,31,4484324,12825,https://archival-rpc.mainnet.fastnear.com,2026-11-03T09:12:17+00:00,2026-11-03T09:13:14+00:00,trimmed: per-shard arrays and public keys dropped
 rpc,validators_epoch,2026-11-04,20,2825065,8059,https://archival-rpc.mainnet.fastnear.com,2026-11-04T08:47:27+00:00,2026-11-04T08:48:06+00:00,trimmed: per-shard arrays and public keys dropped
@@ -2937,3 +3019,4 @@ rpc,validators_epoch,2026-12-05,2,241117,691,https://archival-rpc.mainnet.fastne
 rpc,validators_epoch,2026-12-06,2,240581,689,https://archival-rpc.mainnet.fastnear.com,2026-12-06T17:47:26+00:00,2026-12-06T17:47:27+00:00,trimmed: per-shard arrays and public keys dropped
 rpc,validators_epoch,2026-12-07,2,242903,699,https://archival-rpc.mainnet.fastnear.com,2026-12-07T11:43:03+00:00,2026-12-07T11:43:04+00:00,trimmed: per-shard arrays and public keys dropped
 rpc,validators_epoch,2026-12-08,2,240433,689,https://archival-rpc.mainnet.fastnear.com,2026-12-08T21:05:27+00:00,2026-12-08T21:05:28+00:00,trimmed: per-shard arrays and public keys dropped
+rpc,validators_epoch,2026-12-09,1,121503,350,https://archival-rpc.mainnet.fastnear.com,2026-12-10T00:00:07+00:00,2026-12-10T00:00:07+00:00,trimmed: per-shard arrays and public keys dropped
