@@ -9362,6 +9362,10 @@
    "decimals": 18,
    "symbol": "GHSTFUN"
   },
+  "ght.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "GHT"
+  },
   "gift.token0.near": {
    "decimals": 18,
    "symbol": "GIFT"
@@ -24301,6 +24305,10 @@
    "decimals": 18,
    "symbol": "QBTC"
   },
+  "qbtc-3.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "QBTC"
+  },
   "qbtc.nearlytrade.near": {
    "decimals": 18,
    "symbol": "QBTC"
@@ -24569,6 +24577,10 @@
    "decimals": 18,
    "symbol": "QDOGE"
   },
+  "qepe-9.smithii.near": {
+   "decimals": 18,
+   "symbol": "QEPE"
+  },
   "qfart.nearlytrade.near": {
    "decimals": 18,
    "symbol": "QFART"
@@ -24816,6 +24828,10 @@
   "qptest.nearfitrade.near": {
    "decimals": 18,
    "symbol": "QPTEST"
+  },
+  "qpu.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "QPU"
   },
   "qpuss.nearlytrade.near": {
    "decimals": 18,
