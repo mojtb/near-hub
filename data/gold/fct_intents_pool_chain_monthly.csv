@@ -1322,7 +1322,7 @@ date_day,is_month_end,asset_id,contract_id,symbol,dashboard_symbol,token_class,a
 2026-12-10,false,nep141:sui-c1b81ecaf27933252d31a963bc5e9458f13c18ce.omft.near,sui-c1b81ecaf27933252d31a963bc5e9458f13c18ce.omft.near,USDC,USDC,stablecoin,58753.164986,58753.164986,one_dollar,228477125,2026-12-11
 2026-12-10,false,nep141:tron-d28a265909efecdcee7c5028585214ea0b96f015.omft.near,tron-d28a265909efecdcee7c5028585214ea0b96f015.omft.near,USDT,USDT,stablecoin,8133819.160405,8133819.160405,one_dollar,228477125,2026-12-11
 2026-12-10,false,nep141:usdt.tether-token.near,usdt.tether-token.near,USDT,USDT,stablecoin,679937.22178,679937.22178,one_dollar,228477125,2026-12-11
-2026-12-10,false,nep141:wrap.near,wrap.near,wNEAR,wNEAR,native_wrapped,17098104.884367462,,no_price,228477125,2026-12-11
+2026-12-10,false,nep141:wrap.near,wrap.near,wNEAR,wNEAR,native_wrapped,17098104.884367462,44697019.07573498,near_price,228477125,2026-12-11
 2026-12-10,false,nep141:zec.omft.near,zec.omft.near,ZEC,ZEC,other,32958.07665103,24609834.704154126,token_price,228477125,2026-12-11
 2026-12-10,false,nep245:v2_1.omni.hot.tg:10_11111111111111111111,v2_1.omni.hot.tg,ETH,ETH,other,44.16061918172875,63997.734544950166,token_price,228477125,2026-12-11
 2026-12-10,false,nep245:v2_1.omni.hot.tg:10_2R1RXDBxCyJTeMEsdXydh7xsHmz,v2_1.omni.hot.tg,USDT0,USDT0,stablecoin,31577.662358,31577.662358,one_dollar,228477125,2026-12-11
