@@ -12,14 +12,14 @@ intents_share_of_transactions_is_rising,bull,A growing share of NEAR's transacti
 intents_volume_leads_usage,bull,Intents volume leads network usage: usage rises in the weeks after volume does,0.1560761961,,,not_settled,2026-12-06
 liquid_staking_is_shrinking,bear,Less NEAR sits in liquid staking than a year ago,-0.2522076645,<=,0.0,holds,2026-12-13
 near_ai_has_paying_users,bull,NEAR AI has paying users,,,,not_testable,
-near_fees_outgrew_the_median_peer,bull,NEAR's application fees grew faster than the median peer's over the last three complete months,1.0087944597,>=,0.0,holds,2026-11-30
-near_is_dearer_than_the_median_peer,bear,NEAR trades above the median peer on application fees,0.9134442324,>=,1.0,fails,2026-12-07
-offsets_are_rising,bull,Burn and the NEAR the revenue wallets receive are a larger share of issuance than in the 90 days before,0.0825816164,>=,0.0,holds,2026-12-11
-revenue_reaches_the_wallets,bull,The revenue NEAR reports arrives on chain: what its wallets received is within 10% of its own monthly series,0.1578016568,<=,0.1,fails,2026-12-12
+near_fees_outgrew_the_median_peer,bull,NEAR's application fees grew faster than the median peer's over the last three complete months,1.0088194199,>=,0.0,holds,2026-11-30
+near_is_dearer_than_the_median_peer,bear,NEAR trades above the median peer on application fees,0.9134429491,>=,1.0,fails,2026-12-07
+offsets_are_rising,bull,Burn and the NEAR the revenue wallets receive are a larger share of issuance than in the 90 days before,0.0825993426,>=,0.0,holds,2026-12-12
+revenue_reaches_the_wallets,bull,The revenue NEAR reports arrives on chain: what its wallets received is within 10% of its own monthly series,0.1606646145,<=,0.1,fails,2026-12-12
 revenue_wallets_keep_their_near,bull,The revenue wallets keep the NEAR they receive: under 5% of it has left,0.0113389456,<=,0.05,holds,2026-12-12
 solvers_are_few,bear,A few market makers fill most Intents volume,,,,not_testable,
-ten_pools_hold_a_third,bear,The ten largest pools hold more than a third of the stake,0.3753892053,>=,0.3334,holds,2026-12-12
-unlocks_are_behind,bull,The unlock schedule is spent: under 1% of supply is still locked,0.0014661684,<=,0.01,holds,2026-12-11
-usage_is_falling,bear,Fewer accounts sign transactions on NEAR than six months ago,-0.3656073055,<=,-0.1,holds,2026-12-11
+ten_pools_hold_a_third,bear,The ten largest pools hold more than a third of the stake,0.3734699312,>=,0.3334,holds,2026-12-12
+unlocks_are_behind,bull,The unlock schedule is spent: under 1% of supply is still locked,0.0014606642,<=,0.01,holds,2026-12-12
+usage_is_falling,bear,Fewer accounts sign transactions on NEAR than six months ago,-0.3722261957,<=,-0.1,holds,2026-12-12
 volume_stayed_above_2bn_a_month,bull,Intents volume was at least $2B in each of the last three complete months,4196912780.987611,>=,2000000000.0,holds,2026-11-30
 zcash_is_on_a_fifth_of_volume,bear,Zcash is on one side of at least a fifth of 1Click volume,0.1689676457,>=,0.2,fails,2026-11-30

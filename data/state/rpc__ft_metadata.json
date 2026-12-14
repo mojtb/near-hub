@@ -10361,6 +10361,10 @@
    "decimals": 18,
    "symbol": "HATER"
   },
+  "hattrick.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "HATTRICK"
+  },
   "hawktuah.token0.near": {
    "decimals": 18,
    "symbol": "HAWKTUAH"
@@ -13039,6 +13043,10 @@
   "jubjub.nearlytrade.near": {
    "decimals": 18,
    "symbol": "JUBJUB"
+  },
+  "judge.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "JUDGE"
   },
   "judges.v2-launchpad.justhoot.near": {
    "decimals": 18,
@@ -26217,6 +26225,10 @@
    "decimals": 24,
    "symbol": "Mosquito"
   },
+  "rheaboot.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "RHEABOOT"
+  },
   "rheacat-2.nearlytrade.near": {
    "decimals": 18,
    "symbol": "RHEACAT"
@@ -28559,6 +28571,10 @@
   "skyward-pixeltoken.near": {
    "decimals": 6,
    "symbol": "sPXT"
+  },
+  "slamjam.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "SLAMJAM"
   },
   "slap.nearlytrade.near": {
    "decimals": 18,
@@ -32679,6 +32695,10 @@
   "whynobodyb.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "WHYNOBODYB"
+  },
+  "wideye.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "WIDEYE"
   },
   "wiener.nearlytrade.near": {
    "decimals": 18,

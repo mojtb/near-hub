@@ -4802,4 +4802,5 @@ date_day,symbol,price_usd,price_source,source_asset_id,price_kind
 2026-12-12,SOL,57.0431747148806,coinmetrics,sol,reference_rate
 2026-12-12,TLO,1.033424831827314,defillama,ethereum:0x0f38f1ce62776d4a0038bc6cac66877a5687383b,aggregator_price
 2026-12-12,WBTC,47608.11231345001,defillama,coingecko:wrapped-bitcoin,aggregator_price
+2026-12-12,XLM,0.122776136355748,coinmetrics,xlm,reference_rate
 2026-12-12,ZEC,715.412281229155,coinmetrics,zec,reference_rate
