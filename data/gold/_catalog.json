@@ -1965,9 +1965,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 700,
+  "rows": 800,
   "first": "2026-11-01",
-  "last": "2026-12-07"
+  "last": "2026-12-15"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2008,9 +2008,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 124,
+  "rows": 142,
   "first": "2026-11-01",
-  "last": "2026-12-07"
+  "last": "2026-12-15"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2057,9 +2057,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 35841,
+  "rows": 36472,
   "first": "2024-12-10",
-  "last": "2026-12-05"
+  "last": "2026-12-12"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2106,9 +2106,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 16306,
+  "rows": 16553,
   "first": "2024-12-10",
-  "last": "2026-12-05"
+  "last": "2026-12-12"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2149,9 +2149,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 726,
+  "rows": 733,
   "first": "2024-12-10",
-  "last": "2026-12-05"
+  "last": "2026-12-12"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2192,9 +2192,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 997,
+  "rows": 1011,
   "first": "2025-01-01",
-  "last": "2026-12-05"
+  "last": "2026-12-12"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2241,9 +2241,9 @@
     "description": "Credit to the dashboard and its creator."
    }
   ],
-  "rows": 53223,
+  "rows": 54322,
   "first": "2026-01-01",
-  "last": "2026-12-05"
+  "last": "2026-12-12"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -2411,9 +2411,9 @@
     "description": "Credit to the dashboard and its creator, or to the query's creator for an API read."
    }
   ],
-  "rows": 641515,
+  "rows": 755078,
   "first": "2026-11-01",
-  "last": "2026-12-07"
+  "last": "2026-12-15"
  },
  {
   "area": "NEAR Intents and revenue",
@@ -6706,7 +6706,7 @@
     "description": "What sort of gap the note describes, from registry/reconciliation_notes.csv: open when no source says which figure is right, fault when one side is a known fault or a retired figure, defs when the two figures are right about different things, design when the method predicts a gap of this size. Empty for a check with no note, or with a note that is not about a gap."
    }
   ],
-  "rows": 125,
+  "rows": 124,
   "first": null,
   "last": null
  },
@@ -6968,7 +6968,7 @@
     "description": "Any change made before saving, such as trimming."
    }
   ],
-  "rows": 3345,
+  "rows": 3346,
   "first": "2026-10-28",
   "last": "2026-12-15"
  },
