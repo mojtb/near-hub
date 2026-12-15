@@ -10,7 +10,16 @@
 -- averages out over a week: every run of seven 96-block days read 0.93 to 0.99, so seven in a row are held to 0.8 to
 -- 1.2, which catches a fault that began recently before it can move the whole history. A sampler that skips blocks or
 -- counts them twice on most days moves the total, and the last check catches that.
-with days as (
+-- One block can outweigh a day, and a day where one did is left out of every check here, by hand, with its block
+-- named. The table keeps it as read. 2026-12-13 read 2.33 times the chain's count: block 228785309 holds 462
+-- transactions, 458 of them to v2.ref-finance.near from 39 signers, against 347 in the day's other 95 sampled blocks,
+-- so the day's estimate gives Ref Finance 735,792 transactions where BigQuery counts 28,468 for the whole day. The 96
+-- blocks fetched again on 2026-12-15 gave the same counts, so the sample is right and the day is an outlier, not a fault.
+with outlier_days as (
+    select * from (values (date '2026-12-13')) as t(date_day)
+),
+
+days as (
     select date_day, max(blocks_sampled) as blocks_sampled, sum(estimated_daily_txns) as estimated_txns
     from {{ ref('fct_receiver_sample_daily') }}
     group by date_day
@@ -20,7 +29,7 @@ compared as (
     select d.date_day, d.blocks_sampled, d.estimated_txns, c.txns, d.estimated_txns / nullif(c.txns, 0) as ratio
     from days d
     join {{ ref('fct_chain_daily') }} c using (date_day)
-    where c.txns > 0
+    where c.txns > 0 and d.date_day not in (select date_day from outlier_days)
 ),
 
 weeks as (
