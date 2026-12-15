@@ -215,6 +215,8 @@ The Rhea DEX gap read 27% on 2026-11-01 and 24% on 11-02, so its tolerance is 30
 ### Neardata
 - A block is about 265 KB, so raw blocks are counted and thrown away.
 - The published limit is 180 requests per minute, but three parallel workers hit HTTP 429 from this machine. The sampler runs one request at a time.
+- It reads the FastNear key, which the sampler sends when `FASTNEAR_API_KEY` is set: a wrong key gets HTTP 403. Each block is a redirect to the archive node that holds it, and the sampler follows it itself so the key reaches that node too. Without the key, the nightly job was turned away with HTTP 429 for two to four and a half hours a night from 2026-12-09; on 2026-12-15 that held the job past GitHub's 300-minute limit and the night was lost.
+- Each sampler stops after 30 minutes and the whole fetch after 240, keeping what it saved. A day left unfinished is sampled by a later run: the nightly sampler looks back three days, and the backfill fills the rest at its lower density.
 - Sample results are estimates. `fct_receiver_sample_daily` keeps `blocks_sampled` on every row.
 
 ### GitHub

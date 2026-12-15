@@ -1,9 +1,14 @@
-"""Usage composition from evenly spaced sample blocks (Neardata, no key, 180 requests per minute).
+"""Usage composition from evenly spaced sample blocks (Neardata, FastNear's block service).
 
 Answers "who is the activity for?" without a warehouse of raw blocks. For a past UTC day, this
 fetches N blocks spread evenly across that day and counts transactions and receipts per receiver.
 A sample is an estimate, so every row keeps blocks_sampled, and raw blocks are discarded after
 counting: about 265 KB per block would otherwise be far too much to store.
+
+Neardata reads the FastNear key when one is set (a wrong key gets HTTP 403, so it is checked). Without it, the
+nightly job shares GitHub's runner addresses with everyone else, and from 2026-12-09 it was turned away with HTTP 429
+for two to four and a half hours a night; on 2026-12-15 that ran the job past its time limit and nothing was kept.
+So the key is sent, each sampler stops after MAX_MINUTES, and a day left unfinished is sampled by a later run.
 """
 from __future__ import annotations
 
@@ -12,15 +17,20 @@ import json
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 from typing import Any, Dict, Iterable, Optional
+from urllib.parse import urljoin
 
+from ..http import HttpError, Reply
 from ..pipeline import Context, Skip, dataset
-from ..settings import BRONZE
+from ..settings import BRONZE, secret
 
 SOURCE = "neardata"
 BASE = "https://mainnet.neardata.xyz/v0/block"
 BLOCKS_PER_DAY = 96
 BACKFILL_BLOCKS_PER_DAY = 24
 BACKFILL_DAYS_PER_RUN = 20
+MAX_MINUTES = 30  # per sampler and run: 96 blocks take about four minutes when Neardata is not turning calls away
+RETRIES = 4  # waits of about 30, 60 and 120 s, then the block's call fails and so does the run's sampler
+REDIRECTS = (301, 302, 303, 307, 308)
 
 
 def _day_heights() -> Dict[str, int]:
@@ -32,10 +42,31 @@ def _day_heights() -> Dict[str, int]:
     return heights
 
 
+def _auth() -> Optional[Dict[str, str]]:
+    key = secret("FASTNEAR_API_KEY")
+    return {"Authorization": f"Bearer {key}"} if key else None
+
+
+def _get(ctx: Context, url: str) -> Reply:
+    """Neardata answers a block with a redirect to the archive node that holds it (a3.mainnet.neardata.xyz). requests
+    drops the Authorization header on a redirect to another host, so with a key the redirect is followed here and the
+    key goes to both."""
+    headers = _auth()
+    if not headers:
+        return ctx.http.get(url, timeout=120, retries=RETRIES)
+    reply = ctx.http.get(url, headers=headers, timeout=120, retries=RETRIES, ok=(200,) + REDIRECTS, allow_redirects=False)
+    if reply.status == 200:
+        return reply
+    location = next((v for k, v in reply.headers.items() if k.lower() == "location"), None)
+    if not location:
+        raise HttpError(reply.status, url, "a redirect without a Location header")
+    return ctx.http.get(urljoin(url, location), headers=headers, timeout=120, retries=RETRIES)
+
+
 def _block(ctx: Context, height: int) -> Optional[Dict[str, Any]]:
     """The block at this height, or the next existing one. Neardata answers null for skipped heights."""
     for offset in range(6):
-        reply = ctx.http.get(f"{BASE}/{height + offset}", timeout=120)
+        reply = _get(ctx, f"{BASE}/{height + offset}")
         payload = reply.json()
         if payload:
             return payload
@@ -99,7 +130,7 @@ def _sample_day(ctx: Context, day: date, heights: Dict[str, int], n: int) -> boo
     return True
 
 
-@dataset(SOURCE, "receiver_sample")
+@dataset(SOURCE, "receiver_sample", max_minutes=MAX_MINUTES)
 def receiver_sample(ctx: Context) -> None:
     """The last complete UTC day, plus any recent day missed in earlier runs."""
     heights = _day_heights()
@@ -112,7 +143,7 @@ def receiver_sample(ctx: Context) -> None:
             ctx.save_state("neardata__receiver_sample", done)
 
 
-@dataset(SOURCE, "receiver_sample_backfill", profile="backfill")
+@dataset(SOURCE, "receiver_sample_backfill", profile="backfill", max_minutes=MAX_MINUTES)
 def receiver_sample_backfill(ctx: Context) -> None:
     """Lower-density sample of past days, newest first, resumable across runs."""
     heights = _day_heights()

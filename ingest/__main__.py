@@ -19,6 +19,8 @@ def main() -> int:
     run_cmd.add_argument("--sources", help="comma-separated sources, default all")
     run_cmd.add_argument("--datasets", help="comma-separated dataset names, default all")
     run_cmd.add_argument("--date", help="snapshot date YYYY-MM-DD, default today UTC")
+    run_cmd.add_argument("--stop-after", type=float, metavar="MINUTES",
+                         help="start no dataset after this many minutes, and stop the one running then; what it saved is kept")
     sub.add_parser("list", help="show every dataset")
     args = parser.parse_args()
 
@@ -34,7 +36,7 @@ def main() -> int:
     if not chosen:
         print("Nothing matched the selection.", file=sys.stderr)
         return 2
-    results = run(snapshot, chosen)
+    results = run(snapshot, chosen, stop_after_minutes=args.stop_after)
     print_summary(results)
     # A run that saved nothing at all is a failure; a partly failed run is reported but still kept.
     return 0 if any(r["status"] in ("ok", "partial") for r in results.values()) else 1

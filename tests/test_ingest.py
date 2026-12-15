@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 from ingest.bronze import BronzeWriter, safe_key
-from ingest.http import BudgetExceeded, HostPolicy, HttpClient, HttpError
+from ingest.http import BudgetExceeded, HostPolicy, HttpClient, HttpError, TimeLimit
 from ingest.parsers import revenue_page
 from ingest.pipeline import Context, Dataset, Skip, run
 from ingest.settings import load_dotenv, secret
@@ -73,6 +73,42 @@ def test_http_daily_budget_stops_calls():
     c.get("https://example.test/x")
     with pytest.raises(BudgetExceeded):
         c.get("https://example.test/x")
+
+
+def test_http_does_not_wait_after_the_last_try():
+    c = client([FakeResponse(429) for _ in range(3)])
+    waits = []
+    c._sleep = lambda *a, **k: waits.append(a)
+    with pytest.raises(HttpError):
+        c.get("https://example.test/x", retries=3)
+    assert len(waits) == 2
+
+
+def test_http_starts_no_call_past_its_deadline(monkeypatch):
+    c = client([FakeResponse()])
+    c.deadline, c.deadline_note = 100.0, "a test limit"
+    monkeypatch.setattr("ingest.http.time.monotonic", lambda: 100.5)
+    with pytest.raises(TimeLimit, match="a test limit"):
+        c.get("https://example.test/x")
+    assert c.session.calls == []
+
+
+def test_http_does_not_start_a_wait_that_would_pass_its_deadline(monkeypatch):
+    c = HttpClient(policies={"example.test": HostPolicy(base_backoff=30.0)}, log=lambda m: None)
+    c.session = FakeSession([FakeResponse(429)])
+    monkeypatch.setattr("ingest.http.time.monotonic", lambda: 0.0)
+    monkeypatch.setattr("ingest.http.time.sleep", lambda s: pytest.fail("slept past the deadline"))
+    c.deadline = 10.0
+    with pytest.raises(TimeLimit):
+        c.get("https://example.test/x")
+    assert len(c.session.calls) == 1
+
+
+def test_http_a_numbered_node_keeps_its_hosts_pace():
+    shared = HostPolicy(min_interval=1.0)
+    c = HttpClient(policies={"mainnet.neardata.xyz": shared}, log=lambda m: None)
+    assert c._policy("https://a3.mainnet.neardata.xyz/v0/block/1") is shared
+    assert c._policy("https://example.test/x") is not shared
 
 
 def test_bronze_is_deterministic_and_hashes_raw_bytes(tmp_path):
@@ -139,6 +175,48 @@ def test_runner_survives_a_failing_dataset(tmp_path, monkeypatch):
     assert results["a/skip"]["status"] == "skipped"
     assert results["a/fine"]["status"] == "ok"
     assert results["a/keyed"]["status"] == "skipped" and "THIS_KEY_IS_NOT_SET" in results["a/keyed"]["detail"]
+
+
+def test_runner_keeps_what_a_dataset_saved_before_its_time_ran_out(tmp_path, monkeypatch):
+    monkeypatch.setattr("ingest.pipeline.BRONZE", tmp_path)
+    monkeypatch.setattr("ingest.pipeline.BronzeWriter", lambda snapshot: BronzeWriter(snapshot, root=tmp_path))
+    http = client([FakeResponse(), FakeResponse()])
+    seen = []
+
+    def slow(ctx):
+        ctx.bronze.save("s", "slow", "day1", b"1", url="u")
+        seen.append(ctx.http.deadline)
+        ctx.http.deadline = 0.0  # as if the limit had passed while it ran
+        ctx.http.get("https://example.test/x")
+
+    def stuck(ctx):
+        ctx.http.deadline = 0.0
+        ctx.http.get("https://example.test/x")
+
+    def unlimited(ctx):
+        seen.append(ctx.http.deadline)
+
+    results = run("2026-11-01", [Dataset("a", "slow", slow, max_minutes=30), Dataset("a", "stuck", stuck, max_minutes=30),
+                                 Dataset("a", "unlimited", unlimited)], http=http)
+    assert results["a/slow"]["status"] == "partial" and "30-minute limit" in results["a/slow"]["detail"]
+    assert results["a/slow"]["files"] == 1
+    assert results["a/stuck"]["status"] == "failed" and "30-minute limit" in results["a/stuck"]["detail"]
+    assert results["a/unlimited"]["status"] == "ok"
+    assert seen[0] is not None and seen[1] is None and http.session.calls == []
+
+
+def test_runner_starts_no_dataset_past_the_fetchs_limit(tmp_path, monkeypatch):
+    monkeypatch.setattr("ingest.pipeline.BRONZE", tmp_path)
+    monkeypatch.setattr("ingest.pipeline.BronzeWriter", lambda snapshot: BronzeWriter(snapshot, root=tmp_path))
+    clock = iter([0.0, 1.0, 1.0, 1.0, 600.0, 600.0, 600.0, 600.0])
+    monkeypatch.setattr("ingest.pipeline.time.monotonic", lambda: next(clock))
+    ran = []
+    results = run("2026-11-01", [Dataset("a", "first", lambda ctx: ran.append(ctx.http.deadline)),
+                                 Dataset("a", "second", lambda ctx: ran.append("second"))],
+                  stop_after_minutes=5, http=client([]))
+    assert ran == [300.0]
+    assert results["a/first"]["status"] == "ok"
+    assert results["a/second"]["status"] == "skipped" and "5-minute limit" in results["a/second"]["detail"]
 
 
 def test_dotenv_ignores_comments_and_blanks(tmp_path, monkeypatch):
@@ -402,6 +480,31 @@ def test_rpc_sends_the_fastnear_key_when_there_is_one(monkeypatch):
     monkeypatch.setenv("FASTNEAR_API_KEY", "test-value")
     assert rpc._result(ctx, "https://example.test/rpc", "status", []) == 2
     assert http.session.calls[1][2]["headers"] == {"Authorization": "Bearer test-value"}
+
+
+def test_neardata_follows_its_redirect_with_the_fastnear_key(monkeypatch):
+    from ingest.sources import neardata
+
+    redirect = FakeResponse(302, b"", {"Location": "https://a3.mainnet.neardata.xyz/v0/block/7"})
+    http = client([redirect, FakeResponse(200, b'{"header": {}}'), FakeResponse(200, b'{"header": {}}')])
+    ctx = Context("2026-11-01", http, None)
+    monkeypatch.setenv("FASTNEAR_API_KEY", "test-value")
+    assert neardata._block(ctx, 7) == {"header": {}}
+    (_, first, kw1), (_, second, kw2) = http.session.calls
+    assert first == "https://mainnet.neardata.xyz/v0/block/7" and kw1["allow_redirects"] is False
+    assert second == "https://a3.mainnet.neardata.xyz/v0/block/7"
+    assert kw1["headers"] == kw2["headers"] == {"Authorization": "Bearer test-value"}
+    monkeypatch.delenv("FASTNEAR_API_KEY")
+    neardata._block(ctx, 7)
+    assert not http.session.calls[2][2].get("headers") and http.session.calls[2][2]["allow_redirects"] is True
+
+
+def test_neardata_samplers_have_a_time_limit():
+    from ingest import sources  # noqa: F401
+    from ingest.pipeline import REGISTRY
+
+    limits = {d.name: d.max_minutes for d in REGISTRY if d.source == "neardata"}
+    assert limits and all(limits.values()), limits
 
 
 def _nrr_page(**changes):
