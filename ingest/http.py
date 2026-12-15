@@ -1,4 +1,4 @@
-"""HTTP client: per-host pacing, polite retries, optional daily budgets.
+"""HTTP client: per-host pacing, polite retries, optional daily budgets and a time limit.
 
 Replies keep the exact bytes the server sent, because bronze stores them unchanged.
 """
@@ -24,6 +24,10 @@ class HttpError(RuntimeError):
 
 class BudgetExceeded(RuntimeError):
     """The daily call budget for a host is spent; stop calling it until tomorrow."""
+
+
+class TimeLimit(BudgetExceeded):
+    """The time set for this work has passed: no further call starts, and no wait runs past it."""
 
 
 @dataclass
@@ -81,14 +85,27 @@ class HttpClient:
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": USER_AGENT, "Accept": "application/json, text/plain, */*"})
         self.log = log
+        # A time.monotonic() value, or None. The runner sets it for each dataset, so one source that is turned away
+        # for hours cannot hold the whole fetch: past it, calls raise TimeLimit instead of starting or waiting.
+        self.deadline: Optional[float] = None
+        self.deadline_note = "the time limit"
 
     def _policy(self, url: str) -> HostPolicy:
         host = url.split("/")[2]
+        parent = host.split(".", 1)[1] if host.count(".") > 1 else ""
+        if host not in self.policies and parent in self.policies:
+            # A redirect to a numbered node (a3.mainnet.neardata.xyz) keeps the pace of the host that sent it there.
+            return self.policies[parent]
         return self.policies.setdefault(host, HostPolicy())
+
+    def _check_deadline(self, why: str, wait: float = 0.0) -> None:
+        if self.deadline is not None and time.monotonic() + wait >= self.deadline:
+            raise TimeLimit(f"stopped at {self.deadline_note}: {why}")
 
     def _pace(self, policy: HostPolicy, url: str) -> None:
         if policy.daily_budget is not None and policy.calls >= policy.daily_budget:
             raise BudgetExceeded(f"daily budget of {policy.daily_budget} calls spent for {url.split('/')[2]}")
+        self._check_deadline(f"no call to {url.split('/')[2]} starts after it")
         wait = policy.min_interval - (time.monotonic() - policy.last_call)
         if wait > 0:
             time.sleep(wait)
@@ -97,23 +114,26 @@ class HttpClient:
 
     def request(self, method: str, url: str, *, params: Optional[dict] = None, json_body: Any = None,
                 headers: Optional[dict] = None, ok: Iterable[int] = (200,), timeout: int = 90,
-                retries: int = 6) -> Reply:
+                retries: int = 6, allow_redirects: bool = True) -> Reply:
         policy = self._policy(url)
         ok = tuple(ok)
         last_error: Optional[str] = None
         for attempt in range(retries):
             self._pace(policy, url)
             try:
-                r = self.session.request(method, url, params=params, json=json_body, headers=headers, timeout=timeout)
+                r = self.session.request(method, url, params=params, json=json_body, headers=headers, timeout=timeout,
+                                         allow_redirects=allow_redirects)
             except requests.RequestException as e:
                 last_error = f"{type(e).__name__}: {e}"
-                self._sleep(policy, attempt, url, last_error)
+                if attempt + 1 < retries:  # no wait after the last try: it would only delay the error
+                    self._sleep(policy, attempt, url, last_error)
                 continue
             if r.status_code in ok:
                 return Reply(r.status_code, r.content, r.url, dict(r.headers))
             if r.status_code == 429 or r.status_code >= 500:
                 last_error = f"HTTP {r.status_code}"
-                self._sleep(policy, attempt, url, last_error, r.headers.get("Retry-After"))
+                if attempt + 1 < retries:
+                    self._sleep(policy, attempt, url, last_error, r.headers.get("Retry-After"))
                 continue
             raise HttpError(r.status_code, url, r.text)
         raise HttpError(0, url, f"gave up after {retries} attempts; last error: {last_error}")
@@ -122,6 +142,7 @@ class HttpClient:
         delay = min(policy.base_backoff * (2 ** attempt), 300.0) * (1 + random.random() * 0.1)
         if retry_after and retry_after.replace(".", "", 1).isdigit():
             delay = max(delay, float(retry_after))
+        self._check_deadline(f"{why} from {url.split('/')[2]}, and a {delay:.0f}s wait would pass it", delay)
         self.log(f"  {why} from {url.split('/')[2]}; waiting {delay:.0f}s")
         time.sleep(delay)
 

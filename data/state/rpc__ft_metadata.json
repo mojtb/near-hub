@@ -14356,6 +14356,10 @@
    "decimals": 18,
    "symbol": "LUCK"
   },
+  "lucky-2.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "LUCKY"
+  },
   "lucky-273.meme-cooking.near": {
    "decimals": 18,
    "symbol": "LUCKY"
@@ -29464,6 +29468,10 @@
    "decimals": 18,
    "symbol": "STRK"
   },
+  "strk-0xe646ef2a705bf5147ceffc8dfbcc7bee4946b8f7.omdep.near": {
+   "decimals": 8,
+   "symbol": "strkBTC"
+  },
   "strump.token0.near": {
    "decimals": 18,
    "symbol": "STRUMP"
@@ -30806,6 +30814,10 @@
   "tiffany.nearlytrade.near": {
    "decimals": 18,
    "symbol": "TIFFANY"
+  },
+  "tik.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TIK"
   },
   "time.nearlytrade.near": {
    "decimals": 18,
