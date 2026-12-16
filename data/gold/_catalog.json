@@ -3326,7 +3326,7 @@
     "description": "Why the row has a value or not, checked in this order. no_price: no list has a positive price in this snapshot. no_decimals: decimals are unknown, which the metadata backlog clears. decimals_disagree: the list counts whole tokens with other decimals than the holding, so the price would be off by powers of ten. sources_disagree: 1Click and Rhea are more than price_disagreement_pct (20) apart, and nothing here says which is right. thin_price: an unvetted token whose position would be worth more than price_depth_multiple (3) times price_depth_usd. valued: value_usd is filled."
    }
   ],
-  "rows": 377823,
+  "rows": 377831,
   "first": "2026-10-28",
   "last": "2026-12-16"
  },
@@ -3496,7 +3496,7 @@
     "description": "True when the epoch had ended at the read, so its production counts are final: the validators' expected blocks add up to the protocol's epoch length (43,200), since every block has one expected producer. False for an epoch the nightly read caught in progress. The backfill reads each such epoch again once it has ended, so only the newest epoch stays false: at the 2026-11-10 pin 688 of 689 epochs were complete, and the one in progress had run 12,907 blocks. The stake columns do not depend on it: stakes are fixed when an epoch starts."
    }
   ],
-  "rows": 258875,
+  "rows": 258868,
   "first": null,
   "last": null
  },
@@ -3845,7 +3845,7 @@
     "description": "Total value locked."
    }
   ],
-  "rows": 17433,
+  "rows": 18818,
   "first": "2021-08-20",
   "last": "2026-12-15"
  },
@@ -4248,7 +4248,7 @@
     "description": "True if 1Click has a positive price for the token or registry/tokens.csv lists it. Only these prices count toward depth_usd, and only these tokens can be valued beyond their depth."
    }
   ],
-  "rows": 222480,
+  "rows": 222485,
   "first": "2026-11-01",
   "last": "2026-12-16"
  },
@@ -4564,7 +4564,7 @@
     "description": "True on the rows of the newest reading in the table."
    }
   ],
-  "rows": 61894,
+  "rows": 61896,
   "first": "2026-10-28",
   "last": "2026-12-16"
  },
@@ -4897,9 +4897,9 @@
     "description": "How this row in the history file was reached."
    }
   ],
-  "rows": 55,
+  "rows": 56,
   "first": "2026-09-28",
-  "last": "2026-12-14"
+  "last": "2026-12-15"
  },
  {
   "area": "Market and peers",
@@ -6617,7 +6617,7 @@
   ],
   "rows": 49,
   "first": "2026-09-29",
-  "last": "2026-12-14"
+  "last": "2026-12-15"
  },
  {
   "area": "Data quality",
@@ -6846,7 +6846,7 @@
     "description": "Change from first to last, as a percentage."
    }
   ],
-  "rows": 16954,
+  "rows": 17162,
   "first": "2020-02-11",
   "last": "2026-12-14"
  },

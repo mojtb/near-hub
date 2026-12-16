@@ -5143,6 +5143,10 @@
    "decimals": 18,
    "symbol": "CCN"
   },
+  "ccult.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "CCULT"
+  },
   "cd.nearlytrade.near": {
    "decimals": 18,
    "symbol": "CD"
@@ -9966,6 +9970,10 @@
    "decimals": 18,
    "symbol": "GRHEA"
   },
+  "grime.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "GRIME"
+  },
   "grin.nearlytrade.near": {
    "decimals": 18,
    "symbol": "GRIN"
@@ -11685,6 +11693,10 @@
    "decimals": 18,
    "symbol": "HRVST"
   },
+  "htc.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "HTC"
+  },
   "hu.tfactory.near": {
    "decimals": 18,
    "symbol": "HU"
@@ -12335,6 +12347,10 @@
   "imtest.nearlytrade.near": {
    "decimals": 18,
    "symbol": "IMTEST"
+  },
+  "inap.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "INAP"
   },
   "inception.nearlytrade.near": {
    "decimals": 18,
@@ -26901,6 +26917,10 @@
    "decimals": 24,
    "symbol": "RPRO"
   },
+  "rqck.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "RQCK"
+  },
   "rrr-ggro.nearrr-fun.near": {
    "decimals": 18,
    "symbol": "RRR"
@@ -29488,6 +29508,10 @@
    "decimals": 24,
    "symbol": "STRW"
   },
+  "stsa.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "STSA"
+  },
   "stsbtc.tfactory.near": {
    "decimals": 18,
    "symbol": "STSBTC"
@@ -29751,6 +29775,10 @@
   "t0.nearai2.shyharvs.near": {
    "decimals": 18,
    "symbol": "FLOKIAI"
+  },
+  "tabs.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "TABS"
   },
   "tacmedus.v2-launchpad.justhoot.near": {
    "decimals": 18,
