@@ -5678,6 +5678,10 @@
    "decimals": 18,
    "symbol": "COM"
   },
+  "come-10.smithii.near": {
+   "decimals": 18,
+   "symbol": "COME"
+  },
   "comedy.tkn.near": {
    "decimals": 18,
    "symbol": "COMEDY"
@@ -11845,6 +11849,10 @@
    "symbol": "IC"
   },
   "icat-2.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "ICAT"
+  },
+  "icat-3.nearlytrade.near": {
    "decimals": 18,
    "symbol": "ICAT"
   },

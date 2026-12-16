@@ -30,7 +30,7 @@
 ## Where the case stands
 
 <!-- verdict:start -->
-**Not yet. The rating is Hold.** Over the 30 days to 2026-12-09, the fees NEAR's revenue wallets received and the gas burned offset **26.9%** of the new NEAR the chain created, up from **16.1%** over the 30 days before those; to match it, Intents volume has to be **3.5×** today's, or **2.2×** once the voted cut of issuance to 1.6% is in force. Volume grew **70%** over the last year, and its newest 30 days are **26%** above the 30 before; at that pace, with the price and NEAR's share of fees unchanged, that is about **2.4 years** away, or **1.5** after the cut: arithmetic, not a forecast. At the snapshot of 2026-12-15, of 19 claims the data can test, **13** support the long case and **6** count against it; **5** more cannot be settled yet. Of the 10 that test where NEAR stands today, **6** support it; of the 9 that test which way it is moving, **7** do. The rating is Hold because the test that decides the case fails, so the evidence does not support buying on it, and most tests of which way NEAR is moving support it, so the evidence does not support selling either; it is the author's reading, not investment advice.
+**Not yet. The rating is Hold.** Over the 30 days to 2026-12-10, the fees NEAR's revenue wallets received and the gas burned offset **27.1%** of the new NEAR the chain created, up from **16.1%** over the 30 days before those; to match it, Intents volume has to be **3.3×** today's, or **2.1×** once the voted cut of issuance to 1.6% is in force. Volume grew **71%** over the last year, and its newest 30 days are **26%** above the 30 before; at that pace, with the price and NEAR's share of fees unchanged, that is about **2.2 years** away, or **1.4** after the cut: arithmetic, not a forecast. At the snapshot of 2026-12-16, of 19 claims the data can test, **13** support the long case and **6** count against it; **5** more cannot be settled yet. Of the 10 that test where NEAR stands today, **6** support it; of the 9 that test which way it is moving, **7** do. The rating is Hold because the test that decides the case fails, so the evidence does not support buying on it, and most tests of which way NEAR is moving support it, so the evidence does not support selling either; it is the author's reading, not investment advice.
 <!-- verdict:end -->
 
 The count is not a vote, because the claims do not weigh the same. [THESIS.md](THESIS.md) says which one decides the
@@ -158,16 +158,16 @@ Then:
 These lines are generated from the warehouse, and `make verify` fails if they stop matching it.
 
 <!-- expected:start -->
-- Data through: **2026-12-14**, the last full UTC day before the pinned snapshot of 2026-12-15; `dq_freshness` lists any source that ends earlier
+- Data through: **2026-12-15**, the last full UTC day before the pinned snapshot of 2026-12-16; `dq_freshness` lists any source that ends earlier
 - Gold tables and columns: **99** and **977**
 - Reconciliation: **109** comparisons agree, **15** differ, each with a written explanation
 - Issuance over the last 30 days, from supply change plus burn: **2.50%** a year, against **2.50%** in the protocol config
-- Circulating supply, built from NEAR's lockup contracts: **1,312.49M** NEAR, **99.86%** of total supply; on 2025-08-26, the last day NearBlocks computed its own, **1,249.72M** against **1,249.65M**
-- Captured Intents revenue, all time: **$12.13M** per DefiLlama, **$12.09M** rebuilt from wallet transfers
+- Circulating supply, built from NEAR's lockup contracts: **1,312.58M** NEAR, **99.86%** of total supply; on 2025-08-26, the last day NearBlocks computed its own, **1,249.72M** against **1,249.65M**
+- Captured Intents revenue, all time: **$12.13M** per DefiLlama, **$12.19M** rebuilt from wallet transfers
 - Public Intents volume, all time through 2026-12-14, the last full day of the latest Dune reading: **$33.67B** per NearBlocks, **$33.63B** per NEAR's dashboard on Dune
 - Chain Signatures: **16** MPC participants with a threshold of **11**
 - Largest Intents fee channel, per NEAR's dashboard on Dune as read on 2026-12-15: **swapkit**, with **73%** of listed fees
-- Bitwise NEAR ETF shares outstanding: **5,170,000** per the fund, **5,170,000** counted on chain in whole baskets
+- Bitwise NEAR ETF shares outstanding: **5,150,000** per the fund, **5,150,000** counted on chain in whole baskets
 <!-- expected:end -->
 
 ## The track's sample prompt, item by item
