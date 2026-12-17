@@ -23290,6 +23290,10 @@
    "decimals": 18,
    "symbol": "PEI"
   },
+  "pending.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "PENDING"
+  },
   "pengkn.nearlytrade.near": {
    "decimals": 18,
    "symbol": "PENGKN"
@@ -26905,6 +26909,10 @@
    "decimals": 18,
    "symbol": "ROYAL"
   },
+  "rpc.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "RPC"
+  },
   "rpm-2.nearlytrade.near": {
    "decimals": 18,
    "symbol": "RPM"
@@ -27843,6 +27851,10 @@
   "shift.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "SHIFT"
+  },
+  "shifts.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "SHIFTS"
   },
   "shill.nearlytrade.near": {
    "decimals": 18,
@@ -33503,6 +33515,10 @@
   "ynp.tkn.near": {
    "decimals": 18,
    "symbol": "YNP"
+  },
+  "yocto-2.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "YOCTO"
   },
   "yocto.nearlytrade.near": {
    "decimals": 18,
