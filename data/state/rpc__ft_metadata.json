@@ -26633,6 +26633,10 @@
    "decimals": 18,
    "symbol": "RNEAR"
   },
+  "road.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "ROAD"
+  },
   "roadster-e245f6.launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "ROADSTER"
@@ -33599,6 +33603,10 @@
   "you.nearlytrade.near": {
    "decimals": 18,
    "symbol": "YOU"
+  },
+  "youknow.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "YOUKNOW"
   },
   "youtube-y6iw.launch.shoremarkets.near": {
    "decimals": 18,
