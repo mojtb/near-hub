@@ -3399,6 +3399,10 @@
    "decimals": 18,
    "symbol": "BHOOT"
   },
+  "bibot.biobot.near": {
+   "decimals": 18,
+   "symbol": "BIBOT"
+  },
   "bidenpow.token0.near": {
    "decimals": 18,
    "symbol": "BIDENPOW"
@@ -7446,6 +7450,10 @@
   "drv.tkn.near": {
    "decimals": 18,
    "symbol": "DRV"
+  },
+  "dsanta.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "DSANTA"
   },
   "dshorvidia.nearbased.near": {
    "decimals": 18,
@@ -31728,6 +31736,10 @@
   "turtle.nearlytrade.near": {
    "decimals": 18,
    "symbol": "TURTLE"
+  },
+  "tusd.biobot.near": {
+   "decimals": 6,
+   "symbol": "tUSD"
   },
   "tusdccreat.nearlytrade.near": {
    "decimals": 18,
