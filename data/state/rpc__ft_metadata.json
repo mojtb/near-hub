@@ -23858,6 +23858,10 @@
    "decimals": 6,
    "symbol": "USDC"
   },
+  "pol-0x3fbe9489ef07dbc99099e5a340e066138589bae3.omdep.near": {
+   "decimals": 12,
+   "symbol": "near-aUSDT0"
+  },
   "pol-0x7b12598e3616261df1c05ec28de0d2fb10c1f206.omdep.near": {
    "decimals": 18,
    "symbol": "COCA"
