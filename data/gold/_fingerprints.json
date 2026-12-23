@@ -11,12 +11,12 @@
  },
  "dim_date": {
   "columns": 7,
-  "hash": "0c608933faf859b0bc12b7ef30a04416",
-  "rows": 2345
+  "hash": "36b7b1f65e36472834776370330ba784",
+  "rows": 2346
  },
  "dim_entity": {
   "columns": 17,
-  "hash": "20dfc2717c69688b5b00dab66be95321",
+  "hash": "a0877b2facbaef0aa518a9024c1ede50",
   "rows": 72
  },
  "dim_event": {
@@ -26,7 +26,7 @@
  },
  "dim_protocol": {
   "columns": 10,
-  "hash": "7adb7ab14137cd1edd3a57da5528df7b",
+  "hash": "037352555e61dacf2f62d25864833c4e",
   "rows": 48
  },
  "dim_source": {
@@ -41,68 +41,68 @@
  },
  "dq_bigquery_reads": {
   "columns": 14,
-  "hash": "a904d2eabec61a74d0af115a2351c6c9",
-  "rows": 333
+  "hash": "c9537c2a5c9230039a6c56d779c47def",
+  "rows": 342
  },
  "dq_bigquery_tables": {
   "columns": 11,
-  "hash": "4ed151592a5922ad9b413470c2d0f970",
+  "hash": "38a5b1dccff87b68345dd9f1893e0acd",
   "rows": 20
  },
  "dq_freshness": {
   "columns": 10,
-  "hash": "c5cb020c870a293ee66bce5d0d4f8d88",
+  "hash": "bf43e984a619faec4813dfa3ad69cffd",
   "rows": 64
  },
  "dq_ingest_runs": {
   "columns": 6,
-  "hash": "1a271667bf582405fd10e7388c399185",
-  "rows": 3954
+  "hash": "c30fea893cea56041353517682846390",
+  "rows": 4039
  },
  "dq_provenance": {
   "columns": 10,
-  "hash": "93b2c500f0b308127cf63fda38fa0893",
-  "rows": 3914
+  "hash": "b6c48ca932bd10a3041bebe78ab38207",
+  "rows": 3991
  },
  "dq_reconciliation": {
   "columns": 13,
-  "hash": "e6b19e83863d7c2351b12a8d8dce7c44",
+  "hash": "60efb373514fd13d3963bbb444fe19cf",
   "rows": 124
  },
  "dq_revisions": {
   "columns": 9,
-  "hash": "46cd20b1e6a8e884b2d5b1a9470c3757",
-  "rows": 18136
+  "hash": "2106ca60cb1a9c2c02c176900951d0e2",
+  "rows": 18185
  },
  "fct_bigquery_action_daily": {
   "columns": 8,
-  "hash": "93d8458e44570c2e0d4fd0d4e6471eb0",
-  "rows": 3024
+  "hash": "19a852ea48d97870a204d047d1baf73a",
+  "rows": 3040
  },
  "fct_bigquery_caller_daily": {
   "columns": 11,
-  "hash": "7a73a32f5444bd20de367ecaa56072d3",
-  "rows": 13135
+  "hash": "e17c6517ea0c36ac210eb405d2534d2e",
+  "rows": 13185
  },
  "fct_bigquery_chain_daily": {
   "columns": 14,
-  "hash": "70bb91c1947b7696d4e6596e62e813f2",
-  "rows": 2345
+  "hash": "4cc148871fda51e5bfa890bc6b3f6378",
+  "rows": 2346
  },
  "fct_bigquery_circulating_supply_daily": {
   "columns": 8,
-  "hash": "02bb6867fca6675823d0ecd853e027e8",
-  "rows": 1449
+  "hash": "328cdf66902ba69f4b7e4c202a877dde",
+  "rows": 1450
  },
  "fct_bigquery_contract_daily": {
   "columns": 13,
-  "hash": "93f14bf77f35e592c824c5aa8b20cbb1",
-  "rows": 11241
+  "hash": "e3087c22723edb15fb192ecdc8b54a6d",
+  "rows": 11282
  },
  "fct_bigquery_receiver_daily": {
   "columns": 10,
-  "hash": "346bcdce3004478d75f64b7811fd1833",
-  "rows": 30063
+  "hash": "92e00da740d2d10a2f42c25a29505e38",
+  "rows": 30108
  },
  "fct_bigquery_signer_cohort_monthly": {
   "columns": 8,
@@ -111,47 +111,47 @@
  },
  "fct_bigquery_signer_daily": {
   "columns": 14,
-  "hash": "37b52f32ab2bbea8753d222ee1cf10ef",
-  "rows": 33969
+  "hash": "e52b984bb73c4af198efee1c22ef3692",
+  "rows": 34018
  },
  "fct_bigquery_staking_balance_daily": {
   "columns": 16,
-  "hash": "277a41e75ce16b3f2de7c1fd75ce05c5",
-  "rows": 1434
+  "hash": "7463f6521a8e9153b55acb9bbe5b1cd7",
+  "rows": 1435
  },
  "fct_catalog_projects": {
   "columns": 5,
-  "hash": "58e544cc68358c786dca539bf801c829",
-  "rows": 16867
+  "hash": "e77361882035e1835fc2f82b07e79068",
+  "rows": 17212
  },
  "fct_chain_daily": {
   "columns": 25,
-  "hash": "28e4f6154223548affc5f0c4f2a339bc",
-  "rows": 2345
+  "hash": "362c06175049da8e094d5a9c7350a034",
+  "rows": 2346
  },
  "fct_chain_signatures_daily": {
   "columns": 4,
-  "hash": "2810ae04ed6716255eecc3226303fc88",
-  "rows": 416
+  "hash": "76352c6a8adbf20af13453cc4688cad8",
+  "rows": 417
  },
  "fct_circulating_supply_daily": {
   "columns": 8,
-  "hash": "53fa24a25e5bb8a546b864d7953ed51e",
-  "rows": 2261
+  "hash": "b9ea19ed74361352a7b7a9884f1bc368",
+  "rows": 2262
  },
  "fct_contract_daily": {
   "columns": 7,
-  "hash": "675d5c3fb33f2c9023c2422916e95518",
-  "rows": 20379
+  "hash": "57dc217d2ad2124fc2e7b4a5e42cd0f6",
+  "rows": 20420
  },
  "fct_defi_tvl_daily": {
   "columns": 8,
-  "hash": "58a804876bbd8c1e4a5a7334b863626f",
-  "rows": 1950
+  "hash": "b54be6ec9fa7248269e21a668d5ad8eb",
+  "rows": 1951
  },
  "fct_deflation_scenarios": {
   "columns": 12,
-  "hash": "2f85dba574d324047be1137d88692991",
+  "hash": "7267898b66636c234ad9d501c5b4a51b",
   "rows": 8
  },
  "fct_dev_activity_weekly": {
@@ -191,8 +191,8 @@
  },
  "fct_etf_absorption_daily": {
   "columns": 10,
-  "hash": "91b781a26eca322cc6bce4644bb9fc1a",
-  "rows": 53
+  "hash": "6d622f0adf53f9f41426a6200628761b",
+  "rows": 54
  },
  "fct_etf_nrr_chain_daily": {
   "columns": 15,
@@ -201,13 +201,13 @@
  },
  "fct_etf_nrr_daily": {
   "columns": 26,
-  "hash": "e107ca46ba91e59ecad48c148d8c8b36",
-  "rows": 60
+  "hash": "0a9479a39e8c4daffbbf840ec1a79538",
+  "rows": 61
  },
  "fct_exchange_balance_daily": {
   "columns": 5,
-  "hash": "696434320d0c8ae0c35ce9a307017065",
-  "rows": 6297
+  "hash": "8de4a5e2791c5a12958e8a144a1bbe13",
+  "rows": 6306
  },
  "fct_governance_decisions": {
   "columns": 32,
@@ -216,68 +216,68 @@
  },
  "fct_governance_proposals": {
   "columns": 29,
-  "hash": "9ae18ac51d6b2e90d1579bf98d3f535b",
+  "hash": "b9329702be4e733b5fcfe6c95134f1b4",
   "rows": 31
  },
  "fct_governance_threads": {
   "columns": 9,
-  "hash": "6b2d06cde19b8942a7d76ef07c5d4acf",
-  "rows": 196
+  "hash": "8be3cb9db6c355e818736d86a10bf0fd",
+  "rows": 200
  },
  "fct_intents_1click_channel_daily": {
   "columns": 8,
-  "hash": "0dc4cb2435e8786520bcae9959627d5e",
-  "rows": 40577
+  "hash": "55e821125cb5371a84d637d25225380d",
+  "rows": 40747
  },
  "fct_intents_1click_daily": {
   "columns": 11,
-  "hash": "621df8d1e4b02cb44abb56200bc62a41",
-  "rows": 625
+  "hash": "e03352c07636adbeda02b0dc6cd65b06",
+  "rows": 626
  },
  "fct_intents_1click_fee_recipient_daily": {
   "columns": 5,
-  "hash": "97e896f5344fd8aac1d4e37b5806cfa1",
-  "rows": 1416
+  "hash": "98314c48915ceb5c22db59504ab84ed0",
+  "rows": 1418
  },
  "fct_intents_1click_pair_daily": {
   "columns": 11,
-  "hash": "38aa4dcf53d693e9a1102747ae89035e",
-  "rows": 203840
+  "hash": "c4b2d34ad74a24ee9a03b812a8eddac0",
+  "rows": 204413
  },
  "fct_intents_1click_route_daily": {
   "columns": 6,
-  "hash": "f1e62e525155b0f7f08de2a0586bc9b7",
-  "rows": 2204
+  "hash": "ef88b15d8829f75fe4f8579cf21b0928",
+  "rows": 2208
  },
  "fct_intents_1click_size_daily": {
   "columns": 5,
-  "hash": "25311c4b6f4a7857ae073e385b4c1a04",
-  "rows": 2891
+  "hash": "eeda484f77ca2b6cb584d26552a1d810",
+  "rows": 2896
  },
  "fct_intents_asset_daily": {
   "columns": 7,
-  "hash": "2b0595878a410a0414463efe2a885ae8",
-  "rows": 42553
+  "hash": "7607b802f91c6378af4dfadbf16ab348",
+  "rows": 42597
  },
  "fct_intents_chain_daily": {
   "columns": 4,
-  "hash": "7850ff6261eef59f353f21764c29cd89",
-  "rows": 11659
+  "hash": "7ef3a9fc30c09c9caea22ff00b01697b",
+  "rows": 11676
  },
  "fct_intents_channel_economics_monthly": {
   "columns": 12,
-  "hash": "c40aac1574016d2a213bc446f709a31e",
-  "rows": 2880
+  "hash": "eaec8a79517d803778f8af8211722392",
+  "rows": 2884
  },
  "fct_intents_concentration_monthly": {
   "columns": 11,
-  "hash": "78e0818a653230884454134c15760e49",
+  "hash": "20923de602fa105259f47a56fac107d6",
   "rows": 90
  },
  "fct_intents_daily": {
   "columns": 14,
-  "hash": "1c74bf1bda1b947905afc5b02dac47ed",
-  "rows": 742
+  "hash": "b674d9d93c7cdf3e80d15493e97f2ff1",
+  "rows": 743
  },
  "fct_intents_dashboard_readings": {
   "columns": 5,
@@ -296,53 +296,53 @@
  },
  "fct_intents_unit_economics_monthly": {
   "columns": 14,
-  "hash": "c332190b5bc1fc0e92a29ebf05483a38",
+  "hash": "2e8e8479aa1f0881cc0a87dd889358da",
   "rows": 25
  },
  "fct_lst_snapshot": {
   "columns": 7,
-  "hash": "2cff082b476c2fc2ec44cf29c1882a30",
-  "rows": 2022
+  "hash": "342346a9e78c653dbcb07cae5224267f",
+  "rows": 2025
  },
  "fct_market_daily": {
   "columns": 6,
-  "hash": "7ad404a2af9628db57238782e9064f47",
-  "rows": 2345
+  "hash": "472dfde5c92880d795602035222d4214",
+  "rows": 2346
  },
  "fct_mpc_operators": {
   "columns": 3,
-  "hash": "16ee1c60a519593b1aab18f8f83f9a0b",
-  "rows": 781
+  "hash": "b195b6dc2b68384a1e7cce2bf6799d4b",
+  "rows": 797
  },
  "fct_mpc_participants": {
   "columns": 4,
-  "hash": "422c1eec04ea4ec8068a159036fc016e",
-  "rows": 7324
+  "hash": "6d7e01edb95ca817a4ed6ff05cb98316",
+  "rows": 7340
  },
  "fct_mpc_state": {
   "columns": 6,
-  "hash": "2e754a5c5a13193bd5110ac7037f18e8",
-  "rows": 725
+  "hash": "31d64d469dd25aaa64b415dec222f16d",
+  "rows": 726
  },
  "fct_net_dilution_daily": {
   "columns": 14,
-  "hash": "51ae2244cf3778cdd2b0d20bdac76dfd",
-  "rows": 2316
+  "hash": "aa1066bed275d0639722854a91ced05b",
+  "rows": 2317
  },
  "fct_peer_app_fees_snapshot": {
   "columns": 15,
-  "hash": "a7a5c4249428d13387589ea2aa468bb5",
-  "rows": 71058
+  "hash": "8c82e91ae402d74cc55d04cc7752ba60",
+  "rows": 72593
  },
  "fct_peer_chain_fees_snapshot": {
   "columns": 15,
-  "hash": "7e6585eaea27bb990bd566624a248ade",
-  "rows": 344
+  "hash": "cdd09cea98f229028a105233fec331bd",
+  "rows": 351
  },
  "fct_peer_daily": {
   "columns": 15,
-  "hash": "67abbd68c82cee760bc4dfdac684cd60",
-  "rows": 15457
+  "hash": "fd8378efa9b1c6c11b2b777ca96937bd",
+  "rows": 15464
  },
  "fct_peer_supply_readings": {
   "columns": 8,
@@ -351,18 +351,18 @@
  },
  "fct_protocol_config": {
   "columns": 13,
-  "hash": "b13d6a9fa3ec6d79ba4fed1d081b0d7e",
-  "rows": 50
+  "hash": "fa39c833dcb182492b27522712ef5007",
+  "rows": 51
  },
  "fct_protocol_fees_snapshot": {
   "columns": 10,
-  "hash": "5d2e31028c273f9b93a6636e3b693875",
-  "rows": 1460
+  "hash": "0146f873ac617cea89de8146d5e2dfc1",
+  "rows": 1492
  },
  "fct_protocol_tvl_daily": {
   "columns": 6,
-  "hash": "71d41df8dcc5ca8de3359d660341d405",
-  "rows": 18914
+  "hash": "c8b56ca2a5573adf042a89db71d34274",
+  "rows": 18930
  },
  "fct_receiver_sample_daily": {
   "columns": 14,
@@ -371,127 +371,127 @@
  },
  "fct_repo_snapshot": {
   "columns": 9,
-  "hash": "057ae6d0fa75fd0367d5ea414dec8c53",
-  "rows": 882
+  "hash": "437c14d877eebb72e425025ae27cfc8e",
+  "rows": 900
  },
  "fct_revenue_capture": {
   "columns": 4,
-  "hash": "56bb48a91a56e2c0e330ebf725ea1b4b",
-  "rows": 588
+  "hash": "1fdf525ee6ece85dbf4ec1138cedc026",
+  "rows": 600
  },
  "fct_revenue_inflows_daily": {
   "columns": 5,
-  "hash": "a939fa3b453df7187f5db608bd4bc66e",
-  "rows": 591
+  "hash": "9fcae1c632f825ee7ad53049e7097b21",
+  "rows": 593
  },
  "fct_revenue_page_emissions": {
   "columns": 4,
-  "hash": "8c82fb854100303c431f1c88355d6895",
-  "rows": 355
+  "hash": "982cb47b36cb0d04d1f5df60dd8293d2",
+  "rows": 356
  },
  "fct_revenue_page_monthly": {
   "columns": 3,
-  "hash": "3085527cc60d469e4f9c55fa005fcecb",
+  "hash": "d68fdf75a51eab1d38e94ff1e4d96e56",
   "rows": 17
  },
  "fct_stablecoin_assets": {
   "columns": 6,
-  "hash": "be0ecfcafb1696feadfef7bbf6fda123",
-  "rows": 20207
+  "hash": "ea83dce3dd92f2d36af854347d794fb8",
+  "rows": 20649
  },
  "fct_supply_daily": {
   "columns": 8,
-  "hash": "8958927b18e61b01892b0e70a72556ea",
-  "rows": 2345
+  "hash": "d59ffc6d646860f933099eef81e27034",
+  "rows": 2346
  },
  "fct_swap_services_daily": {
   "columns": 8,
-  "hash": "a6715a567f6a9603222d3dc0893a6fab",
-  "rows": 7311
+  "hash": "80fbb21b05a70a6616ef6921aad4e9e8",
+  "rows": 7318
  },
  "fct_thesis_scorecard": {
   "columns": 8,
-  "hash": "327ebe6e1ad7a6fdfb6d0e98572b50f6",
+  "hash": "5646719b270d33fd2a27738f809f6938",
   "rows": 24
  },
  "fct_thesis_scorecard_daily": {
   "columns": 7,
-  "hash": "4000d6938e4ae07008853ad7e214ceef",
-  "rows": 13699
+  "hash": "3c7a72ee1084693dd8a4fa0f2e03d25a",
+  "rows": 13718
  },
  "fct_token_holders": {
   "columns": 10,
-  "hash": "55a129fc1925cfb3bb8806c799821d06",
-  "rows": 54300
+  "hash": "a574bbeff7cb4f7f080ea8167a53f383",
+  "rows": 55500
  },
  "fct_token_price_daily": {
   "columns": 6,
-  "hash": "a78f4f7369e1f74cd8115c5b2165f862",
-  "rows": 4877
+  "hash": "f894aff45f3fb1dab2b1332ef48447ce",
+  "rows": 4885
  },
  "fct_token_prices": {
   "columns": 11,
-  "hash": "e38d13c05df83a16a416a2b1099462db",
-  "rows": 255475
+  "hash": "69d8f1430ed6c3b241f7fd9c5466f6af",
+  "rows": 260976
  },
  "fct_usage_lead_correlations": {
   "columns": 9,
-  "hash": "b03d09f2bda3f73b2c82e19f771498d4",
+  "hash": "7e5f719aaa08057e1753c8c94ff4508d",
   "rows": 224
  },
  "fct_usage_quality_daily": {
   "columns": 13,
-  "hash": "919a539d76d3b2c876d2ae0c70e2c0d5",
-  "rows": 621
+  "hash": "6b02cfbef9dd4ed6d4a600357d099e83",
+  "rows": 622
  },
  "fct_validator_epoch": {
   "columns": 14,
-  "hash": "df28e39aa97f4eb08347f8b4d558926d",
-  "rows": 262392
+  "hash": "9447d00a04fc0e69fec3ad5ac07462fb",
+  "rows": 262708
  },
  "fct_validator_summary": {
   "columns": 13,
-  "hash": "84ae6f28bdcfea22dec7a8cec96c5116",
-  "rows": 766
+  "hash": "e83b31ee1bfebf13aec19a3690b38172",
+  "rows": 767
  },
  "fct_valuation_multiples_daily": {
   "columns": 13,
-  "hash": "b1b61c90824fcb74016d1495b2fd0fbb",
-  "rows": 44906
+  "hash": "2ca5b02d648e7b1296db4d73a099e9f9",
+  "rows": 44935
  },
  "fct_venear_snapshot": {
   "columns": 4,
-  "hash": "a74ef54fb00ac429d7bac8208d839480",
-  "rows": 438
+  "hash": "d61acf67bf804a5deaec739dc4872403",
+  "rows": 439
  },
  "fct_wallet_balance_daily": {
   "columns": 4,
-  "hash": "e09f71a7de1772a4384a2305b8eeab6e",
-  "rows": 5228
+  "hash": "49c036c78da6512c5abd522e7531570c",
+  "rows": 5234
  },
  "fct_wallet_counterparties": {
   "columns": 9,
-  "hash": "db3eebebdd876728995ce36f3d903c34",
+  "hash": "bc2fdb0e1adcfcb45383f25b82c0bdc7",
   "rows": 181
  },
  "fct_wallet_flows_daily": {
   "columns": 9,
-  "hash": "ebc9c01e5f3aa28fcfb4dedf590c09d6",
-  "rows": 3377
+  "hash": "0610b3c89802a3658b74b855cd7b544c",
+  "rows": 3380
  },
  "fct_wallet_holdings": {
   "columns": 11,
-  "hash": "446bc4f981e23ffc9f1827f241e21863",
-  "rows": 432920
+  "hash": "bdf7d5ba8b52832b68ff4f21b0f286f6",
+  "rows": 442106
  },
  "fct_wallet_transfers": {
   "columns": 25,
-  "hash": "2399073d17589f425fc1a1122013d7fa",
-  "rows": 14052
+  "hash": "aa4b647e98b666758edc8359a1027b63",
+  "rows": 14091
  },
  "fct_yield_pools": {
   "columns": 6,
-  "hash": "e31bf5af5441a639f76ea07d09e2a55b",
-  "rows": 453
+  "hash": "a8b2f40b432ec6a7929cc51fce7be01d",
+  "rows": 462
  }
 }
