@@ -245,6 +245,10 @@
    "decimals": 18,
    "symbol": "20000"
   },
+  "2027-2.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "2027"
+  },
   "2027.nearlytrade.near": {
    "decimals": 18,
    "symbol": "2027"
@@ -3406,6 +3410,10 @@
   "bibot.biobot.near": {
    "decimals": 18,
    "symbol": "BIBOT"
+  },
+  "bibot2.biobot.near": {
+   "decimals": 18,
+   "symbol": "BIBOT2"
   },
   "bidenpow.token0.near": {
    "decimals": 18,
