@@ -4123,3 +4123,88 @@ snapshot_date,dataset,status,detail,files,seconds
 2026-12-24,rpc/status,ok,"",1,0.1
 2026-12-24,rpc/validators_current,ok,"",1,0.2
 2026-12-24,rpc/validators_epoch,failed,"HTTP 402 from https://archival-rpc.mainnet.fastnear.com: {""error"":""archival_requires_paid_plan"",""message"":""Archival access requires a paid plan or purchased reserve credits. Please visit https://dashboard.fastnear.com",0,1.4
+2026-12-25,bigquery/actions_daily,ok,"",1,1.8
+2026-12-25,bigquery/blocks_daily,ok,"",1,1.5
+2026-12-25,bigquery/callers_daily,ok,"",1,1.0
+2026-12-25,bigquery/circulating_supply,ok,"",1,1.0
+2026-12-25,bigquery/partitions,ok,"",2,4.9
+2026-12-25,bigquery/signer_cohorts,partial,"signer_cohorts: would read 156.3 GB, over the limit of 150 GB a query; not run",0,0.3
+2026-12-25,bigquery/signers_daily,ok,"",1,1.5
+2026-12-25,bigquery/staking_balances_daily,ok,"",1,0.9
+2026-12-25,bigquery/tables,ok,"",1,1.7
+2026-12-25,bigquery/transactions_daily,ok,"",1,4.1
+2026-12-25,coinbase/candles,ok,"",1,0.2
+2026-12-25,coinmetrics/asset_metrics,ok,"",7,39.1
+2026-12-25,coinmetrics/token_price,ok,"",5,32.6
+2026-12-25,defillama/chain_dex_volume,ok,"",7,3.8
+2026-12-25,defillama/chain_fees,ok,"",14,10.5
+2026-12-25,defillama/chain_gas_fees,ok,"",7,3.2
+2026-12-25,defillama/chain_tvl,ok,"",7,3.0
+2026-12-25,defillama/intents_fees,ok,"",2,0.5
+2026-12-25,defillama/intents_volume,ok,"",1,0.5
+2026-12-25,defillama/peer_price,ok,"",7,3.2
+2026-12-25,defillama/protocols,ok,"",26,30.5
+2026-12-25,defillama/stablecoin_assets,ok,"",1,0.4
+2026-12-25,defillama/stablecoin_chain,ok,"",7,3.1
+2026-12-25,defillama/swap_service_volume,ok,"",6,5.3
+2026-12-25,defillama/token_price,ok,"",3,1.5
+2026-12-25,defillama/yield_pools,ok,"",1,0.5
+2026-12-25,dune/query_results,skipped,needs DUNE_API_KEY,,0.0
+2026-12-25,fastnear/account_full,ok,"",15,2.9
+2026-12-25,fastnear/ft_top_holders,ok,"",12,1.8
+2026-12-25,fastnear/transfers,ok,"",6,1.5
+2026-12-25,fastnear/tx_counts,ok,"",1,17.0
+2026-12-25,github/commit_activity,ok,"",18,33.5
+2026-12-25,github/commits_weekly,ok,"",18,152.3
+2026-12-25,github/repos,ok,"",18,13.0
+2026-12-25,gov/topics,ok,"",4,6.2
+2026-12-25,intents_explorer/daily_tally,ok,"",3,437.9
+2026-12-25,nearblocks/address_stats,ok,"",1,37.8
+2026-12-25,nearblocks/block_stats,ok,"",1,6.0
+2026-12-25,nearblocks/blocks_24h,ok,"",1,6.0
+2026-12-25,nearblocks/charts_v1,partial,"all: HTTP 410 from https://api.nearblocks.io/v1/charts: {""data"":null,""errors"":[{""message"":""API v1 was retired on 2026-11-22. Use /v3; see /api-docs/migration.""}]}",0,5.7
+2026-12-25,nearblocks/contract_txns,ok,"",54,450.3
+2026-12-25,nearblocks/ft_transfer_stats,ok,"",12,134.9
+2026-12-25,nearblocks/intents_accounts,ok,"",1,6.0
+2026-12-25,nearblocks/intents_chains,ok,"",1,6.0
+2026-12-25,nearblocks/intents_swaps,ok,"",1,6.0
+2026-12-25,nearblocks/intents_tokens,ok,"",1,6.0
+2026-12-25,nearblocks/intents_totals,ok,"",1,6.1
+2026-12-25,nearblocks/intents_volume,ok,"",1,5.9
+2026-12-25,nearblocks/intents_volume_by_asset,ok,"",1,6.2
+2026-12-25,nearblocks/intents_volume_by_chain,ok,"",1,38.9
+2026-12-25,nearblocks/mpc_operators,ok,"",1,6.1
+2026-12-25,nearblocks/price_stats,ok,"",1,6.0
+2026-12-25,nearblocks/signatures_24h,ok,"",1,5.8
+2026-12-25,nearblocks/signer_stats,ok,"",1,6.0
+2026-12-25,nearblocks/signer_totals,ok,"",1,6.0
+2026-12-25,nearblocks/stats,ok,"",1,0.2
+2026-12-25,nearblocks/stats_v1,ok,"",1,5.9
+2026-12-25,nearblocks/tvl_stats,ok,"",1,6.1
+2026-12-25,nearblocks/txn_stats,ok,"",1,6.0
+2026-12-25,nearblocks/txns_24h,ok,"",1,6.0
+2026-12-25,nearblocks/validators,ok,"",1,54.2
+2026-12-25,nearblocks/validators_info,ok,"",1,6.0
+2026-12-25,nearblocks/wallet_balance,ok,"",6,35.9
+2026-12-25,nearcatalog/projects,ok,"",1,1.7
+2026-12-25,neardata/receiver_sample,partial,"2026-12-24: no block heights known yet, run rpc/block_day first; 2026-12-23: no block heights known yet, run rpc/block_day first; 2026-12-22: no block heights known yet, run rpc/block_day first",0,0.0
+2026-12-25,neardata/receiver_sample_backfill,ok,"",0,0.0
+2026-12-25,nrr_fund/figures,ok,"",1,0.2
+2026-12-25,oneclick/tokens,ok,"",1,0.3
+2026-12-25,revenue_page/page,ok,"",2,1.0
+2026-12-25,rhea/token_prices,ok,"",1,2.1
+2026-12-25,rhea/top_pools,ok,"",1,2.0
+2026-12-25,rpc/accounts,ok,"",1,10.7
+2026-12-25,rpc/block_day,failed,"HTTP 402 from https://archival-rpc.mainnet.fastnear.com: {""error"":""archival_requires_paid_plan"",""message"":""Archival access requires a paid plan or purchased reserve credits. Please visit https://dashboard.fastnear.com",0,1.5
+2026-12-25,rpc/contract_views,ok,"",17,2.5
+2026-12-25,rpc/contract_views_history,ok,"",0,0.1
+2026-12-25,rpc/ft_metadata,ok,"",1,2.2
+2026-12-25,rpc/gas_price,ok,"",1,0.2
+2026-12-25,rpc/hos_proposals,ok,"",1,1.5
+2026-12-25,rpc/intents_pool_history,partial,2026-12-24: no block height known yet for 2026-12-25,0,0.1
+2026-12-25,rpc/lockups,failed,"HTTP 402 from https://archival-rpc.mainnet.fastnear.com: {""error"":""archival_requires_paid_plan"",""message"":""Archival access requires a paid plan or purchased reserve credits. Please visit https://dashboard.fastnear.com",0,61.1
+2026-12-25,rpc/nrr_pool_daily,partial,2026-12-22: no block height known yet; 2026-12-23: no block height known yet; 2026-12-24: no block height known yet; 2026-12-25: no block height known yet,0,0.0
+2026-12-25,rpc/protocol_config,ok,"",1,0.1
+2026-12-25,rpc/status,ok,"",1,0.2
+2026-12-25,rpc/validators_current,ok,"",1,1.1
+2026-12-25,rpc/validators_epoch,failed,"HTTP 402 from https://archival-rpc.mainnet.fastnear.com: {""error"":""archival_requires_paid_plan"",""message"":""Archival access requires a paid plan or purchased reserve credits. Please visit https://dashboard.fastnear.com",0,1.4
