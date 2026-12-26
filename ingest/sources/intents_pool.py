@@ -32,7 +32,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from ..http import HttpError
 from ..pipeline import Context, Skip, dataset, log
 from ..settings import BRONZE, read_registry
-from .rpc import ARCHIVAL, VIEW_ABSENT, VIEW_FAILED, _view_params
+from .rpc import PAST_NOTE, RPC, VIEW_ABSENT, VIEW_FAILED, _cause, _past, _view_params
 
 SOURCE = "rpc"
 DATASET = "intents_pool_history"
@@ -139,13 +139,13 @@ def _ask(ctx: Context, contract: str, method: str, args: Dict[str, Any], height:
     """
     request = {"jsonrpc": "2.0", "id": "1", "method": "query", "params": _view_params(contract, method, args, height)}
     time.sleep(POOL_PAUSE_SECONDS)
-    reply = ctx.http.post(ARCHIVAL, request, ok=(200, 422), headers=CLIENT, retries=POOL_TRIES_PER_CALL).json()
+    reply = _past(ctx, request, headers=CLIENT, retries=POOL_TRIES_PER_CALL)
     result = reply.get("result") or {}
     if "result" in result:
         return json.loads(bytes(result["result"]).decode() or "null"), None
     if result.get("error"):
         return None, VIEW_FAILED
-    cause = ((reply.get("error") or {}).get("cause") or {}).get("name")
+    cause = _cause(reply)
     if cause in VIEW_ABSENT or cause == VIEW_FAILED:
         return None, cause
     raise RuntimeError(f"{contract}.{method} at block {height}: {cause or 'no result and no cause'}")
@@ -240,8 +240,8 @@ def intents_pool_history(ctx: Context) -> None:
         balances = [b for b in kept if b["asset_id"] not in {n["asset_id"] for n in balances}] + balances
         ctx.bronze.save_json(SOURCE, DATASET, day, {"closes_day": day, "block_day": block_day, "block_height": heights[block_day],
                                                     "account_id": POOL, "balances": balances},
-                             url=ARCHIVAL, method="POST", rows=len(balances), params={"block_id": heights[block_day], "account_id": POOL},
-                             note=NOTE)
+                             url=RPC, method="POST", rows=len(balances), params={"block_id": heights[block_day], "account_id": POOL},
+                             note=f"{NOTE}; {PAST_NOTE}")
         ctx.bronze.flush()
         read += 1
     left = sum(1 for day in todo if to_ask(day))

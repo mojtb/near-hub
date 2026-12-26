@@ -1,6 +1,10 @@
 """NEAR RPC, the on-chain source of truth: protocol config, validators, contract state,
-one block per UTC day from the archival node (supply, gas price, epoch, protocol version),
-and each held token's own metadata.
+one block per UTC day (supply, gas price, epoch, protocol version), and each held token's own metadata.
+
+A past block is asked of the regular host first. What that host no longer holds comes from Neardata if it is a block's
+header, and from the archival host if it is the state at that block. From 2026-12-22 the archival host answers a free
+plan's key with HTTP 402 (archival_requires_paid_plan), and with no key it turns calls away with HTTP 429 after about a
+dozen. So a night's own reads must not need it: what it refuses waits for a later run, and the rest of the night goes on.
 
 `validators` responses are trimmed: per-shard arrays and public keys are dropped, which takes
 an epoch from about 400 KB to about 100 KB. Contract view results arrive as a byte array and
@@ -24,6 +28,13 @@ from ._common import fetch
 SOURCE = "rpc"
 RPC = "https://free.rpc.fastnear.com"
 ARCHIVAL = "https://archival-rpc.mainnet.fastnear.com"
+ARCHIVAL_TRIES = 2  # one wait: a host that turns calls away for minutes must not hold every job that asks it
+# The regular host held state 19 hours back on 2026-12-26 and not 20, and which hour that is moves with the epochs.
+# It says UNKNOWN_BLOCK both for a block it has dropped and for a height at which the chain made no block.
+NOT_HELD = ("UNKNOWN_BLOCK", "GARBAGE_COLLECTED_BLOCK")
+SKIPPED_HEIGHTS = 5  # as many heights in a row without a block mean the host has dropped them, not that the chain made none
+HEADER_NOTE = "asked of this host, and of mainnet.neardata.xyz for a block it no longer holds"
+PAST_NOTE = f"asked of this host, and of {ARCHIVAL.split('/')[2]} for a block it no longer holds"
 GENESIS_HEIGHT = 9820210
 DAILY_FROM = date(2025, 1, 1)
 MONTHLY_FROM = date(2020, 8, 1)
@@ -32,7 +43,7 @@ NS_PER_S = 10**9
 BLOCK_DAYS_PER_RUN = 400  # keyless archival calls are slow, so a long backfill spreads over several runs
 RECENT_DAYS = 14
 VALIDATOR_EPOCHS_PER_RUN = 40
-VALIDATOR_ASKS_PER_EPOCH = 24  # the archival host's nodes do not all hold the same epochs, so one refusal settles nothing
+VALIDATOR_ASKS_PER_EPOCH = 24  # a host's nodes do not all hold the same epochs, so one refusal settles nothing
 EPOCH_LENGTH_BLOCKS = 43200  # the protocol config's epoch_length; an epoch read with fewer blocks counted is still in progress
 FT_METADATA_CALLS_PER_RUN = 2000  # about 5 minutes at the keyed pace, and about 8,000 tokens take 4 nights
 FT_METADATA_MINUTES_PER_RUN = 40  # a node that rate-limits every call must not stretch the night past the job's timeout
@@ -107,6 +118,25 @@ def _result(ctx: Context, url: str, method: str, params: Any, fresh_connection: 
     return payload.get("result")
 
 
+def _reply(ctx: Context, url: str, request: Dict[str, Any], headers: Optional[Dict[str, str]] = None, **options: Any) -> Dict[str, Any]:
+    """The whole reply to one call. The key goes to the regular host only: the archival host refuses a free plan's key."""
+    if url == ARCHIVAL:
+        options.setdefault("retries", ARCHIVAL_TRIES)
+    else:
+        headers = headers or _headers()
+    return ctx.http.post(url, request, ok=(200, 422), headers=headers, **options).json()
+
+
+def _cause(reply: Dict[str, Any]) -> Optional[str]:
+    return ((reply.get("error") or {}).get("cause") or {}).get("name")
+
+
+def _past(ctx: Context, request: Dict[str, Any], headers: Optional[Dict[str, str]] = None, **options: Any) -> Dict[str, Any]:
+    """The whole reply to a call about a past block, from the regular host or, if it does not hold the block, the archival one."""
+    reply = _reply(ctx, RPC, request, headers, **options)
+    return _reply(ctx, ARCHIVAL, request, headers, **options) if _cause(reply) in NOT_HELD else reply
+
+
 def _trim_validators(result: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "epoch_height": result.get("epoch_height"),
@@ -138,7 +168,14 @@ def validators_current(ctx: Context) -> None:
     result = _result(ctx, RPC, "validators", [None])
     if result is None:
         raise Skip("validators returned an RPC error")
-    ctx.bronze.save_json(SOURCE, "validators_current", "latest", _trim_validators(result), url=RPC, method="POST",
+    # The epoch's id is on its first block, which the regular host still holds now. validators_epoch needs the id on a
+    # later night, to read the epoch whole.
+    epoch_id = None
+    try:
+        epoch_id = _existing_header(ctx, result["epoch_start_height"])["epoch_id"]
+    except (KeyError, RuntimeError) as e:  # the read itself is good without it
+        ctx.warn(f"no epoch id: {e}")
+    ctx.bronze.save_json(SOURCE, "validators_current", "latest", {"epoch_id": epoch_id, **_trim_validators(result)}, url=RPC, method="POST",
                          params={"body": body("validators", [None])}, rows=len(result.get("current_validators", [])),
                          note="trimmed: per-shard arrays and public keys dropped")
 
@@ -154,7 +191,8 @@ def _view(ctx: Context, contract: str, method: str, args: Dict[str, Any], block_
     """Call a contract view and decode its result. Returns None if the method does not exist or fails."""
     params = _view_params(contract, method, args, block_id)
     try:
-        result = _result(ctx, ARCHIVAL if block_id else RPC, "query", params)
+        request = body("query", params)
+        result = (_past(ctx, request) if block_id else _reply(ctx, RPC, request)).get("result")
     except HttpError as e:
         ctx.warn(f"{contract}.{method}: {e}")
         return None
@@ -208,17 +246,28 @@ def accounts(ctx: Context) -> None:
                          note="assembled: one view_account call per registry account")
 
 
+def _held_header(ctx: Context, height: int) -> Optional[Dict[str, Any]]:
+    return (_reply(ctx, RPC, body("block", {"block_id": height})).get("result") or {}).get("header")
+
+
+def _neardata_header(ctx: Context, height: int) -> Optional[Dict[str, Any]]:
+    """The same header from Neardata, which keeps every block. It answers null for a height at which the chain made none."""
+    from .neardata import BASE, _get  # not at the top: importing it registers its datasets, and they need block_day to run first
+    block = _get(ctx, f"{BASE}/{height}/headers").json()
+    return block["block"]["header"] if block else None
+
+
 def _header(ctx: Context, height: int) -> Optional[Dict[str, Any]]:
-    result = _result(ctx, ARCHIVAL, "block", {"block_id": height})
-    return result["header"] if result else None
+    return _held_header(ctx, height) or _neardata_header(ctx, height)
 
 
 def _existing_header(ctx: Context, height: int, limit: int = 30) -> Dict[str, Any]:
-    """Some heights have no block, so walk forward to the next one that exists."""
-    for offset in range(limit):
-        header = _header(ctx, height + offset)
-        if header:
-            return header
+    """Some heights have no block, so walk forward to the next one that exists, on the regular host and then on Neardata."""
+    for read, tries in ((_held_header, SKIPPED_HEIGHTS), (_neardata_header, limit)):
+        for offset in range(tries):
+            header = read(ctx, height + offset)
+            if header:
+                return header
     raise RuntimeError(f"no block found within {limit} heights after {height}")
 
 
@@ -267,23 +316,21 @@ def block_day(ctx: Context) -> None:
     missing = [d for d in _days_wanted(today) if d.isoformat() not in known]
     if not missing:
         return
-    # Recent days come first because the block sampler needs them; older days follow, a batch per run.
-    recent = [d for d in missing if d >= today - timedelta(days=RECENT_DAYS)]
+    # Recent days come first, the newest before the rest: the night's other reads need today's block, and the regular
+    # host no longer holds the older ones. Days further back follow, a batch per run.
+    recent = [d for d in reversed(missing) if d >= today - timedelta(days=RECENT_DAYS)]
     older = [d for d in missing if d < today - timedelta(days=RECENT_DAYS)][:BLOCK_DAYS_PER_RUN]
-    tip = _result(ctx, ARCHIVAL, "block", {"finality": "final"})["header"]
+    tip = _reply(ctx, RPC, body("block", {"finality": "final"}))["result"]["header"]
     rows: List[Dict[str, Any]] = []
     flush_key = None
     try:
         for batch in (recent, older):
-            if not batch:
-                continue
-            earlier = [h for d, h in known.items() if d < batch[0].isoformat()]
-            lo = _existing_header(ctx, max(earlier) if earlier else GENESIS_HEIGHT)
             for i, day in enumerate(batch):
-                target = int(datetime(day.year, day.month, day.day, tzinfo=timezone.utc).timestamp()) * NS_PER_S
-                # Each batch is ascending, so each find is a good lower bound for the next day.
-                header = _block_at(ctx, target, lo, tip)
-                lo = header
+                try:
+                    header = _block_at(ctx, _day_start_ns(day), _known_before(ctx, known, day), tip)
+                except HttpError as e:
+                    ctx.warn(f"{day}: {e}; stopped, the days still to read wait for a later run")
+                    return
                 known[day.isoformat()] = header["height"]
                 rows.append({"day": day.isoformat(), "height": header["height"], "hash": header["hash"],
                              "timestamp": header["timestamp"], "total_supply": header["total_supply"],
@@ -296,12 +343,25 @@ def block_day(ctx: Context) -> None:
         _flush_block_days(ctx, rows, known, flush_key)
 
 
+def _day_start_ns(day: date) -> int:
+    return int(datetime(day.year, day.month, day.day, tzinfo=timezone.utc).timestamp()) * NS_PER_S
+
+
+def _known_before(ctx: Context, known: Dict[str, int], day: date) -> Dict[str, Any]:
+    """The nearest block already found before a day, as the lower end of a search. It opened its own day, so its time is
+    known to within the tolerance and needs no call."""
+    earlier = max((d for d in known if d < day.isoformat()), default=None)
+    if earlier is None:
+        return _existing_header(ctx, GENESIS_HEIGHT)
+    return {"height": known[earlier], "timestamp": _day_start_ns(date.fromisoformat(earlier))}
+
+
 def _flush_block_days(ctx: Context, rows: List[Dict[str, Any]], known: Dict[str, int], key: Optional[str]) -> Optional[str]:
     if not rows:
         return key
     key = key or f"from_{rows[0]['day']}"
-    ctx.bronze.save_json(SOURCE, "block_day", key, rows, url=ARCHIVAL, method="POST", rows=len(rows),
-                         note="assembled: header fields of one block per UTC day, within 120 s after 00:00")
+    ctx.bronze.save_json(SOURCE, "block_day", key, rows, url=RPC, method="POST", rows=len(rows),
+                         note=f"assembled: header fields of one block per UTC day, within 120 s after 00:00; {HEADER_NOTE}")
     ctx.bronze.flush()
     ctx.save_state("rpc__block_day", known)
     return key
@@ -313,14 +373,14 @@ def _view_at(ctx: Context, contract: str, method: str, args: Dict[str, Any], hei
     A contract that did not exist yet, or a call that ran and failed, is an answer and is kept as `error`. Anything
     else (a node without that block, a timeout) raises, so the day is not saved and is read again on a later run.
     """
-    reply = ctx.http.post(ARCHIVAL, body("query", _view_params(contract, method, args, height)), ok=(200, 422), headers=_headers()).json()
+    reply = _past(ctx, body("query", _view_params(contract, method, args, height)))
     read = {"contract": contract, "method": method, "args": args}
     result = reply.get("result") or {}
     if "result" in result:
         return {**read, "result": json.loads(bytes(result["result"]).decode() or "null")}
     if result.get("error"):
         return {**read, "result": None, "error": VIEW_FAILED, "detail": str(result["error"])[:200]}
-    cause = ((reply.get("error") or {}).get("cause") or {}).get("name")
+    cause = _cause(reply)
     if cause in VIEW_ABSENT or cause == VIEW_FAILED:
         return {**read, "result": None, "error": cause}
     raise RuntimeError(f"{contract}.{method} at block {height}: {cause or 'no result and no cause'}")
@@ -364,8 +424,8 @@ def contract_views_history(ctx: Context) -> None:
         for contract in {v["contract"] for v in views if v.get("error") in VIEW_ABSENT}:
             absent.setdefault(contract, []).append(day)
         ctx.bronze.save_json(SOURCE, "contract_views_history", day, {"day": day, "block_height": heights[day], "views": views},
-                             url=ARCHIVAL, method="POST", params={"block_id": heights[day], "views": len(views)}, rows=len(views),
-                             note="assembled: contract views replayed at the first block of this UTC day; result bytes decoded to JSON")
+                             url=RPC, method="POST", params={"block_id": heights[day], "views": len(views)}, rows=len(views),
+                             note=f"assembled: contract views replayed at the first block of this UTC day; result bytes decoded to JSON; {PAST_NOTE}")
         ctx.bronze.flush()
 
 
@@ -378,23 +438,26 @@ def _nightly_epochs_to_read_again(ctx: Context, skip: set) -> List[Tuple[str, st
     """Epochs the nightly read caught in progress, as (epoch_id, day), newest first.
 
     `validators_current` reads whichever epoch is running, so its block, chunk and endorsement counts stop where the
-    read happened. Once a later night shows a newer epoch, the earlier one has ended and can be read whole by its id,
-    which the first block of the epoch carries. An epoch already read whole has an `epoch_<height>` file.
+    read happened. Once a later night shows a newer epoch, the earlier one has ended and can be read whole by its id.
+    The nightly read keeps the id since 2026-12-26; for an earlier one it is read off the epoch's first block. An epoch already read whole has an `epoch_<height>` file.
     """
-    seen: Dict[int, Tuple[int, str]] = {}
+    seen: Dict[int, Tuple[int, str, Optional[str]]] = {}
     for path in sorted(BRONZE.glob("rpc/validators_current/dt=*/*.json.gz")):
         doc = json.loads(gzip.decompress(path.read_bytes()))
         if doc.get("epoch_height") and doc.get("epoch_start_height"):
-            seen.setdefault(int(doc["epoch_height"]), (int(doc["epoch_start_height"]), path.parent.name[len("dt="):]))
+            seen.setdefault(int(doc["epoch_height"]), (int(doc["epoch_start_height"]), path.parent.name[len("dt="):], doc.get("epoch_id")))
     have = {path.name.split(".")[0][len("epoch_"):] for path in BRONZE.glob("rpc/validators_epoch/dt=*/epoch_*.json.gz")}
     newest = max(seen, default=None)
     found = []
     for height in sorted(seen, reverse=True)[:VALIDATOR_EPOCHS_PER_RUN + 1]:
         if height == newest or str(height) in have:
             continue
-        start_height, day = seen[height]
-        block = _result(ctx, ARCHIVAL, "block", {"block_id": start_height})
-        epoch_id = ((block or {}).get("header") or {}).get("epoch_id")
+        start_height, day, epoch_id = seen[height]
+        try:
+            epoch_id = epoch_id or (_header(ctx, start_height) or {}).get("epoch_id")
+        except HttpError as e:
+            ctx.warn(f"epoch {height}: {e}; its id waits for a later run")
+            break
         if epoch_id and epoch_id not in skip:
             found.append((epoch_id, day))
     return found
@@ -415,7 +478,8 @@ def validators_epoch(ctx: Context) -> None:
     progress. An epoch that has not ended yet is left for a later run and nothing is saved, so every file here holds
     final counts.
 
-    The archival host answers from several nodes, and they do not hold the same epochs. A kept-alive connection stays
+    The regular host is asked: on 2026-12-26 it answered for epochs from 1 to 390 days old. The archival host, asked
+    until then, answers from several nodes, and they do not hold the same epochs. A kept-alive connection stays
     with one node, which is how 316 of 688 epochs came to be refused. Asked again on 2026-11-10, each time on a fresh
     connection, all 316 answered: 291 within 8 asks, the last within 16. So a refused epoch is asked again on later
     runs until it answers or has been refused VALIDATOR_ASKS_PER_EPOCH times.
@@ -435,7 +499,7 @@ def validators_epoch(ctx: Context) -> None:
     again = sorted(((e, d) for e, d in wanted if e in refused), key=lambda ed: refused[ed[0]])  # fewest asks first, then newest
     nightly = [(e, d) for e, d in _nightly_epochs_to_read_again(ctx, skip) if e not in epochs]
     for epoch_id, day in (nightly + todo + again)[:VALIDATOR_EPOCHS_PER_RUN]:
-        result = _result(ctx, ARCHIVAL, "validators", {"epoch_id": epoch_id}, fresh_connection=True)
+        result = _result(ctx, RPC, "validators", {"epoch_id": epoch_id}, fresh_connection=True)
         if result is None:
             refused[epoch_id] = refused.get(epoch_id, 0) + 1
             ctx.save_state("rpc__validators_epoch", state)
@@ -443,7 +507,7 @@ def validators_epoch(ctx: Context) -> None:
         if not _epoch_is_finished(result):
             continue
         ctx.bronze.save_json(SOURCE, "validators_epoch", f"epoch_{result.get('epoch_height')}",
-                             {"epoch_id": epoch_id, "seen_on_day": day, **_trim_validators(result)}, url=ARCHIVAL, method="POST",
+                             {"epoch_id": epoch_id, "seen_on_day": day, **_trim_validators(result)}, url=RPC, method="POST",
                              params={"body": body("validators", {"epoch_id": epoch_id})},
                              rows=len(result.get("current_validators", [])),
                              note="trimmed: per-shard arrays and public keys dropped")
