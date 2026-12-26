@@ -74,6 +74,8 @@ def dataset(source: str, name: str, profile: str = "nightly", requires: Sequence
 
 
 def select(profile: str, sources: Optional[List[str]], names: Optional[List[str]]) -> List[Dataset]:
+    """The datasets asked for, in the order they are registered, with the history jobs last: what they ask of a host that
+    allows few calls, and the time they take, must not come out of the night's own reads."""
     chosen = []
     for d in REGISTRY:
         if profile != "all" and d.profile != profile:
@@ -83,7 +85,7 @@ def select(profile: str, sources: Optional[List[str]], names: Optional[List[str]
         if names and d.name not in names:
             continue
         chosen.append(d)
-    return chosen
+    return sorted(chosen, key=lambda d: d.profile == "backfill")
 
 
 def run(snapshot: str, datasets: List[Dataset], stop_after_minutes: Optional[float] = None,

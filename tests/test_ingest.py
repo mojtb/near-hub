@@ -570,6 +570,19 @@ def test_block_day_keeps_today_when_every_other_host_refuses_and_a_later_run_fil
     assert len(found) == 6 and all(0 <= s <= 120 for s in found.values())
 
 
+def test_the_nights_own_reads_come_before_the_history_jobs_and_the_funds_pool_before_the_lockups():
+    from ingest import sources  # noqa: F401
+    from ingest.pipeline import select
+
+    chosen = select("all", None, None)
+    profiles = [d.profile for d in chosen]
+    assert profiles == sorted(profiles, key=lambda p: p == "backfill") and set(profiles) == {"nightly", "backfill"}
+    place = {f"{d.source}/{d.name}": n for n, d in enumerate(chosen)}
+    in_order = ["rpc/block_day", "rpc/nrr_pool_daily", "rpc/lockups", "neardata/receiver_sample", "rpc/contract_views_history", "rpc/intents_pool_history"]
+    assert [place[d] for d in in_order] == sorted(place[d] for d in in_order)
+    assert place["fastnear/transfers"] < place["rpc/ft_metadata"] and place["rpc/block_day"] < place["rpc/validators_epoch"]
+
+
 def test_validators_current_keeps_the_epochs_id_so_a_later_night_needs_no_archival_host(tmp_path, monkeypatch):
     current = json.dumps({"result": {"epoch_height": 10, "epoch_start_height": 1000, "current_validators": []}}).encode()
     rpc, ctx, http = _validators_context(tmp_path, monkeypatch, [FakeResponse(200, current), _block_reply("E10")], snapshot="2026-11-08")
