@@ -503,7 +503,7 @@ class _Hosts:
             return FakeResponse(200, json.dumps({"result": {"block_height": height, "result": list(b"1")}}).encode())
         header = {"height": height, "hash": f"H{height}", "timestamp": (self.start + height) * 10**9, "total_supply": "1", "gas_price": "1",
                   "epoch_id": f"E{height // 43200}", "latest_protocol_version": 89}
-        return FakeResponse(200, json.dumps({"block": {"header": header}} if host == "neardata" else {"result": {"header": header}}).encode())
+        return FakeResponse(200, json.dumps({"author": "a.near", "chunks": [], "header": header} if host == "neardata" else {"result": {"header": header}}).encode())
 
 
 def _hosts_context(tmp_path, monkeypatch, chain, snapshot="2026-12-26"):
