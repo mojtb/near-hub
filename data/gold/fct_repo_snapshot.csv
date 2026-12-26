@@ -941,7 +941,7 @@ snapshot_date,repo,ecosystem,repo_group,stars,forks,open_issues,last_push_date,c
 2026-12-26,aptos-labs/aptos-core,aptos,protocol,6436,3914,652,2026-12-26,2022-02-23
 2026-12-26,aurora-is-near/aurora-engine,near,ecosystem,366,104,69,2026-12-21,2021-03-05
 2026-12-26,ava-labs/avalanchego,avalanche,protocol,2364,884,384,2026-12-26,2020-03-10
-2026-12-26,ethereum/go-ethereum,ethereum,protocol,51519,22095,578,2026-12-25,2013-12-26
+2026-12-26,ethereum/go-ethereum,ethereum,protocol,51519,22096,578,2026-12-25,2013-12-26
 2026-12-26,near-daos/sputnik-dao-contract,near,governance,117,88,54,2026-05-27,2021-01-23
 2026-12-26,near/docs,near,developer_tools,190,503,16,2026-12-21,2019-01-02
 2026-12-26,near/intents,near,intents,66,56,28,2026-12-23,2024-05-02

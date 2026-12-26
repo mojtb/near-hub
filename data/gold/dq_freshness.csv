@@ -6,11 +6,11 @@ Archival RPC daily block,stg_rpc__block_day,daily,2026-12-26,2026-12-26,2026-12-
 "BigQuery transactions and receivers per day, read where a Google key is set",stg_bigquery__transactions_daily,daily,2026-12-26,2026-12-25,2026-12-26,1,,false,63030
 Bitwise NEAR ETF NAV and market price,stg_nrr_fund__prices,daily,2026-12-26,2026-12-24,2026-12-26,2,7,false,2111
 Bitwise NEAR ETF fund readings,stg_nrr_fund__readings,daily,2026-12-26,2026-12-23,2026-12-26,3,7,false,49
-Bitwise NEAR ETF wallets on chain,stg_rpc__nrr_pool_daily,daily,2026-12-26,2026-12-25,2026-12-26,1,3,false,12382
+Bitwise NEAR ETF wallets on chain,stg_rpc__nrr_pool_daily,daily,2026-12-26,2026-12-25,2026-12-26,1,3,false,12637
 CoinMetrics,stg_coinmetrics__asset_metrics,daily,2026-12-26,2026-12-25,2026-12-26,1,3,false,18842
 CoinMetrics prices of Intents pool assets,stg_coinmetrics__token_price,daily,2026-12-26,2026-12-25,2026-12-26,1,3,false,6505
 Coinbase candles,stg_coinbase__candles,daily,2026-12-26,2026-12-25,2026-12-26,1,3,false,2255
-"Contract views replayed by day: liquid staking, veNEAR, MPC",stg_rpc__contract_views_history,daily,2026-12-26,2026-12-26,2026-12-26,0,3,false,6186
+"Contract views replayed by day: liquid staking, veNEAR, MPC",stg_rpc__contract_views_history,daily,2026-12-26,2026-12-26,2026-12-26,0,3,false,6206
 "Contract views: MPC, liquid staking, veNEAR",stg_rpc__contract_views,snapshot,2026-12-26,2026-12-26,2026-12-26,0,2,false,893
 DefiLlama DEX volume,stg_defillama__chain_dex_volume,daily,2026-12-26,2026-12-25,2026-12-26,1,3,false,703949
 DefiLlama Intents fees,stg_defillama__intents_fees,daily,2026-12-26,2026-12-25,2026-12-26,1,3,false,76918
@@ -56,7 +56,7 @@ Neardata receiver sample,stg_neardata__receiver_sample,daily,2026-12-26,2026-12-
 Protocol config,stg_rpc__protocol_config,snapshot,2026-12-26,2026-12-26,2026-12-26,0,2,false,54
 Registry accounts on chain,stg_rpc__accounts,snapshot,2026-12-26,2026-12-26,2026-12-26,0,2,false,3620
 Rhea token prices,stg_rhea__token_prices,snapshot,2026-12-26,2026-12-26,2026-12-26,0,2,false,270508
-Validator set,stg_rpc__validators,snapshot,2026-12-26,2026-12-26,2026-12-26,0,2,false,283485
+Validator set,stg_rpc__validators,snapshot,2026-12-26,2026-12-26,2026-12-26,0,2,false,283486
 revenue.near.org capture rates,stg_revenue_page__capture_rates,snapshot,2026-12-26,2026-12-26,2026-12-26,0,2,false,636
 revenue.near.org confidential TVL,stg_revenue_page__confidential_tvl,daily,2026-12-26,2026-12-25,2026-12-26,1,3,false,14883
 revenue.near.org fees,stg_revenue_page__fees_daily,daily,2026-12-26,2026-12-25,2026-12-26,1,3,false,29939

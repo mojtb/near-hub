@@ -723,8 +723,8 @@ snapshot_date,participants,threshold,signature_domains,keyset_epoch,read_from
 2026-12-19,16,11,8,16,archival
 2026-12-20,16,11,8,16,archival
 2026-12-21,16,11,8,16,archival
-2026-12-22,16,11,8,16,nightly
-2026-12-23,16,11,8,16,nightly
+2026-12-22,16,11,8,16,archival
+2026-12-23,16,11,8,16,archival
 2026-12-24,16,11,8,16,archival
 2026-12-25,16,11,8,16,archival
 2026-12-26,16,11,8,16,archival

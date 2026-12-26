@@ -3496,7 +3496,7 @@
     "description": "True when the epoch had ended at the read, so its production counts are final: the validators' expected blocks add up to the protocol's epoch length (43,200), since every block has one expected producer. False for an epoch the nightly read caught in progress. The backfill reads each such epoch again once it has ended, so only the newest epoch stays false: at the 2026-11-10 pin 688 of 689 epochs were complete, and the one in progress had run 12,907 blocks. The stake columns do not depend on it: stakes are fixed when an epoch starts."
    }
   ],
-  "rows": 265280,
+  "rows": 265281,
   "first": null,
   "last": null
  },
@@ -6846,7 +6846,7 @@
     "description": "Change from first to last, as a percentage."
    }
   ],
-  "rows": 18222,
+  "rows": 18228,
   "first": "2020-02-11",
   "last": "2026-12-24"
  },
