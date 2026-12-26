@@ -253,8 +253,8 @@ def _held_header(ctx: Context, height: int) -> Optional[Dict[str, Any]]:
 def _neardata_header(ctx: Context, height: int) -> Optional[Dict[str, Any]]:
     """The same header from Neardata, which keeps every block. It answers null for a height at which the chain made none."""
     from .neardata import BASE, _get  # not at the top: importing it registers its datasets, and they need block_day to run first
-    block = _get(ctx, f"{BASE}/{height}/headers").json()
-    return block["block"]["header"] if block else None
+    block = _get(ctx, f"{BASE}/{height}/headers").json()  # the block itself; without /headers it comes under "block"
+    return block["header"] if block else None
 
 
 def _header(ctx: Context, height: int) -> Optional[Dict[str, Any]]:
