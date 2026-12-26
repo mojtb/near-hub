@@ -11,7 +11,7 @@ from typing import Any, Dict, List, Optional, Set
 
 from ..parsers.nrr_page import EXTRAS as NRR_PAGE_EXTRAS, parse as parse_nrr_page
 from ..pipeline import Context, Skip, dataset
-from .rpc import ARCHIVAL, _view
+from .rpc import PAST_NOTE, RPC, _view
 
 NRR_PAGE = "https://www.bitwiseetfs.com/single-asset/nrr"  # nrretf.com redirects here since 2026-11-17
 POOL = "bitwise_2.poolv1.near"
@@ -76,7 +76,8 @@ def nrr_pool_daily(ctx: Context) -> None:
                     done.add(key)
         day += timedelta(days=1)
     if rows:
-        ctx.bronze.save_json("rpc", "nrr_pool_daily", f"from_{rows[0]['closes_day']}", rows, url=ARCHIVAL, method="POST", rows=len(rows),
+        ctx.bronze.save_json("rpc", "nrr_pool_daily", f"from_{rows[0]['closes_day']}", rows, url=RPC, method="POST", rows=len(rows),
                              params={"contract": POOL, "view": "get_accounts"},
-                             note="assembled: the wallets Bitwise lists for NRR at the first block of each UTC day, read at past blocks; other delegators kept only as a total")
+                             note="assembled: the wallets Bitwise lists for NRR at the first block of each UTC day, read at past blocks; other delegators "
+                                  f"kept only as a total; {PAST_NOTE}")
         ctx.save_state("rpc__nrr_pool_daily", sorted(done))

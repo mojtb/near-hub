@@ -482,6 +482,119 @@ def test_rpc_sends_the_fastnear_key_when_there_is_one(monkeypatch):
     assert http.session.calls[1][2]["headers"] == {"Authorization": "Bearer test-value"}
 
 
+class _Hosts:
+    """A chain with one block a second, block 0 at `start`. The regular host holds blocks from `held_from` on. The archival
+    host and Neardata hold them all, or turn every call away with HTTP 429."""
+
+    def __init__(self, start, tip, held_from, refusing=(), skipped=()):
+        self.start, self.tip, self.held_from, self.refusing, self.skipped = start, tip, held_from, set(refusing), set(skipped)
+        self.headers, self.calls = {}, []
+
+    def request(self, method, url, **kw):
+        host = "neardata" if "neardata" in url else "archival" if "archival-rpc" in url else "regular"
+        request = kw.get("json") or {"method": "block", "params": {"block_id": int(url.split("/")[-2])}}
+        height = request["params"].get("block_id", self.tip)
+        self.calls.append((host, height, (kw.get("headers") or {}).get("Authorization")))
+        if host in self.refusing:
+            return FakeResponse(429, b'{"error": "rate-limit exceeded"}')
+        if height in self.skipped or (host == "regular" and height < self.held_from):
+            return FakeResponse(200, b"null") if host == "neardata" else FakeResponse(422, b'{"error": {"cause": {"name": "UNKNOWN_BLOCK"}}}')
+        if request["method"] == "query":
+            return FakeResponse(200, json.dumps({"result": {"block_height": height, "result": list(b"1")}}).encode())
+        header = {"height": height, "hash": f"H{height}", "timestamp": (self.start + height) * 10**9, "total_supply": "1", "gas_price": "1",
+                  "epoch_id": f"E{height // 43200}", "latest_protocol_version": 89}
+        return FakeResponse(200, json.dumps({"author": "a.near", "chunks": [], "header": header} if host == "neardata" else {"result": {"header": header}}).encode())
+
+
+def _hosts_context(tmp_path, monkeypatch, chain, snapshot="2026-12-26"):
+    from ingest.sources import rpc
+
+    monkeypatch.setattr("ingest.pipeline.STATE", tmp_path / "state")
+    monkeypatch.setattr(rpc, "BRONZE", tmp_path / "bronze")
+    monkeypatch.setenv("FASTNEAR_API_KEY", "test-value")
+    http = client([])
+    http.session = chain
+    http.policies.update({url.split("/")[2]: HostPolicy() for url in (rpc.RPC, rpc.ARCHIVAL, "https://mainnet.neardata.xyz")})
+    return rpc, Context(snapshot, http, BronzeWriter(snapshot, root=tmp_path / "bronze"))
+
+
+DEC_21 = 1797811200  # 2026-12-21 00:00:00 UTC
+DAY = 86400
+
+
+def test_a_past_block_is_asked_elsewhere_only_when_the_regular_host_dropped_it_and_the_archival_host_gets_no_key(tmp_path, monkeypatch):
+    from ingest.sources import lockups
+
+    chain = _Hosts(DEC_21, tip=1000, held_from=500)
+    rpc, ctx = _hosts_context(tmp_path, monkeypatch, chain)
+    key = "Bearer test-value"
+    for height in (600, 400):
+        rpc._view(ctx, "a.near", "get", {}, block_id=height)
+        rpc._view_at(ctx, "a.near", "get", {}, height)
+        lockups._read_state(ctx, "a.lockup.near", height)
+        lockups._code_hash(ctx, "a.lockup.near", height)
+        assert rpc._header(ctx, height)["height"] == height
+    assert chain.calls == [("regular", 600, key)] * 5 + [("regular", 400, key), ("archival", 400, None)] * 4 + [
+        ("regular", 400, key), ("neardata", 400, key)]
+
+
+def _missed_nights(tmp_path, monkeypatch, refusing):
+    """The night after four failed ones: the regular host still holds today's first block and none of the days before."""
+    monkeypatch.setattr("ingest.sources.rpc.MONTHLY_FROM", date(2026, 12, 21))
+    monkeypatch.setattr("ingest.sources.rpc.DAILY_FROM", date(2026, 12, 21))
+    chain = _Hosts(DEC_21, tip=5 * DAY + 16 * 3600, held_from=5 * DAY - 3600, refusing=refusing, skipped=[5 * DAY, 3 * DAY])
+    rpc, ctx = _hosts_context(tmp_path, monkeypatch, chain)
+    ctx.save_state("rpc__block_day", {"2026-12-21": 0})
+    rpc.block_day(ctx)
+    return rpc, ctx, chain
+
+
+def _seconds_into_the_day(ctx):
+    return {day: height - (int(day[-2:]) - 21) * DAY for day, height in ctx.load_state("rpc__block_day").items()}
+
+
+def test_block_day_finds_missed_days_without_the_archival_host(tmp_path, monkeypatch):
+    _, ctx, chain = _missed_nights(tmp_path, monkeypatch, refusing={"archival"})
+    found = _seconds_into_the_day(ctx)
+    assert sorted(found) == [f"2026-12-{d}" for d in range(21, 27)] and all(0 <= s <= 120 for s in found.values())
+    assert not ctx.warnings and "archival" not in {host for host, _, _ in chain.calls}
+
+
+def test_block_day_keeps_today_when_every_other_host_refuses_and_a_later_run_fills_the_gap(tmp_path, monkeypatch):
+    rpc, ctx, chain = _missed_nights(tmp_path, monkeypatch, refusing={"archival", "neardata"})
+    assert sorted(ctx.load_state("rpc__block_day")) == ["2026-12-21", "2026-12-26"]
+    assert len(ctx.warnings) == 1 and ctx.warnings[0].startswith("2026-12-25: HTTP 0")  # one refusal is enough for the night
+    chain.refusing.clear()
+    rpc.block_day(ctx)
+    found = _seconds_into_the_day(ctx)
+    assert len(found) == 6 and all(0 <= s <= 120 for s in found.values())
+
+
+def test_the_nights_own_reads_come_before_the_history_jobs_and_the_funds_pool_before_the_lockups():
+    from ingest import sources  # noqa: F401
+    from ingest.pipeline import select
+
+    chosen = select("all", None, None)
+    profiles = [d.profile for d in chosen]
+    assert profiles == sorted(profiles, key=lambda p: p == "backfill") and set(profiles) == {"nightly", "backfill"}
+    place = {f"{d.source}/{d.name}": n for n, d in enumerate(chosen)}
+    in_order = ["rpc/block_day", "rpc/nrr_pool_daily", "rpc/lockups", "neardata/receiver_sample", "rpc/contract_views_history", "rpc/intents_pool_history"]
+    assert [place[d] for d in in_order] == sorted(place[d] for d in in_order)
+    assert place["fastnear/transfers"] < place["rpc/ft_metadata"] and place["rpc/block_day"] < place["rpc/validators_epoch"]
+
+
+def test_validators_current_keeps_the_epochs_id_so_a_later_night_needs_no_archival_host(tmp_path, monkeypatch):
+    current = json.dumps({"result": {"epoch_height": 10, "epoch_start_height": 1000, "current_validators": []}}).encode()
+    rpc, ctx, http = _validators_context(tmp_path, monkeypatch, [FakeResponse(200, current), _block_reply("E10")], snapshot="2026-11-08")
+    rpc.validators_current(ctx)
+    ctx.bronze.flush()
+    saved = json.loads(gzip.decompress((tmp_path / "bronze/rpc/validators_current/dt=2026-11-08/latest.json.gz").read_bytes()))
+    assert saved["epoch_id"] == "E10" and saved["epoch_height"] == 10
+    rpc, ctx, http = _validators_context(tmp_path, monkeypatch, [_epoch_reply(10, 43200)], current={"2026-11-09": (13, 1300)}, snapshot="2026-11-09")
+    rpc.validators_epoch(ctx)
+    assert [(c[1], c[2]["json"]["params"]) for c in http.session.calls] == [(rpc.RPC, {"epoch_id": "E10"})]
+
+
 def test_neardata_follows_its_redirect_with_the_fastnear_key(monkeypatch):
     from ingest.sources import neardata
 
@@ -1019,6 +1132,27 @@ def _saved(bronze, key, snapshot="2026-11-05"):
     return json.loads(gzip.decompress((bronze / f"rpc/lockups/dt={snapshot}/{key}.json.gz").read_bytes()))
 
 
+def test_a_lockup_the_host_refuses_to_date_does_not_cost_the_others(tmp_path, monkeypatch):
+    chain = _FakeChain({"aaa.lockup.near": (100, _lockup_state()), "bbb.lockup.near": (200, _lockup_state(release=10**18))})
+    answer = chain.request
+    refuse_first_reads_of = {"aaa.lockup.near"}
+
+    def request(method, url, **kw):
+        params = (kw.get("json") or {}).get("params")
+        if isinstance(params, dict) and params.get("account_id") in refuse_first_reads_of and params.get("block_id"):
+            return FakeResponse(402, b'{"error": "archival_requires_paid_plan"}')
+        return answer(method, url, **kw)
+
+    chain.request = request
+    _, ctx, bronze = _lockups_run(tmp_path, monkeypatch, chain)
+    assert [r["lockup_no"] for r in _saved(bronze, "schedules")] == [2]
+    assert (bronze / "rpc/lockups/dt=2026-11-05/foundation_balances.json.gz").exists()
+    assert any(w.startswith("lockup 1: HTTP 402") for w in ctx.warnings) and not any("aaa" in w for w in ctx.warnings)
+    refuse_first_reads_of.clear()  # a later run reads it
+    _, _, bronze = _lockups_run(tmp_path, monkeypatch, chain)
+    assert [r["lockup_no"] for r in _saved(bronze, "schedules")] == [1, 2]
+
+
 def test_lockups_store_schedules_by_number_and_no_account_name(tmp_path, monkeypatch):
     chain = _FakeChain({"aaa.lockup.near": (100, _lockup_state(release=10**18, poll="transfer-vote.near")), "bbb.lockup.near": (200, _lockup_state())},
                        gone=["bbb.lockup.near"], last_transfers={"bbb.lockup.near": [{"block_height": "500", "block_timestamp": "900"}]})
@@ -1228,7 +1362,7 @@ def test_contract_views_history_stops_asking_about_a_contract_absent_on_two_newe
 
 
 def test_contract_views_history_leaves_a_day_unsaved_when_a_node_cannot_answer(tmp_path, monkeypatch):
-    rpc, ctx, http = _validators_context(tmp_path, monkeypatch, [_view_error("UNKNOWN_BLOCK"), _view_reply("1.5")])
+    rpc, ctx, http = _validators_context(tmp_path, monkeypatch, [_view_error("UNKNOWN_BLOCK"), _view_error("UNKNOWN_BLOCK"), _view_reply("1.5")])
     path = tmp_path / "bronze/rpc/block_day/dt=2026-11-10/all.json.gz"
     path.parent.mkdir(parents=True)
     path.write_bytes(gzip.compress(json.dumps([{"day": "2026-11-09", "height": 900, "epoch_id": "E"}]).encode()))
@@ -1458,7 +1592,8 @@ def _pool_context(tmp_path, monkeypatch, replies, listed=None, dashboard=None, b
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(gzip.compress(json.dumps(doc).encode()))
     http = client(replies)
-    http.policies[intents_pool.ARCHIVAL.split("/")[2]] = HostPolicy()
+    http.policies[intents_pool.RPC.split("/")[2]] = HostPolicy()
+    http.policies["archival-rpc.mainnet.fastnear.com"] = HostPolicy()
     return intents_pool, Context(snapshot, http, BronzeWriter(snapshot, root=bronze)), http
 
 
@@ -1638,7 +1773,7 @@ def test_pool_history_reads_a_token_that_joins_the_list_at_the_days_already_on_f
 
 
 def test_pool_history_leaves_a_day_unsaved_when_a_node_cannot_answer(tmp_path, monkeypatch):
-    pool, ctx, http = _pool_context(tmp_path, monkeypatch, [_view_error("UNKNOWN_BLOCK"), _view_reply("5")], block_days={"2026-11-12": 900})
+    pool, ctx, http = _pool_context(tmp_path, monkeypatch, [_view_error("UNKNOWN_BLOCK"), _view_error("UNKNOWN_BLOCK"), _view_reply("5")], block_days={"2026-11-12": 900})
     monkeypatch.setattr(pool, "FIRST_MONTH_END", date(2026, 11, 30))
     pool.intents_pool_history(ctx)
     assert not (tmp_path / "bronze/rpc/intents_pool_history").exists() and "UNKNOWN_BLOCK" in ctx.warnings[0]

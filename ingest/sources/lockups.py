@@ -20,11 +20,12 @@ import struct
 from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from ..http import HttpError
 from ..pipeline import Context, dataset
 from ..settings import BRONZE
 from .fastnear import PAGE_SIZE, TRANSFERS
 from .fastnear import _headers as _fastnear_headers
-from .rpc import ARCHIVAL, RPC, _headers, _header, _view, body
+from .rpc import PAST_NOTE, RPC, _existing_header, _header, _headers, _past, _reply, _view, body
 
 SOURCE = "rpc"
 DATASET = "lockups"
@@ -120,7 +121,8 @@ def _read_state(ctx: Context, account: str, height: Optional[int] = None) -> Tup
     """A contract's fields at a block, or the tip. Returns a status: ok, no_account, no_block or not_a_lockup."""
     params: Dict[str, Any] = {"request_type": "view_state", "account_id": account, "prefix_base64": STATE_KEY}
     params.update({"block_id": height} if height else {"finality": "final"})
-    payload = ctx.http.post(ARCHIVAL if height else RPC, body("query", params), ok=(200, 422), headers=_headers()).json()
+    request = body("query", params)
+    payload = _past(ctx, request) if height else _reply(ctx, RPC, request)
     result = payload.get("result") or {}
     cause = ((payload.get("error") or {}).get("cause") or {}).get("name") or ""
     message = str(result.get("error") or (payload.get("error") or {}).get("message") or "")
@@ -149,7 +151,7 @@ def _state_at_or_after(ctx: Context, account: str, height: int) -> Tuple[str, Op
 
 def _code_hash(ctx: Context, account: str, height: int) -> Optional[str]:
     params = {"request_type": "view_account", "account_id": account, "block_id": height}
-    return (ctx.http.post(ARCHIVAL, body("query", params), ok=(200, 422), headers=_headers()).json().get("result") or {}).get("code_hash")
+    return (_past(ctx, body("query", params)).get("result") or {}).get("code_hash")
 
 
 def _transfers(ctx: Context, account: str, **options: Any) -> List[Dict[str, Any]]:
@@ -330,15 +332,12 @@ def _can_still_change(row: Dict[str, Any], now_ns: int) -> bool:
 
 def _check_views(ctx: Context, read_day: str, height: int, rows: List[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, Any]]:
     """The contracts' own answer at a block, to hold gold's formula to."""
-    header = None
-    for offset in range(HEIGHT_TRIES):
-        header = _header(ctx, height + offset)
-        if header:
-            height = header["height"]
-            break
-    if header is None:
-        ctx.warn(f"{read_day}: no block near height {height}")
+    try:
+        header = _existing_header(ctx, height, HEIGHT_TRIES)
+    except RuntimeError as e:  # no block near that height, or a host that refused the call
+        ctx.warn(f"{read_day}: {e}")
         return []
+    height = header["height"]
     checked: List[Dict[str, Any]] = []
     for account, row in rows:
         locked = _view(ctx, account, "get_locked_amount", {}, block_id=height)
@@ -371,7 +370,7 @@ def _merge_and_save(ctx: Context, key: str, new_rows: List[Dict[str, Any]], iden
     existing = json.loads(gzip.decompress(path.read_bytes())) if path.exists() else []
     merged = {tuple(r[i] for i in identity): r for r in [*existing, *new_rows]}
     rows = [merged[k] for k in sorted(merged)]
-    ctx.bronze.save_json(SOURCE, DATASET, key, rows, url=ARCHIVAL, method="POST", rows=len(rows), params={"factory": FACTORY}, note=note)
+    ctx.bronze.save_json(SOURCE, DATASET, key, rows, url=RPC, method="POST", rows=len(rows), params={"factory": FACTORY}, note=f"{note}; {PAST_NOTE}")
     ctx.bronze.flush()
 
 
@@ -425,11 +424,19 @@ def lockups(ctx: Context) -> None:
             if first_reads >= FIRST_READS_PER_RUN:
                 continue
             first_reads += 1
-            row = _first_read(ctx, number, account, height, ns)
-            row = _follow_up(ctx, account, row, next_lockup.get(number)) if row["status"] == "live" else row
+            try:
+                row = _first_read(ctx, number, account, height, ns)
+                row = _follow_up(ctx, account, row, next_lockup.get(number)) if row["status"] == "live" else row
+            except HttpError as e:
+                ctx.warn(f"lockup {number}: {e}; it waits for a later run")
+                continue
             keep(row)
         elif _can_still_change(row, now_ns) or (number in next_lockup and row.get("status") == "live"):
-            updated = _follow_up(ctx, account, row, next_lockup.get(number))
+            try:
+                updated = _follow_up(ctx, account, row, next_lockup.get(number))
+            except HttpError as e:  # dating a change takes blocks from weeks ago, which only the archival host holds
+                ctx.warn(f"lockup {number}: {e}; it stays as it was and waits for a later run")
+                continue
             if updated != row:
                 keep(updated)
     _merge_and_save(ctx, "schedules", changed, ("lockup_no",), SCHEDULE_NOTE)
