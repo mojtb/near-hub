@@ -30096,6 +30096,10 @@
    "decimals": 18,
    "symbol": "TEIN"
   },
+  "temo.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TEMO"
+  },
   "ter.tkn.near": {
    "decimals": 10,
    "symbol": "TER"
