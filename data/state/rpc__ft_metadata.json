@@ -6402,6 +6402,10 @@
    "decimals": 8,
    "symbol": "DD"
   },
+  "ddeepity.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "DDEEPITY"
+  },
   "ddog.tkn.near": {
    "decimals": 18,
    "symbol": "DDOG"
@@ -6442,6 +6446,10 @@
   "deadkingscontracts.near": {
    "decimals": 24,
    "symbol": "DK"
+  },
+  "deadl.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "DEADL"
   },
   "dear-1.nearterminalpad.near": {
    "decimals": 18,
@@ -8669,6 +8677,10 @@
   "fart.nearlytrade.near": {
    "decimals": 18,
    "symbol": "FART"
+  },
+  "fartboy.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "FARTBOY"
   },
   "fartcoin.nearlytrade.near": {
    "decimals": 18,
@@ -16298,6 +16310,10 @@
   "nami.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NAMI"
+  },
+  "nanon.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NANON"
   },
   "nansenai.nearlytrade.near": {
    "decimals": 18,
