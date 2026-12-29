@@ -16615,6 +16615,14 @@
    "decimals": 18,
    "symbol": "NCAT"
   },
+  "ncat-30.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NCAT"
+  },
+  "ncat-31.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NCAT"
+  },
   "ncat-4.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NCAT"
@@ -18379,6 +18387,10 @@
    "decimals": 18,
    "symbol": "NEARKAT"
   },
+  "nearkat-15.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NEARKAT"
+  },
   "nearkat-19aef3.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NEARKAT"
@@ -19202,6 +19214,10 @@
   "nearperps.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NEARPERPS"
+  },
+  "nearpill.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NEARPILL"
   },
   "nearplan.nearlytrade.near": {
    "decimals": 18,
@@ -20510,6 +20526,18 @@
    "decimals": 18,
    "symbol": "NIFE"
   },
+  "nife-2.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "NIFE"
+  },
+  "nife-3.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NIFE"
+  },
+  "nife-3.v2-launchpad.justhoot.near": {
+   "decimals": 18,
+   "symbol": "NIFE"
+  },
   "nife.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NIFE"
@@ -20517,6 +20545,10 @@
   "nife.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "NIFE"
+  },
+  "nifn.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NIFN"
   },
   "nig.nearlytrade.near": {
    "decimals": 18,
@@ -21559,6 +21591,10 @@
    "symbol": "NPEPE"
   },
   "npepe-8.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NPEPE"
+  },
+  "npepe-9.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NPEPE"
   },
@@ -26033,6 +26069,10 @@
    "decimals": 18,
    "symbol": "REAR"
   },
+  "rear-4.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "REAR"
+  },
   "rear.nearlytrade.near": {
    "decimals": 18,
    "symbol": "REAR"
@@ -30252,6 +30292,14 @@
    "decimals": 18,
    "symbol": "TEST"
   },
+  "test-120.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TEST"
+  },
+  "test-121.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TEST"
+  },
   "test-13.nearlytrade.near": {
    "decimals": 18,
    "symbol": "TEST"
@@ -30369,6 +30417,10 @@
    "symbol": "TEST"
   },
   "test-39.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TEST"
+  },
+  "test-4.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "TEST"
   },
