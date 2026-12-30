@@ -6431,6 +6431,10 @@
    "decimals": 17,
    "symbol": "DEA"
   },
+  "dead-2.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "DEAD"
+  },
   "dead-token.near": {
    "decimals": 24,
    "symbol": "$dead"
@@ -30297,6 +30301,10 @@
    "symbol": "TEST"
   },
   "test-121.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "TEST"
+  },
+  "test-122.nearlytrade.near": {
    "decimals": 18,
    "symbol": "TEST"
   },
