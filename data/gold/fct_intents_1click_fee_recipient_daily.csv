@@ -1428,7 +1428,9 @@ date_day,recipient,entries,fee_usd,is_in_daily_run
 2026-12-26,intents.near,44,59.2138,true
 2026-12-27,(other),23595,102650.5982,true
 2026-12-27,intents.near,38,52.293,true
-2026-12-28,(other),29230,133713.605,true
+2026-12-28,(other),29231,133843.5086,true
 2026-12-28,intents.near,45,63.4723,true
 2026-12-29,(other),28236,105791.1041,true
 2026-12-29,intents.near,46,59.688,true
+2026-12-30,(other),29231,133895.1716,true
+2026-12-30,intents.near,39,51.3984,true

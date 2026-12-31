@@ -163,6 +163,10 @@
    "decimals": 18,
    "symbol": "10Z"
   },
+  "111.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "111"
+  },
   "111111111117dc0aa78b770fa6a738034120c302.factory.bridge.near": {
    "decimals": 18,
    "symbol": "1INCH"
@@ -10729,6 +10733,10 @@
    "decimals": 18,
    "symbol": "HNF"
   },
+  "hny.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "HNY"
+  },
   "hodl-2.nearlytrade.near": {
    "decimals": 18,
    "symbol": "HODL"
@@ -17063,6 +17071,10 @@
    "decimals": 18,
    "symbol": "NEAR"
   },
+  "near-31.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NEAR"
+  },
   "near-4.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NEAR"
@@ -20542,6 +20554,10 @@
    "decimals": 18,
    "symbol": "NIFE"
   },
+  "nife-4.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NIFE"
+  },
   "nife.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NIFE"
@@ -20549,6 +20565,10 @@
   "nife.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "NIFE"
+  },
+  "nifeinu.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NIFEINU"
   },
   "nifn.nearlytrade.near": {
    "decimals": 18,
@@ -22205,6 +22225,10 @@
   "ntu.token0forge.near": {
    "decimals": 18,
    "symbol": "NTU"
+  },
+  "nu.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NU"
   },
   "nubi.nearlytrade.near": {
    "decimals": 18,
@@ -31743,6 +31767,10 @@
    "symbol": "TRUMP"
   },
   "trump-355.meme-cooking.near": {
+   "decimals": 18,
+   "symbol": "TRUMP"
+  },
+  "trump.nearlytrade.near": {
    "decimals": 18,
    "symbol": "TRUMP"
   },
