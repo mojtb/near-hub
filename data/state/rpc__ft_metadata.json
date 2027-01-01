@@ -1328,6 +1328,10 @@
    "decimals": 24,
    "symbol": "Ai"
   },
+  "ai2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Ai2027"
+  },
   "ai27.nearai2027.near": {
    "decimals": 24,
    "symbol": "AI27"
@@ -2372,6 +2376,10 @@
    "decimals": 18,
    "symbol": "BABYNOMO"
   },
+  "babynrly2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "BabyNrly2027"
+  },
   "babyqcat.nearlytrade.near": {
    "decimals": 18,
    "symbol": "BABYQCAT"
@@ -2912,6 +2920,10 @@
    "decimals": 18,
    "symbol": "BATMAN"
   },
+  "batman-19.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "BATMAN"
+  },
   "batman-2.cookinglabs.near": {
    "decimals": 18,
    "symbol": "BATMAN"
@@ -3043,6 +3055,10 @@
   "batman.zoddlaunchpad.near": {
    "decimals": 18,
    "symbol": "BATMAN"
+  },
+  "batman2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Batman2027"
   },
   "batmandog.nearlytrade.near": {
    "decimals": 18,
@@ -6402,6 +6418,10 @@
    "decimals": 18,
    "symbol": "DCTY"
   },
+  "dcty2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Dcty2027"
+  },
   "dd.tg": {
    "decimals": 8,
    "symbol": "DD"
@@ -6717,6 +6737,10 @@
   "diarhea.neate11.near": {
    "decimals": 18,
    "symbol": "DIARHEA"
+  },
+  "diarhea2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Diarhea2027"
   },
   "diarheakid.nearlytrade.near": {
    "decimals": 18,
@@ -7320,6 +7344,10 @@
    "decimals": 18,
    "symbol": "DRAGON"
   },
+  "dragon2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Dragon2027"
+  },
   "dragonear.nearlytrade.near": {
    "decimals": 18,
    "symbol": "DRAGONEAR"
@@ -7375,6 +7403,10 @@
   "dragons.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "DRAGONS"
+  },
+  "dragons2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Dragons2027"
   },
   "dragonslay.nearlytrade.near": {
    "decimals": 18,
@@ -10750,6 +10782,10 @@
    "symbol": "HODL"
   },
   "hodl-5.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "HODL"
+  },
+  "hodl-6.nearlytrade.near": {
    "decimals": 18,
    "symbol": "HODL"
   },
@@ -17075,6 +17111,10 @@
    "decimals": 18,
    "symbol": "NEAR"
   },
+  "near-32.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NEAR"
+  },
   "near-4.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NEAR"
@@ -17262,6 +17302,10 @@
   "near2024.token0.near": {
    "decimals": 18,
    "symbol": "NEAR2024"
+  },
+  "near2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Near2027"
   },
   "near6-2.nearlytrade.near": {
    "decimals": 18,
@@ -18463,6 +18507,10 @@
    "decimals": 18,
    "symbol": "NEARKAT"
   },
+  "nearkat2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Nearkat2027"
+  },
   "nearkats.nearlypad.near": {
    "decimals": 18,
    "symbol": "NEARKATS"
@@ -18738,6 +18786,14 @@
   "nearly10.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NEARLY10"
+  },
+  "nearly2.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NEARLY2"
+  },
+  "nearly2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Nearly2027"
   },
   "nearlyacat-2.nearlytrade.near": {
    "decimals": 18,
@@ -20878,6 +20934,10 @@
    "decimals": 18,
    "symbol": "NINU"
   },
+  "ninu2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Ninu2027"
+  },
   "ninucollar.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NINUCOLLAR"
@@ -21741,6 +21801,10 @@
   "nrlyair.nearlytrade.near": {
    "decimals": 18,
    "symbol": "NRLYAIR"
+  },
+  "nrlycat2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "NrlyCat2027"
   },
   "nrmil.nearlytrade.near": {
    "decimals": 18,
@@ -25057,6 +25121,10 @@
    "decimals": 18,
    "symbol": "QCAT"
   },
+  "qcat2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Qcat2027"
+  },
   "qclaw.nearlytrade.near": {
    "decimals": 18,
    "symbol": "QCLAW"
@@ -26672,6 +26740,10 @@
   "rich.v2-launchpad.justhoot.near": {
    "decimals": 18,
    "symbol": "RICH"
+  },
+  "rich2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Rich2027"
   },
   "richenear.tkn.near": {
    "decimals": 18,
@@ -28547,6 +28619,10 @@
   "singu.nearlytrade.near": {
    "decimals": 18,
    "symbol": "SINGU"
+  },
+  "singular2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Singular2027"
   },
   "singularity.nearbynearpad.near": {
    "decimals": 18,
@@ -31593,6 +31669,10 @@
   "trade.token0station.near": {
    "decimals": 18,
    "symbol": "TRADE"
+  },
+  "trade2027.nearlytrade.near": {
+   "decimals": 18,
+   "symbol": "Trade2027"
   },
   "tradepost-1763.meme-cooking.near": {
    "decimals": 18,
